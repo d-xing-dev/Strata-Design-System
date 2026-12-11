@@ -13,6 +13,8 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
 | `NOTICE`, `LICENCE-AND-ATTRIBUTION.md` | **Any artefact rendered from either stylesheet** | Strata derives from IBM Carbon under Apache-2.0, which requires the NOTICE to travel with derivative distributions |
 | `reference-scaffold.html`, `reference-deloitte.html` | **Before writing any layout CSS** | One assembled screen, laid out entirely with system classes. The only artefact that transmits composition |
 | `usage.md` | Whenever a component almost fits | When each applies, when it does not, and what to do when it nearly does |
+| `specimen-schematic-scaffold.html`, `specimen-schematic-deloitte.html` | When a region draws another product's page | Generated specimen of `.st-schematic` (experimental, E-29): every state, the list, the empty case, and the reference keyboard script |
+| `changelog.md` | **At the start of every engagement session** | What changed in the system since you last looked, one line each, with the ledger ID |
 | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
 | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
 
@@ -62,6 +64,7 @@ inventory is a duplicated system, which is worse than the gap it closed.
 | Tag | `.st-tag` + `--sm` `--lg` `--outline` `--interactive` and hue modifiers |
 | Notification | `.st-note` + `--error` `--success` `--warning` |
 | Tile | `.st-tile` `.st-tile--clickable` `.st-tile--selected` (`__title` / `__body`). A tile that acts rather than navigates must be a real `<button>`; `button.st-tile` resets the UA font, alignment and width so it needs no inline style |
+| Schematic *(experimental)* | `.st-schematic` `__page` `__board` `__row` `__cell` `__lane` `__lanelabel` `__slide` `__slidelabel` `__type` `__meta` `__badges`, `--list`, `[data-marked]` — a picture of another product's page, never our own layout |
 | Tabs | `.st-tablist` `.st-tab` — the list scrolls itself when the tabs do not fit; it never widens the page |
 | Modal | `.st-modal` + `--xs` `--sm` `--lg`, `.st-modal-scrim` |
 | Calendar | `.st-cal` `.st-day` + `--selected` `--start` `--end` `--inrange` `--today` `--muted` |
@@ -191,19 +194,22 @@ ring and its success colour as the same literal.
 >
 > | File | Source | sha256 |
 > |---|---|---|
-> | `LICENCE-AND-ATTRIBUTION.md` | `LICENCE-AND-ATTRIBUTION.md` | `8b7650e62947` |
-> | `NOTICE` | `NOTICE` | `9018506390d2` |
-> | `composition.md` | `COMPOSITION.md` | `0961441dcb17` |
-> | `patterns.md` | `PATTERNS.md` | `331b182df74b` |
-> | `production-check.py` | `build/production_check.py` | `e7cfe9fae3d2` |
-> | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `573e2de1830d` |
-> | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `d4a02e5758d3` |
-> | `resolution-map.md` | `RESOLUTION-MAP.md` | `ff4515308828` |
-> | `shell-spec.md` | `SHELL-SPEC.md` | `73376bb800c7` |
-> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `3c6321a7a026` |
+> | `LICENCE-AND-ATTRIBUTION.md` | `LICENCE-AND-ATTRIBUTION.md` | `f3e3c534c51f` |
+> | `NOTICE` | `NOTICE` | `71997f0d924a` |
+> | `changelog.md` | `CHANGELOG.md` | `7ec36bafde1c` |
+> | `composition.md` | `COMPOSITION.md` | `cb949fd27fca` |
+> | `patterns.md` | `PATTERNS.md` | `6d800ad7bde5` |
+> | `production-check.py` | `build/production_check.py` | `8c8e676bcbd3` |
+> | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `533b947e9bc3` |
+> | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `ba57e2cbbac8` |
+> | `resolution-map.md` | `RESOLUTION-MAP.md` | `ae0bab9f7190` |
+> | `shell-spec.md` | `SHELL-SPEC.md` | `4a5695bc8982` |
+> | `specimen-schematic-deloitte.html` | `dist/deloitte/specimen-schematic-deloitte.html` | `65b24b856fa0` |
+> | `specimen-schematic-scaffold.html` | `dist/scaffold/specimen-schematic-scaffold.html` | `42c832388a64` |
+> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `e6c741e69e1e` |
 > | `strata-icons.svg` | `dist/deloitte/strata-icons.svg` | `35d4955d56de` |
-> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `e6658c1cafc1` |
-> | `usage.md` | `USAGE.md` | `386a55da81b4` |
+> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `54f7e47156d2` |
+> | `usage.md` | `USAGE.md` | `37e45cbce861` |
 >
 > Verify with `python3 build/snapshot.py --check`, which fails on any drift between
 > this directory and its sources. A hand-edit here is lost on the next build and, worse,

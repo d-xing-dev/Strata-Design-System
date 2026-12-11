@@ -84,6 +84,7 @@ anticipation.
 | `disclosure` | `.st-disclose` on `<details>` | Whole summary row is the control; `__meta` states size; `--empty` removes the control |
 | `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
 | `lineage` | `.st-lineage` + `--upstream` / `--downstream` | **Built 23 Aug 2026 from brief 6 (ledger E-23).** Distance is the structure, not an inference: each hop is a `<section>` with a real heading and its own count, nodes are a `<ul>`, expansion is a `<button>`. `__more` states within-band overflow and `__horizon` states the beyond-count — both are bands, never helper text. `__node--restricted` and `__horizon` wear `.st-empty`'s dashed `border-strong` edge, so a stated hole cannot read as an error (errors go solid in `support-error`). Empty case resolves to `.st-empty`, not a lineage variant. **Never `.st-truncate` on `__desc`** |
+| `arrangement-schematic` | `.st-schematic` + `__board` / `__row` / `__cell` / `__lane` / `__slide`; `--list` | **Built 8 Dec 2026 from SR-2, EXPERIMENTAL (E-29).** A read-only picture of another product's page. Keeps the source's 12 columns (`--st-schematic-columns`, never `--st-grid-columns`) or becomes a list — below 40rem / 48rem with a lane, or `--list` when positions were not captured. Each part is a `button.st-tile` in a `role="gridcell"`. **Selected** = `aria-selected` on the cell, wearing `.st-tile--selected`. **Marked** = `data-marked`: `--st-highlight` fill + a "uses it" chip, never a border. Keyboard is the APG layout grid. A slide frame is solid, never dashed. Empty resolves to `.st-empty`. Promote to stable on a second consumer |
 | `notification-transient` | `.st-toast` in `.st-toasts` | Confirmations only. Never an error, never anything actionable |
 | `summary-tile` | `.st-stat` | **Now a card** (E-14): hairline surface, caps label, 28/600 figure. Label required; delta sign in CSS content |
 | `comparison — tabular` | `.st-cmp-*` cell modifiers | Inside an ordinary `.st-table`. Unchanged rows render; `--unread` exists because a blank cell reads as zero |
@@ -172,6 +173,35 @@ architecture that removes the need rather than because the need was unreal.
 | **R2** second trailing slot | **Declined** | The frame does not fuse two meanings into one slot — it puts the collapse caret **leading** and keeps the count trailing. The second meaning goes to the other end of the row, which is a position, not a second slot |
 | **R3** control belonging to one group | **Declined — no consumer** | The frame's search is sidebar-wide ("Find anything — 12,456 points"), not group-scoped, and it is a text search, so `select.st-field`'s 40px chevron padding never arises. `.st-search` fits the rail. Re-raise if a group-scoped filter appears |
 | **R4** `.st-rail__scope` | **Declined — the frame removes the need** | The confirmed frame **does not re-root the rail**. It stops at area → module and sends depth beyond that to a detail panel, which is what SHELL-SPEC's drill rule already says. Scope stays in `.st-crumb`, and the frame's own correction note agrees: *the model is scope, so it sits in the breadcrumb, not in the nav*. This reverses the maintainer's earlier recommendation to build it |
+
+### Adjudicated 8 Dec 2026 — SR-2, the page schematic canvas (Anaplan Semantic Layer, UX-03)
+
+**Verdict: built, experimental (E-29).** The full record — intake, convention table, options,
+checks and the reply — is `proposals/SR-2/`. This was the first request run through the
+`update-strata` skill.
+
+| Asked for | Built | Why it changed, if it did |
+|---|---|---|
+| 12 columns: "a token or a variant?" | Neither: `--st-schematic-columns` | The global token re-grids every page; a `.st-grid` variant reflows, and a reflowed schematic is unrecognisable |
+| Boxes placed by row and span | `__row` (one ARIA row, one 12-track grid) + `__cell` with `--col` / `--span` | Rows stay real elements, so no `display: contents` |
+| Selected: a border | `.st-tile--selected`, now also `[aria-selected="true"] > .st-tile` | Kept; the ARIA state and the look are one rule |
+| Marked: a badge, never a border | **Highlight fill + "uses it" chip** | The convention for "these match" is a fill (find-in-page). Rendered against a chip-only option; the fill was found at a glance, the chip was not |
+| Badge row wraps, never cuts | Kept; guaranteed by a **width floor** that turns the board into the list | The Draft's guarantee rested on short text tested at one width; `overflow: hidden` was what would have cut |
+| Click or Enter selects | Kept, inside the **APG layout grid** (one tab stop, arrow keys) | Tabbing through every box is not the convention for a group of selectable items |
+| Fallback list | `--list` + automatic below the floor | Same markup, so same states for free |
+| Slide frame | Solid hairline | Dashed means a stated absence here |
+| "No capture" | `.st-empty` | The Draft drew a grey block, which R3 forbids |
+| Free-form report geometry | **Declined until asked** | No consumer has asked; slides are an ordered stack |
+
+**The gate learned one thing.** `production_check.py` reported the roving tabindex as sixteen
+unreachable buttons. A `-1` tabindex inside an APG composite (`grid`, `listbox`, `toolbar`,
+`tablist`, …) is now accepted **when that composite has one tabbable element**, and still
+reported when it has none. A gate that rejects the standard pattern would push every consumer
+towards the weaker one.
+
+**Outside SR-2, reported back:** the Draft's right panel has 4 tabs (card) and 5 (page)
+against `.st-shell__panel`'s cap of three, and it is persistent when no card is selected,
+against "never persistent". Both will fail at Bound; they need their own request or a redesign.
 
 **Two ID namespaces, settled 23 Aug 2026.** `CP-nn` is the engagement's, assigned by the raising
 stage. `MP-nn` is the maintainer's, used only when a brief arrives without an ID — it never

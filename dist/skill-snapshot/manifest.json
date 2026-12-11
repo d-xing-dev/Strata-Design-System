@@ -5,47 +5,59 @@
   ],
   "files": {
     "LICENCE-AND-ATTRIBUTION.md": {
-      "sha256": "8b7650e62947e5387df301a914ecba4dd3db35177e40bcde679c064b4ded9f25",
+      "sha256": "f3e3c534c51ff12d4844cfcb310518ea1a2f8f0d474372629073d45362c6b7e5",
       "source": "LICENCE-AND-ATTRIBUTION.md"
     },
     "NOTICE": {
-      "sha256": "9018506390d26aa9a1f8cb0e2c102c4803692f698ffdf2f0330539c8daf3a307",
+      "sha256": "71997f0d924a0d622102cff720d7f0fa7c8db3fb854426dbea96e9e18d32cf7f",
       "source": "NOTICE"
     },
     "README.md": {
-      "sha256": "6b4f104026b7eaf7d9210de40afba15e43187e7db8ac40f64bff5049e56a1c09",
+      "sha256": "3ec532b6943492d4e5fde751329975b3272f16659ddf2c6327ebe30a3251bf6d",
       "source": "build/snapshot/README.md (authored, state block generated)"
     },
+    "changelog.md": {
+      "sha256": "7ec36bafde1cd399721aeee3ea309d8211ee79332166add4b337f979c9d67e4d",
+      "source": "CHANGELOG.md"
+    },
     "composition.md": {
-      "sha256": "0961441dcb17e6b139f80b5db1e3cdf809b19569b6b32b3fa83cf0039556567c",
+      "sha256": "cb949fd27fcab9de70bbb2f322165bbd60e099c109de7cb290e9908d9ec13e20",
       "source": "COMPOSITION.md"
     },
     "patterns.md": {
-      "sha256": "331b182df74bb7bb2fc0fc771632d64aa68613de92acf35470f6a6435b2ff7e1",
+      "sha256": "6d800ad7bde5d88235ef00c2667cfd21584048e40fed6db8464f824df5679fd1",
       "source": "PATTERNS.md"
     },
     "production-check.py": {
-      "sha256": "e7cfe9fae3d2034345a333f3962c8a122ccdd909328b71be2d5b00b2f3886941",
+      "sha256": "8c8e676bcbd343ea8584dcae7f41abd7e8466675897cbe1cbafda1568e40cdbf",
       "source": "build/production_check.py"
     },
     "reference-deloitte.html": {
-      "sha256": "573e2de1830def45a040f94339ac6a17726387757d52af31fc6689ec667e4f16",
+      "sha256": "533b947e9bc39579f9471c9841d62b7693a1e6fa47b39e9a975406c644e682d5",
       "source": "dist/deloitte/reference-deloitte.html"
     },
     "reference-scaffold.html": {
-      "sha256": "d4a02e5758d31865e095b49c4c67fd4052b498befe7e3bf3a69dde11295da702",
+      "sha256": "ba57e2cbbac8c4b0f8565d3950204543f069d47e1bcf70e77dddc9637b86a174",
       "source": "dist/scaffold/reference-scaffold.html"
     },
     "resolution-map.md": {
-      "sha256": "ff451530882892fc3d0ee2ae913ff04139837e446af50aba2fffc8aec1db29f3",
+      "sha256": "ae0bab9f7190e9dced2cb5d21c2ce08485e420d207609fe74adb0aa676b3f680",
       "source": "RESOLUTION-MAP.md"
     },
     "shell-spec.md": {
-      "sha256": "73376bb800c710431569ac25caa395404de0cb202792305dc84f763040cf5baa",
+      "sha256": "4a5695bc89824b4fc81b1d90322e47c670ec58fa4d9fad1c93ff440b14ca165f",
       "source": "SHELL-SPEC.md"
     },
+    "specimen-schematic-deloitte.html": {
+      "sha256": "65b24b856fa0d2b4c90f7896356504e75e0c758af3b69d5a085448a10aa29721",
+      "source": "dist/deloitte/specimen-schematic-deloitte.html"
+    },
+    "specimen-schematic-scaffold.html": {
+      "sha256": "42c832388a64e6a717a908685cdecee3515981f9c7fd0074e7bb62f1cd4f38c7",
+      "source": "dist/scaffold/specimen-schematic-scaffold.html"
+    },
     "strata-deloitte.css": {
-      "sha256": "3c6321a7a0260c96659b22b3a783b54e12c4220137c13fcbfc104868df6ccaa5",
+      "sha256": "e6c741e69e1ee734a66d094096c6ea14c265d29247e573b3d95eb135eea39a5f",
       "source": "dist/deloitte/strata.css"
     },
     "strata-icons.svg": {
@@ -53,11 +65,11 @@
       "source": "dist/deloitte/strata-icons.svg"
     },
     "strata-scaffold.css": {
-      "sha256": "e6658c1cafc18c8ffcc7ec56b08999776aa8bf9c2322679bf25afdf5e742cecf",
+      "sha256": "54f7e47156d2b58f823b9d253ec2160b2791270e1bde7b5efc48c4d0a58a76d5",
       "source": "dist/scaffold/strata.css"
     },
     "usage.md": {
-      "sha256": "386a55da81b4debbedbad90f196df271493f0c1e708c28d0c2c8a01b04aba061",
+      "sha256": "37e45cbce861e5e939e9a808549dcfd85c3e5d29b44e22ec622bd871e9f596eb",
       "source": "USAGE.md"
     }
   }

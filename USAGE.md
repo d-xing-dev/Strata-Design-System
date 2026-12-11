@@ -268,6 +268,66 @@ stepper encodes *your progress through a task*, with things done, current and no
 where every node in a route is equally settled and none is current. Wearing it would inherit
 revisit semantics that are false here.
 
+### `.st-schematic` — a picture of another product's page *(experimental, E-29)*
+
+**Applies to** a read-only picture of how **another** product arranges a page — an Anaplan
+board, worksheet or report captured for documentation — where each part can be selected to
+open its detail. People recognise the page by its layout, so the layout is the content.
+
+**It is not page layout.** `.st-grid` is our own structure and reflows at breakpoints; a
+schematic keeps the source's proportions or becomes a list. Never use it to lay out our own
+screens, and never change `--st-grid-columns` to imitate a source grid — the schematic owns
+`--st-schematic-columns` (12) for exactly that reason.
+
+```html
+<div class="st-schematic"><div class="st-schematic__page">
+  <div class="st-schematic__board" role="grid" aria-label="Page layout">
+    <div class="st-schematic__row" role="row">
+      <div class="st-schematic__cell" role="gridcell" aria-selected="false" data-marked
+           style="--col:1; --span:4">
+        <button class="st-tile st-tile--clickable" type="button" tabindex="0">
+          <span class="st-label st-schematic__type">Text</span>
+          <span class="st-tile__title st-body-sm">How to use this page</span>
+          <span class="st-helper st-schematic__meta">Text written by the page builder</span>
+          <span class="st-schematic__badges">
+            <span class="st-tag st-tag--sm">uses it<span class="st-visually-hidden">: Salary Cost GBP</span></span>
+            <span class="st-tag st-tag--sm st-tag--outline">no note</span>
+          </span>
+        </button></div>
+      …
+    </div>
+  </div>
+  <div class="st-schematic__lane"> <p class="st-label st-schematic__lanelabel">Side panel</p> … </div>
+</div></div>
+```
+
+**One board row is one `role="row"`**, and cards sit in it by `--col` and `--span`. Cards
+never span rows — the capture records none. **Sort cells by row, then column**, so tab order,
+reading order and visual order are the same.
+
+**The states are the tile's, plus one.** Hover, focus and selected are `.st-tile`'s own;
+selected is `aria-selected="true"` on the cell, which wears `.st-tile--selected`'s border.
+**Marked** (`data-marked` on the cell) is the parts that use a chosen object: a
+`--st-highlight` fill **and** a "uses it" chip carrying the object's name as visually hidden
+text. Never a border — the border is selection's, and a box can be both. Put a visible strip
+above the schematic naming the object and the count ("Showing the 3 cards that use X"), so the
+name is on screen, not only on hover.
+
+**Keyboard is the APG layout grid, and the consumer implements it.** One tab stop per grid
+(`tabindex="0"` on one button, `-1` on the rest); arrow keys move through the cells in order;
+Home/End within the row; Ctrl+Home/End within the grid; Enter or Space selects. The specimen
+page (`specimen-schematic.html`) carries the reference script. A button's accessible name is its
+content — never put an `aria-label` on it, or the badges disappear from it.
+
+**It becomes a list by itself.** Below 40rem (48rem with a lane) the container query drops
+placement and the same cells stack in order. When positions were not captured, add
+`.st-schematic--list`. A report is `__slide` frames, each with an `h3.st-schematic__slidelabel`
+and its own grid; a slide is a solid frame, never dashed, because dashed means a stated
+absence. Nothing captured is `.st-empty`, not a variant.
+
+**When it almost fits:** the arrangement does not matter to the reader — then it is a
+`collection`. If the parts are our own records, it is a card list (fork R1b), not a schematic.
+
 ### `.st-codeblock` — machine text, as a block
 
 **Applies to** a formula, a payload, a config fragment, an error response quoted verbatim —

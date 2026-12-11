@@ -1,0 +1,24 @@
+# Changelog
+
+What changed in Strata that a consumer must know about, newest first. One line per change:
+**Added / Changed / Deprecated / Removed / Fixed**, the class or token, and the ledger ID that
+holds the reason. The *why* lives in `ENCODE-LEDGER.md`; this file is the *what*.
+
+Entries collect under **Unreleased** until a release is cut (`update-strata`, "cut a
+release"), which moves them into a dated section and adds a line to `RELEASES.md`.
+
+**Experimental** items may change without a deprecation period. They are promoted to stable
+when a second consumer uses them, and the promotion is its own entry.
+
+## Unreleased
+
+- **Added (experimental)** `.st-schematic` with `__page`, `__board`, `__row`, `__cell`, `__lane`, `__lanelabel`, `__slide`, `__slidelabel`, `__type`, `__meta`, `__badges`, modifier `--list`, state `[data-marked]` — a read-only picture of another product's page. E-29 · SR-2
+- **Added (experimental)** tokens `--st-schematic-columns` (12) and `--st-schematic-lane` (168px). E-29
+- **Changed** `.st-tile--selected` also applies to `[aria-selected="true"] > .st-tile`. Existing markup is unaffected. E-29
+- **Added** `dist/<brand>/specimen-schematic.html`, generated and gated; packaging copies ship in `dist/skill-snapshot/`. E-29
+- **Changed** `production_check.py` accepts `tabindex="-1"` inside an ARIA composite (`grid`, `listbox`, `toolbar`, `tablist`, `menu`, `menubar`, `radiogroup`, `tree`, `treegrid`) when the composite has one tabbable element; a composite with none is still reported. E-29
+
+## Before 8 Dec 2026
+
+Not recorded here. `ENCODE-LEDGER.md` E-01 to E-28 and P-1 to P-4 hold every earlier change
+with its reason.

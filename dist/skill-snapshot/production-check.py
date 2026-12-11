@@ -123,6 +123,10 @@ def css_classes(text: str) -> set[str]:
     return set(CLASS_RE.findall(COMMENT_RE.sub(" ", text)))
 
 INTERACTIVE = {"a", "button", "input", "select", "textarea", "summary"}
+# [E-29] Roles whose author manages focus inside them (WAI-ARIA APG): one tab stop,
+# arrow keys for the rest. A -1 tabindex inside one of these is the pattern.
+COMPOSITE = {"grid", "treegrid", "listbox", "toolbar", "tablist", "menu", "menubar",
+             "radiogroup", "tree"}
 NAMEABLE = {"button", "a", "input", "select", "textarea"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
@@ -136,6 +140,7 @@ class _Scan(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack = []            # [(tag, attrs, is_review, is_product)]
+        self.composites = {}
         self.findings_raw = {"placeholders": [], "unreachable": [], "unlabelled": [],
                              "bespoke": set()}
         self.stylesheets = []
@@ -180,9 +185,27 @@ class _Scan(HTMLParser):
             if c and not c.startswith("st-"):
                 self.findings_raw["bespoke"].add(c)
 
+        if attrs.get("role") in COMPOSITE and tag not in VOID:
+            # [E-29] a composite widget manages its own focus (roving tabindex)
+            self._cid = getattr(self, "_cid", 0) + 1
+            self.stack[-1][1]["__cid"] = self._cid
+            self.composites[self._cid] = {"neg": [], "zero": False}
+
         if tag in INTERACTIVE:
             ti = attrs.get("tabindex")
-            if ti and ti.lstrip("-").isdigit() and int(ti) < 0:
+            owner = next((a["__cid"] for (_t, a, _r, _p) in reversed(self.stack)
+                          if "__cid" in a), None)
+            negative = bool(ti and ti.lstrip("-").isdigit() and int(ti) < 0)
+            if owner is not None:
+                # APG: one element of a composite is in the tab sequence and arrow keys
+                # reach the rest. -1 on the others is the pattern, not a defect -- unless
+                # NO element of the composite is tabbable, which traps nothing and reaches
+                # nothing, and is reported below.
+                if negative:
+                    self.composites[owner]["neg"].append((tag, attrs.get("class", "")))
+                else:
+                    self.composites[owner]["zero"] = True
+            elif negative:
                 self.findings_raw["unreachable"].append((tag, attrs.get("class", "")))
 
         if tag in NAMEABLE:
@@ -258,6 +281,9 @@ def _static(path: pathlib.Path, allow, system_css=None,
     out = []
     for m, txt in s.findings_raw["placeholders"]:
         out.append(f"placeholder copy ({m!r}) — {txt!r}")
+    for comp in s.composites.values():
+        if comp["neg"] and not comp["zero"]:
+            s.findings_raw["unreachable"].extend(comp["neg"])
     for t, c in s.findings_raw["unreachable"]:
         out.append(f"not keyboard-reachable — <{t}> class={c!r}")
     for t, c in s.findings_raw["unlabelled"]:

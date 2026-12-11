@@ -1,0 +1,29 @@
+--- a/build/make.py
++++ b/build/make.py
+@@ -762,6 +762,14 @@
+     with open(os.path.join(DIST, f"reference-{ACTIVE_BRAND}.html"), "w") as f:
+         f.write(refpkg)
+     print(f"reference    {len(ref)/1024:.1f} KB (+ packaging copy)")
++    # [E-29] Specimen pages: components with no home on the reference page (experimental
++    # ones first) still face the gate. Generated, never hand-written, same as reference.
++    import specimens
++    with open(os.path.join(DIST, "specimen-schematic.html"), "w") as f:
++        f.write(specimens.build_page())
++    with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w") as f:
++        f.write(specimens.build_page(specimens.skill_href()))
++    print("specimens    schematic (+ packaging copy)")
+     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
+     assert not bad, bad
+ 
+@@ -786,8 +794,9 @@
+     # it is checked there instead -- where its href actually resolves. Checking it in
+     # the wrong directory would report a defect that is not one, and teach everyone to
+     # ignore the gate.
+-    pc_mode, pc_findings = production_check.check([os.path.join(DIST, "reference.html")])
+-    print(f"production   [{pc_mode}] reference page, {len(pc_findings)} findings")
++    pc_mode, pc_findings = production_check.check([os.path.join(DIST, "reference.html"),
++                                                   os.path.join(DIST, "specimen-schematic.html")])
++    print(f"production   [{pc_mode}] reference page + specimen, {len(pc_findings)} findings")
+     assert not pc_findings, pc_findings
+ 
+     # The icon sprite is a build output too. It was not one until 21 Aug 2026: build.py

@@ -78,13 +78,18 @@ strata/
 │  ├─ icons.py        the shipping `st-i-*` sprite; emits dist/<brand>/strata-icons.svg
 │  ├─ snapshot.py     emits dist/skill-snapshot/ — the flattened copy the UX skill ships
 │  ├─ snapshot/       the one authored file that copy needs (its own README)
+│  ├─ check_env.py    checks this machine can run the full build; run it first
 │  └─ make.py         `python3 build/make.py` rebuilds everything
 ├─ LICENCE-AND-ATTRIBUTION.md
 └─ NOTICE
 ```
 
 Rebuild: `cd build && python3 make.py` (scaffold, the default) or
-`STRATA_BRAND=deloitte python3 make.py`. No dependencies beyond the Python standard library.
+`STRATA_BRAND=deloitte python3 make.py`. The build itself needs only the Python standard
+library, on **Python 3.10 or later** (`icons.py` uses a `str | None` annotation that older
+versions reject). The production check needs **Playwright with Chromium** for its full mode;
+without it, it drops to static mode. `python3 build/check_env.py` checks all of this and names
+the fix for anything missing.
 The build asserts on any failing contrast check, so a token edit that breaks an accessibility
 guarantee fails rather than shipping.
 

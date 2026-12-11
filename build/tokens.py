@@ -368,6 +368,25 @@ SHELL_CARBON = dict(
          "originally given."),
 )
 
+# [E-29, 2026-12-08, EXPERIMENTAL] The schematic draws ANOTHER product's page, so its
+# column count is that product's, not ours. It is deliberately not --st-grid-columns:
+# that token feeds .st-grid and every .st-col default, and setting it to 12 would
+# re-grid every page in every product.
+SCHEMATIC = {
+    "columns": 12,   # Anaplan New UX boards place cards on a 12-column width
+    "lane": 168,     # the side-panel lane (worksheet Insights, board side panel)
+}
+SCHEMATIC_PROV = dict(
+    src=None,
+    value="No Carbon equivalent.",
+    delta="added",
+    why=("Engagement request SR-2 (Anaplan Semantic Layer, UX-03). A read-only picture of a "
+         "captured Anaplan page must keep the source's 12-column proportions, so the column "
+         "count belongs to the component. 168px for the lane is the Draft's measured width: "
+         "wide enough for a 'no note' chip and a two-line title at the tile's 16px padding. "
+         "Experimental: promote when a second consumer uses it."),
+)
+
 # Density is declared once on the shell and inherited. Components read the density
 # variables, never the raw size scale.
 #

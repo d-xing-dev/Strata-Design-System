@@ -102,6 +102,17 @@ message and cannot be cited in a chat answer. Legitimate second view, poor only 
 horizon stated as its own band; `.st-empty` for "nothing depends on this", which is a real and
 useful answer rather than a failure.
 
+### Help users to recognise a page they built elsewhere *(experimental)*
+**Pattern:** `arrangement-schematic`.
+**When:** the person documents or inspects a page made in another product, recognises it by
+where its parts sit, and selects one part to see its detail. Captured Anaplan boards,
+worksheets and reports.
+**When not:** the arrangement carries no meaning for the reader — a `collection` is faster to
+scan. Our own records laid out as cards are fork R1b, not a schematic.
+**Resolves:** `.st-schematic` (E-29). Selection is the tile's border; matching parts are a
+highlight fill plus a word; one tab stop with arrow keys; a list below the width floor or when
+positions were not captured; `.st-empty` when nothing was captured.
+
 ### Help users when there is nothing, or something failed
 **Pattern:** `empty-state` — every flow has a non-success terminal, and this is the surface it
 lands on. Must say what is missing AND what to do.

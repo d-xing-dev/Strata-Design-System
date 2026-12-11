@@ -245,6 +245,9 @@ def build_css():
     add(f"  --st-container-margin: {T.GRID['margin']}px;")
     for k, v in T.SHELL.items():
         add(f"  --st-shell-{k}: {v/16:g}rem; /* {v}px */")
+    # [E-29] schematic: the source product's grid, not ours (see tokens.SCHEMATIC)
+    add(f"  --st-schematic-columns: {T.SCHEMATIC['columns']};")
+    add(f"  --st-schematic-lane: {T.SCHEMATIC['lane']/16:g}rem; /* {T.SCHEMATIC['lane']}px */")
     add("")
     add("  /* ---- density: declared on the shell, inherited by components ---- */")
     d = T.DENSITY["comfortable"]
@@ -598,7 +601,10 @@ select.st-field { -webkit-appearance: none; appearance: none; padding-right: 40p
 }
 .st-tile--clickable { cursor: pointer; text-decoration: none; transition: box-shadow var(--st-duration-fast) var(--st-ease-standard), border-color var(--st-duration-fast) var(--st-ease-standard); }
 .st-tile--clickable:hover { border-color: var(--st-border-subtle-01); box-shadow: var(--st-elevation-02); }
-.st-tile--selected { border-color: var(--st-border-interactive); border-width: 2px; padding: calc(var(--st-space-05) - 1px); }
+/* [E-29] The ARIA state is joined to the class, so a selectable tile inside a grid cell
+   (aria-selected on the cell) wears the same expression and cannot drift from it. */
+.st-tile--selected, [aria-selected="true"] > .st-tile {
+  border-color: var(--st-border-interactive); border-width: 2px; padding: calc(var(--st-space-05) - 1px); }
 .st-tile__title { font-weight: 600; margin: 0 0 var(--st-space-02); }
 .st-tile__body { margin: 0; color: var(--st-text-secondary); font-size: var(--st-type-body-sm-size); line-height: var(--st-type-body-sm-lh); }
 /* [6 Sep 2026] A clickable tile that does NOT navigate must be a real <button>, or it is
@@ -1672,6 +1678,69 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
                                    border-color: var(--st-text-primary); }
 
 /* ==========================================================================
+   Schematic — [E-29, 2026-12-08, EXPERIMENTAL] from engagement request SR-2
+   ========================================================================== */
+/* A read-only picture of how ANOTHER surface arranges its parts — an Anaplan board,
+   worksheet or report — where each part is selectable. It is not page layout: `.st-grid`
+   is our own structure and reflows; this keeps the source's proportions or, when it
+   cannot, becomes an ordered list. Nothing in between, because a squeezed schematic is
+   no longer recognisable and recognition is its whole job.
+   Convention, not invention (proposals/SR-2/record.md §3): selected = the tile's solid
+   accent border; matching parts = a highlight fill plus a word, as find-in-page does;
+   keyboard = the APG layout grid (one tab stop, arrow keys). */
+.st-schematic { container: st-schematic / inline-size; }
+.st-schematic__page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--st-space-05);
+                      align-items: start; }
+.st-schematic__page:has(> .st-schematic__lane) {
+  grid-template-columns: minmax(0, 1fr) var(--st-schematic-lane); }
+/* The board, the lane and each slide are recessed fields the parts sit on — the
+   panel-box surface, because each is a fragment of another product, not a record. */
+.st-schematic__board, .st-schematic__lane {
+  display: flex; flex-direction: column; gap: var(--st-space-04); min-width: 0;
+  padding: var(--st-space-05); background: var(--st-layer-accent-01);
+  border: 1px solid var(--st-border-subtle-01); border-radius: var(--st-radius-lg); }
+/* One board row = one ARIA row = one 12-track grid. Rows are independent grids so the
+   row element can stay a real element (no display: contents, which strips its role in
+   some screen readers). Cards therefore never span rows — the capture records none. */
+.st-schematic__row { display: grid; gap: var(--st-space-04);
+  grid-template-columns: repeat(var(--st-schematic-columns), minmax(0, 1fr)); }
+.st-schematic__cell { display: flex; min-width: 0;
+  grid-column: var(--col, auto) / span var(--span, var(--st-schematic-columns)); }
+.st-schematic__cell > .st-tile { width: 100%; display: flex; flex-direction: column;
+                                 gap: var(--st-space-02); }
+.st-schematic__type { color: var(--st-text-secondary); }
+.st-schematic__cell .st-tile__title { margin: 0; overflow-wrap: anywhere; }
+.st-schematic__meta { color: var(--st-text-secondary); }
+/* P-2 holds: a chip never wraps inside itself; the ROW wraps, one chip at a time. */
+.st-schematic__badges { display: flex; flex-wrap: wrap; gap: var(--st-space-02);
+                        margin-top: auto; padding-top: var(--st-space-02); }
+/* Marked: the parts that use the chosen object. A fill plus the word, never a border —
+   the border is selection's, and the two must stay tellable apart when both apply. */
+.st-schematic__cell[data-marked] > .st-tile { background: var(--st-highlight); }
+.st-schematic__lanelabel, .st-schematic__slidelabel { margin: 0; color: var(--st-text-secondary); }
+/* A slide is a solid frame. Never dashed: a dashed border-strong edge means a stated
+   absence in this system (.st-empty, .st-lineage__horizon). */
+.st-schematic__slide { display: flex; flex-direction: column; gap: var(--st-space-04);
+  padding: var(--st-space-04); background: var(--st-layer-01);
+  border: 1px solid var(--st-border-subtle-01); border-radius: var(--st-radius-md); }
+.st-schematic__slide + .st-schematic__slide { margin-top: 0; }
+/* The list: positions not captured (consumer adds --list), or too narrow to keep the
+   proportions (the container decides). Same markup, same states, placement removed. */
+.st-schematic--list .st-schematic__page { grid-template-columns: minmax(0, 1fr); }
+.st-schematic--list .st-schematic__row { grid-template-columns: minmax(0, 1fr); }
+.st-schematic--list .st-schematic__cell { grid-column: 1 / -1; }
+@container st-schematic (max-width: 40rem) {
+  .st-schematic__page { grid-template-columns: minmax(0, 1fr); }
+  .st-schematic__row { grid-template-columns: minmax(0, 1fr); }
+  .st-schematic__cell { grid-column: 1 / -1; }
+}
+@container st-schematic (max-width: 48rem) {
+  .st-schematic__page:has(> .st-schematic__lane) { grid-template-columns: minmax(0, 1fr); }
+  .st-schematic__page:has(> .st-schematic__lane) .st-schematic__row { grid-template-columns: minmax(0, 1fr); }
+  .st-schematic__page:has(> .st-schematic__lane) .st-schematic__cell { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
    Steps — `navigation-set`, stepper form
 
    Extracted from Carbon's ProgressIndicator. States map 1:1 (complete, current,
@@ -2480,6 +2549,12 @@ AUDIT_PAIRS = [
     ("Panel box text on box",          "text-primary",    "layer-accent-01",       4.5, "AA"),
     ("Panel box label on box",         "text-secondary",  "layer-accent-01",       4.5, "AA"),
     ("Panel attention dot on panel",   "support-warning", "layer-01",              3.0, "AA"),
+    # [E-29] schematic, experimental: a marked part is a highlight fill under real text
+    ("Schematic marked title on fill", "text-primary",    "highlight",             4.5, "AA"),
+    ("Schematic marked meta on fill",  "text-secondary",  "highlight",             4.5, "AA"),
+    ("Schematic selected edge on fill","border-interactive","highlight",           3.0, "AA"),
+    ("Schematic type label on tile",   "text-secondary",  "layer-02",              4.5, "AA"),
+    ("Schematic lane label on field",  "text-secondary",  "layer-accent-01",       4.5, "AA"),
     ("Helper text on layer-01",        "text-helper",     "layer-01",              4.5, "AA"),
     ("Placeholder on field-01",        "text-placeholder","field-01",              4.5, "AA"),
     ("Placeholder on field-02",        "text-placeholder","field-02",              4.5, "AA"),

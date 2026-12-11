@@ -56,6 +56,7 @@ DOCS = {
     "PATTERNS.md": "patterns.md",
     "RESOLUTION-MAP.md": "resolution-map.md",
     "SHELL-SPEC.md": "shell-spec.md",
+    "CHANGELOG.md": "changelog.md",          # [E-29] what changed, for the consuming skills
     "LICENCE-AND-ATTRIBUTION.md": "LICENCE-AND-ATTRIBUTION.md",
     "NOTICE": "NOTICE",
 }
@@ -104,6 +105,9 @@ def _plan() -> tuple[list[tuple[str, str]], list[str]]:
         ref = os.path.join(DIST, b, f"reference-{b}.html")
         if os.path.exists(ref):
             pairs.append((ref, f"reference-{b}.html"))
+        spec = os.path.join(DIST, b, f"specimen-schematic-{b}.html")   # [E-29]
+        if os.path.exists(spec):
+            pairs.append((spec, f"specimen-schematic-{b}.html"))
 
     icons = os.path.join(DIST, brands[0], "strata-icons.svg")
     for b in brands:
@@ -206,14 +210,15 @@ def emit(strict: bool = True) -> list[str]:
     # Both pages once shipped rendering unstyled; the reader concluded the system looks
     # like that. Prove it, do not assume the href is right.
     import production_check
-    refs = [os.path.join(OUT, f"reference-{b}.html") for b in brands
-            if os.path.exists(os.path.join(OUT, f"reference-{b}.html"))]
+    refs = [os.path.join(OUT, f"{page}-{b}.html") for b in brands
+            for page in ("reference", "specimen-schematic")
+            if os.path.exists(os.path.join(OUT, f"{page}-{b}.html"))]
     if refs:
         mode, findings = production_check.check(refs)
         if findings:
             raise SystemExit("SNAPSHOT REFUSED — packaging reference page fails its own gate\n  "
                              + "\n  ".join(findings))
-        print(f"snapshot     [{mode}] packaging reference pages clean ({len(refs)})")
+        print(f"snapshot     [{mode}] packaging pages clean ({len(refs)})")
 
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump({"brands": brands, "files": written}, f, indent=2, sort_keys=True)

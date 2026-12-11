@@ -13,6 +13,8 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
 | `NOTICE`, `LICENCE-AND-ATTRIBUTION.md` | **Any artefact rendered from either stylesheet** | Strata derives from IBM Carbon under Apache-2.0, which requires the NOTICE to travel with derivative distributions |
 | `reference-scaffold.html`, `reference-deloitte.html` | **Before writing any layout CSS** | One assembled screen, laid out entirely with system classes. The only artefact that transmits composition |
 | `usage.md` | Whenever a component almost fits | When each applies, when it does not, and what to do when it nearly does |
+| `specimen-schematic-scaffold.html`, `specimen-schematic-deloitte.html` | When a region draws another product's page | Generated specimen of `.st-schematic` (experimental, E-29): every state, the list, the empty case, and the reference keyboard script |
+| `changelog.md` | **At the start of every engagement session** | What changed in the system since you last looked, one line each, with the ledger ID |
 | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
 | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
 
@@ -62,6 +64,7 @@ inventory is a duplicated system, which is worse than the gap it closed.
 | Tag | `.st-tag` + `--sm` `--lg` `--outline` `--interactive` and hue modifiers |
 | Notification | `.st-note` + `--error` `--success` `--warning` |
 | Tile | `.st-tile` `.st-tile--clickable` `.st-tile--selected` (`__title` / `__body`). A tile that acts rather than navigates must be a real `<button>`; `button.st-tile` resets the UA font, alignment and width so it needs no inline style |
+| Schematic *(experimental)* | `.st-schematic` `__page` `__board` `__row` `__cell` `__lane` `__lanelabel` `__slide` `__slidelabel` `__type` `__meta` `__badges`, `--list`, `[data-marked]` — a picture of another product's page, never our own layout |
 | Tabs | `.st-tablist` `.st-tab` — the list scrolls itself when the tabs do not fit; it never widens the page |
 | Modal | `.st-modal` + `--xs` `--sm` `--lg`, `.st-modal-scrim` |
 | Calendar | `.st-cal` `.st-day` + `--selected` `--start` `--end` `--inrange` `--today` `--muted` |
