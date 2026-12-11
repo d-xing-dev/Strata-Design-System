@@ -12,11 +12,16 @@ when a second consumer uses them, and the promotion is its own entry.
 
 ## Unreleased
 
+Nothing yet.
+
+## 2026-12-11 — first release (commit dc03428)
+
 - **Added (experimental)** `.st-schematic` with `__page`, `__board`, `__row`, `__cell`, `__lane`, `__lanelabel`, `__slide`, `__slidelabel`, `__type`, `__meta`, `__badges`, modifier `--list`, state `[data-marked]` — a read-only picture of another product's page. E-29 · SR-2
 - **Added (experimental)** tokens `--st-schematic-columns` (12) and `--st-schematic-lane` (168px). E-29
 - **Changed** `.st-tile--selected` also applies to `[aria-selected="true"] > .st-tile`. Existing markup is unaffected. E-29
 - **Added** `dist/<brand>/specimen-schematic.html`, generated and gated; packaging copies ship in `dist/skill-snapshot/`. E-29
 - **Changed** `production_check.py` accepts `tabindex="-1"` inside an ARIA composite (`grid`, `listbox`, `toolbar`, `tablist`, `menu`, `menubar`, `radiogroup`, `tree`, `treegrid`) when the composite has one tabbable element; a composite with none is still reported. E-29
+- **Known issue** building on Windows fails with `UnicodeEncodeError` unless `PYTHONUTF8=1` is set. Fixed by E-30 (MP-1), in the next release.
 
 ## Before 8 Dec 2026
 

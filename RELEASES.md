@@ -10,6 +10,6 @@ anything experimental it carries.
 
 | Date | Label | Ledger | Build state (both brands) | Experimental in it |
 |---|---|---|---|---|
-| — | *(no release cut yet)* | — | — | — |
+| 2026-12-11 | First release · commit `dc03428` | E-29 | Both brands built on Windows by the SR-2 handover (marked done); 358 checks, 0 AA failing; production check `[full]`, 0 findings | `.st-schematic`, `--st-schematic-columns`, `--st-schematic-lane` |
 
-The first release, when cut, will contain E-29 and close the Unreleased section.
+**Known issue in this release:** the build needs `PYTHONUTF8=1` on Windows. E-30 (MP-1) fixes it.
