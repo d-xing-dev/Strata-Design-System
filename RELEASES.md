@@ -10,6 +10,9 @@ anything experimental it carries.
 
 | Date | Label | Ledger | Build state (both brands) | Experimental in it |
 |---|---|---|---|---|
+| 2026-12-13 | Second release · commit `e710652` | E-30 to E-40 | Both brands built on Windows by the MP-1, SR-P09 and SR-P05 handovers (marked done), without `PYTHONUTF8`; 376 checks, 0 AA failing; production check `[full]`, reference page + 2 specimens, 0 findings; snapshot 19 files, clean | `.st-toast__action`, `.st-shell__panel--wide`, `--st-shell-panel-wide`, `.st-stat--compact` |
 | 2026-12-11 | First release · commit `dc03428` | E-29 | Both brands built on Windows by the SR-2 handover (marked done); 358 checks, 0 AA failing; production check `[full]`, 0 findings | `.st-schematic`, `--st-schematic-columns`, `--st-schematic-lane` |
 
-**Known issue in this release:** the build needs `PYTHONUTF8=1` on Windows. E-30 (MP-1) fixes it.
+**Known issue in the 2026-12-11 release:** the build needs `PYTHONUTF8=1` on Windows. Fixed in the 2026-12-13 release by E-30 (MP-1).
+
+**Action needed with the 2026-12-13 release:** `production-check.py` fails every document with a shell that does not declare `data-screen` (E-34). The UX skills must emit it (skill brief of 13 Dec, Change 5).

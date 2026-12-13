@@ -13,11 +13,11 @@
       "source": "NOTICE"
     },
     "README.md": {
-      "sha256": "fc53062ab0da08bbb15c481778e74dd0a998d1a950d0875568a5e28b17528e69",
+      "sha256": "33000f723658fbd36342ae7cc88e6a9bfb4ffa8a6ba9f4ca4b84c299190aafd7",
       "source": "build/snapshot/README.md (authored, state block generated)"
     },
     "changelog.md": {
-      "sha256": "bfff3226c58200ddf4b4166190cb086eecd4b866b96c0b97b973a85bb660066f",
+      "sha256": "4bf694d2a380144318966ec586d2f989aa204f16965afc3fea93454a4e1be6f4",
       "source": "CHANGELOG.md"
     },
     "composition.md": {

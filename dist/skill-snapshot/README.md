@@ -216,7 +216,7 @@ ring and its success colour as the same literal.
 > |---|---|---|
 > | `LICENCE-AND-ATTRIBUTION.md` | `LICENCE-AND-ATTRIBUTION.md` | `f3e3c534c51f` |
 > | `NOTICE` | `NOTICE` | `71997f0d924a` |
-> | `changelog.md` | `CHANGELOG.md` | `bfff3226c582` |
+> | `changelog.md` | `CHANGELOG.md` | `4bf694d2a380` |
 > | `composition.md` | `COMPOSITION.md` | `cb949fd27fca` |
 > | `patterns.md` | `PATTERNS.md` | `8578c106437a` |
 > | `production-check.py` | `build/production_check.py` | `f617bc10b82c` |

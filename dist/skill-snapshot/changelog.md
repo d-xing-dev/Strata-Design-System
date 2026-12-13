@@ -12,6 +12,10 @@ when a second consumer uses them, and the promotion is its own entry.
 
 ## Unreleased
 
+Nothing yet.
+
+## 2026-12-13 — second release (commit e710652)
+
 - **Changed — action needed** every document with a shell must declare `data-screen="top"` or `data-screen="detail"` on `.st-shell__main` (or on each screen container), and every detail screen must show one way back. `production-check.py` fails otherwise. E-34 · SR-P05
 - **Added** `.st-back` — the back link for a detail screen in the task shell, where `.st-crumb` is hidden. Never both on one screen. E-34 · SR-P05
 - **Added** `.st-tag--bold` — the solid status tag, only when status is the key a list or table is scanned by. The dot-chip stays the default. E-35 · SR-P01
