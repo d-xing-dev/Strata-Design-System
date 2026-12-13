@@ -33,12 +33,12 @@ elsewhere can point at one.
 | Region | Class | Job | Present when |
 |---|---|---|---|
 | `app.identity` | `.st-shell__brand` | Whose product this is, which product | Always |
-| `app.primary-nav` | `.st-shell__nav` | Top-level routes | Always |
-| `app.locator` | `.st-crumb` | Where in the hierarchy I am now | Always |
+| `app.primary-nav` | `.st-shell__nav` in the header, **or** `.st-shell__rail` | Top-level routes | Always. One place per product (E-37) |
+| `app.locator` | `.st-crumb`, or `.st-back` in the task shell | Where I am, and the way back | **Every screen below the top level** (E-34) |
 | `app.content` | `.st-shell__main` | The page | Always |
 | `app.account` | `.st-shell__account` | Who I am acting as, and how to leave | Always |
 | `app.work-waiting` | `.st-waiting` | What has been handed to me | **Any flow crosses personas** |
-| `app.secondary-nav` | `.st-shell__rail` | Within-section routes | **Nav depth ≥ 2** |
+| `app.secondary-nav` | `.st-shell__rail`, or `.st-tablist` in the page when the rail carries primary navigation | Within-section routes | **Nav depth ≥ 2** |
 | `app.transient` | `.st-toasts` | System messages that pass | A `notification-transient` region exists |
 | `app.subject-state` | `.st-statusband` | The state of the thing being worked on | **Product state persists across screens and changes what to trust** |
 | `app.utility` | `.st-shell__util` | Search, help, settings | **Cap of four.** Each needs a named reason |
@@ -135,12 +135,43 @@ The products differ on which of the three jobs dominates.
 |---|---|---|
 | Shape of work | Work arrives, you clear it | You navigate a structure |
 | `app.work-waiting` | Prominent — full pill, count and label | Badge — count only, label to screen readers |
-| `app.locator` | Hidden — there is no hierarchy to be lost in | Prominent |
+| `app.locator` | The trail is hidden; a detail screen shows `.st-back` in its place | The trail, prominent |
 | `app.secondary-nav` | Usually absent | Usually present |
 | Typical products | Approval, review, exception handling | Planning models, registries, hierarchies |
 
 Same regions, different prominence. One shell trying to serve both gives you a rail nobody uses
 and a queue nobody finds.
+
+## What is required, and what is a pattern *(E-37, 13 Dec 2026)*
+
+Three test engagements copied the frame of a shipped product (Atlassian, PatternFly), and this
+spec changed it: both references carry their main navigation in a left rail, and this spec put
+it in the header. A frame that people already know is worth more than a frame this document
+prefers. So the spec now separates what every product must have from what it chooses.
+
+**Required in every product:**
+
+- the landmarks: banner (the header), navigation, main, and complementary when a panel is open;
+- the way back on every screen below the top level (E-34);
+- `app.work-waiting` **whenever a flow crosses personas**. This stays a requirement. It is the
+  one region this shell derives and does not borrow, and a handoff with no surface is a handoff
+  nobody sees. A copied frame that has no such surface gains one.
+
+**Chosen once per product, at binding, with the shell variant:**
+
+- **Where primary navigation sits.**
+  - *Default:* the header, `.st-shell__nav`.
+  - *Use the rail instead when:* the copied frame carries its navigation in a left rail, or
+    the top-level routes do not fit the header at 1024px. The rail then takes
+    `data-region="app.primary-nav"` and `aria-label="Primary"`, the header has no
+    `.st-shell__nav`, and within-section routes move to `.st-tablist` in the page or to the
+    rail's one level of nesting.
+  - A product never has both. Two primary navigations are two answers to "where am I".
+- **Where utilities sit** (the cap of four stays).
+
+**When the rail carries primary navigation, the header holds `.st-shell__menu`**: a ghost
+button with `aria-controls` pointing at the rail and `aria-expanded`. It shows only below
+672px, where the rail is hidden, and opens it by setting `data-open="true"`.
 
 ## What is deliberately absent
 
@@ -182,5 +213,8 @@ wrong rather than watching it get quietly replaced.
 - `app.primary-nav` and `app.secondary-nav` mark the current item with `aria-current="page"`, and
   carry weight and a border as well as colour so the state survives greyscale.
 - `.st-crumb` states position in text, not only by highlight.
+- When the rail carries the primary navigation, `.st-shell__menu` in the header opens it below
+  672px. Navigation that cannot be reached at a width is navigation that does not exist there.
+- A detail screen shows its way back (`.st-crumb` or `.st-back`) and declares `data-screen`.
 - The rail is hidden below 672px and opened with `data-open="true"`; the header nav must remain
   reachable at that width.

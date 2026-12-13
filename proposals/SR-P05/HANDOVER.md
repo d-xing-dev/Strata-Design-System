@@ -1,6 +1,6 @@
 # Handover — SR-P05 · way back, bold tag, toast action, shell, wide panel, compact stat (E-34 to E-40)
 
-Status: pending
+Status: done 2026-12-13
 Written: 2026-12-13, by the `update-strata` skill (Strata project in Claude)
 Why local: the patch changes `build/make.py`, which is protected from remote writes; final
 build and commit.

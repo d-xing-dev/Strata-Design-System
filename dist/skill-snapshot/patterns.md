@@ -137,8 +137,13 @@ rather than *loading* — the job slot's words are what tell those apart.
 - **Appearance axes are product-constant.** Chrome, table-header treatment, shell variant,
   density, register: chosen once per product at binding, in the appearance config, recorded in
   the ledger. Screens never re-choose.
-- **The dot-chip is the one non-variable element.** One tag expression, everywhere, every
-  product.
+- **The dot-chip is the default tag in every product, and no appearance axis varies it.**
+  Since E-35 there is one named exception: `.st-tag--bold`, when status is the key a list is
+  scanned by. Which of the two applies is decided by that rule, never by taste or by product.
+- **One way back on every screen below the top level (E-34).** A breadcrumb or a back link,
+  never neither, never both. The gate checks it.
+- **The screen's composition decides emphasis (E-39).** A component's default size never
+  overrides the screen's anchor.
 - **Expression consistency is gated.** The looking-gate's fifth question: does every instance
   of the same pattern wear the same expression, and do any two patterns share one without a
   separating cue? Judged against the map's fork rules.

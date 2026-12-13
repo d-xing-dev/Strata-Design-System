@@ -246,6 +246,8 @@ def build_css():
     for k, v in T.SHELL.items():
         add(f"  --st-shell-{k}: {v/16:g}rem; /* {v}px */")
     # [E-29] schematic: the source product's grid, not ours (see tokens.SCHEMATIC)
+    add(f"  --st-shell-panel-wide: clamp({T.PANEL_WIDE['min']/16:g}rem, {T.PANEL_WIDE['share']}vw, "
+        f"{T.PANEL_WIDE['max']/16:g}rem); /* {T.PANEL_WIDE['min']}px to {T.PANEL_WIDE['max']}px */")
     add(f"  --st-schematic-columns: {T.SCHEMATIC['columns']};")
     add(f"  --st-schematic-lane: {T.SCHEMATIC['lane']/16:g}rem; /* {T.SCHEMATIC['lane']}px */")
     add("")
@@ -585,6 +587,29 @@ select.st-field { -webkit-appearance: none; appearance: none; padding-right: 40p
 .st-tag--interactive:hover { background: var(--st-layer-hover-01); }
 .st-tag__x { display: grid; place-items: center; width: 16px; height: 16px; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; border-radius: var(--st-radius-full); }
 .st-tag__x:hover { background: var(--st-background-hover); }
+/* E-35: the bold tag. For ONE job: status is the key a person scans a long list or
+   table by. The fill replaces the dot, the word stays (never colour alone). Solid
+   grade 60 with white text in light, grade 40 with dark text in dark -- the same
+   grades the dot uses. Three fills were rendered on a 16-row table: the tint
+   (grade 20) and the bright fill (grade 40 in light) did not separate red from
+   amber at a glance, because the luminance ladder gives every hue the same
+   lightness at one grade; the solid did. Not for filters: never with --interactive. */
+.st-tag--bold { border-color: transparent; background: var(--st-neutral-60); color: var(--st-text-inverse); }
+.st-tag--bold::before { content: none; }
+.st-tag--bold.st-tag--blue    { background: var(--st-blue-60); }
+.st-tag--bold.st-tag--teal    { background: var(--st-teal-60); }
+.st-tag--bold.st-tag--green   { background: var(--st-green-60); }
+.st-tag--bold.st-tag--amber   { background: var(--st-amber-60); }
+.st-tag--bold.st-tag--red     { background: var(--st-red-60); }
+.st-tag--bold.st-tag--magenta { background: var(--st-magenta-60); }
+[data-theme="dark"] .st-tag--bold                 { background: var(--st-neutral-40); }
+[data-theme="dark"] .st-tag--bold.st-tag--blue    { background: var(--st-blue-40); }
+[data-theme="dark"] .st-tag--bold.st-tag--teal    { background: var(--st-teal-40); }
+[data-theme="dark"] .st-tag--bold.st-tag--green   { background: var(--st-green-40); }
+[data-theme="dark"] .st-tag--bold.st-tag--amber   { background: var(--st-amber-40); }
+[data-theme="dark"] .st-tag--bold.st-tag--red     { background: var(--st-red-40); }
+[data-theme="dark"] .st-tag--bold.st-tag--magenta { background: var(--st-magenta-40); }
+.st-tag--bold.st-tag--icon > svg { color: currentColor; }
 
 /* ==========================================================================
    Tile
@@ -1177,6 +1202,23 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
 
 /* The two variants. Same regions, different prominence. A shell that tries to
    serve both gives you a rail nobody uses and a queue nobody finds. */
+/* E-34: the way back. A screen below the top level shows a breadcrumb or a back link,
+   never neither. The task shell hides the trail (a queue has no hierarchy to be lost
+   in), so there the back link takes the same slot. Never both on one screen. It is the
+   .st-link expression with a chevron drawn in CSS, so it scales with the text. */
+.st-back { display: inline-flex; align-items: center; gap: var(--st-space-03);
+           padding-block: var(--st-space-04); color: var(--st-link-primary); text-decoration: none;
+           font: 600 var(--st-type-body-sm-size)/var(--st-type-body-sm-lh) var(--st-font-sans); }
+.st-back::before { content: ""; width: 0.45em; height: 0.45em; margin-inline-start: 2px;
+                   border: solid currentColor; border-width: 0 0 1.5px 1.5px;
+                   transform: rotate(45deg); }
+.st-back:hover { color: var(--st-link-hover); text-decoration: underline; text-underline-offset: 2px; }
+.st-back:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 1px;
+                         border-radius: var(--st-radius-xs); }
+/* E-37: when the rail carries the primary navigation, this button opens it below
+   672px, where the rail is hidden. Shown only there. */
+.st-shell__menu { display: none; }
+@media (max-width: 671px) { .st-shell__menu { display: inline-flex; } }
 .st-shell--task .st-crumb { display: none; }
 .st-shell--task .st-waiting { height: var(--st-size-md); font-weight: 600; }
 .st-shell--explorer .st-waiting { padding-inline: var(--st-space-03); }
@@ -1254,8 +1296,10 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
    dismissed is safer -- and toast is for confirmations of an action the person
    just took, where the information is genuinely disposable.
 
-   Never carry an error or anything actionable in a toast. If it needs a
-   response, it must not be able to disappear before the response.
+   Never carry an error in a toast. If it needs a response, it must not be able to
+   disappear before the response. [E-36] One OPTIONAL action is allowed
+   (.st-toast__action on a ghost button): ignoring it loses nothing, it commits
+   nothing that cannot be reversed, and it asks no question. See USAGE.md.
    ========================================================================== */
 .st-toast { display: flex; gap: var(--st-space-04); padding: var(--st-space-04) var(--st-space-05);
             background: var(--st-layer-02); color: var(--st-text-primary);
@@ -1267,6 +1311,7 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
 .st-toast--info    { border-left-color: var(--st-support-info); }
 .st-toast__body { flex: 1; min-width: 0; }
 .st-toast__title { font-weight: 600; }
+.st-toast__action { flex: none; align-self: center; }
 .st-toast__close { border: 0; background: none; color: var(--st-icon-secondary); cursor: pointer;
                    width: 20px; height: 20px; border-radius: var(--st-radius-sm); line-height: 1; }
 .st-toast__close:hover { background: var(--st-layer-hover-01); color: var(--st-icon-primary); }
@@ -1381,6 +1426,14 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
                    border-inline-start: 1px solid var(--st-border-subtle-01);
                    overflow: hidden; }
 .st-shell__panel[data-open="false"], .st-shell__panel:not([data-open]) { display: none; }
+/* E-38 (experimental): the wide pane, for a record with more jobs than 320px holds.
+   The shell reads one width variable, so the modifier re-points it and every rule
+   that uses the width follows. Chosen once per product, like the other shell choices. */
+.st-shell:has(> .st-shell__panel--wide[data-open="true"]) { --st-shell-panel: var(--st-shell-panel-wide); }
+@media (min-width: 1056px) {
+  .st-shell:has(> .st-shell__panel--wide[data-open="true"]) ~ .st-toasts {
+             inset-inline-end: calc(var(--st-shell-panel-wide) + var(--st-space-05)); }
+}
 .st-panel__head { flex: none; display: flex; align-items: flex-start; gap: var(--st-space-03);
                   padding: var(--st-space-05); }
 .st-panel__title { flex: 1; min-width: 0; margin: 0;
@@ -1474,6 +1527,16 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
                                        justify-self: end; width: min(100%, 28rem);
                                        border-inline-start: 1px solid var(--st-border-strong-01);
                                        box-shadow: var(--st-elevation-01); }
+  .st-shell__panel--wide[data-open="true"] { width: min(100%, 37.5rem); }
+}
+/* E-40: below 672px the rail is hidden, but the rule above still reserved its column
+   whenever the panel was open, so the page was squeezed into what was left (224px
+   of a 480px screen). One column here, as the shell already says for the closed case. */
+@media (max-width: 671px) {
+  .st-shell:has(> .st-shell__panel[data-open="true"]) {
+            grid-template-columns: 1fr; grid-template-areas: "header" "main"; }
+  .st-shell:has(> .st-statusband):has(> .st-shell__panel[data-open="true"]) {
+            grid-template-areas: "header" "band" "main"; }
 }
 
 /* ==========================================================================
@@ -1835,6 +1898,14 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
                       transition: width var(--st-duration-slow) var(--st-ease-standard); }
 .st-meter--warn > i, .st-stat__meter--warn > i { background: var(--st-support-warning); }
 /* A missing figure must never look like a zero. */
+/* E-39 (experimental): the stat when it is NOT the anchor of the screen. Same anatomy,
+   figure at the heading-md step, no elevation. The screen's composition decides
+   emphasis; a component's default size does not. */
+.st-stat--compact { padding: var(--st-space-04); gap: 0; border-radius: var(--st-radius-md);
+                    box-shadow: none; }
+.st-stat--compact .st-stat__figure {
+  font: var(--st-type-heading-md-weight) var(--st-type-heading-md-size)/var(--st-type-heading-md-lh) var(--st-font-sans);
+  letter-spacing: var(--st-type-heading-md-ls); }
 .st-stat--unavailable .st-stat__figure { color: var(--st-text-secondary); font-weight: 400;
                                          font-size: var(--st-type-heading-md-size); font-style: italic; }
 
@@ -2429,6 +2500,7 @@ a.st-code:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 1p
   .st-toast { border-left-width: 3px; }
   .st-search__field .st-field { border-color: ButtonText; }
   .st-statusband a, .st-note a, .st-toast a, .st-empty a { color: LinkText; }
+  .st-back { color: LinkText; }
   .st-skeleton { border: 1px solid GrayText; }
   .st-loading__spinner { border-color: CanvasText; border-top-color: Highlight; }
   .st-review { border-color: CanvasText; }
@@ -2490,6 +2562,8 @@ AUDIT_PAIRS = [
     ("Work-waiting border on header",  "border-subtle-01","layer-01",              1.0, "advisory"),
     ("Avatar initials on avatar",      "text-primary",    "layer-accent-01",       4.5, "AA"),
     ("Toast body on toast",            "text-primary",    "layer-02",              4.5, "AA"),
+    ("Toast action on toast",          "link-primary",    "layer-02",              4.5, "AA"),
+    ("Back link on page",              "link-primary",    "background",            4.5, "AA"),
     ("Toast success rule on toast",    "support-success", "layer-02",              3.0, "AA"),
     ("Toast warning rule on toast",    "support-warning", "layer-02",              3.0, "AA"),
     ("Toast info rule on toast",       "support-info",    "layer-02",              3.0, "AA"),
@@ -2685,6 +2759,15 @@ def audit():
                              fg=f"{hue}.{60 if idx == 0 else 40}", bg="layer-01",
                              fg_hex=dot, bg_hex=chip, ratio=r2, need=3.0, sev="advisory",
                              ok=r2 >= 3.0))
+        # bold tag (E-35): the label on the solid fill, every hue and the neutral
+        bold_txt = resolve(T.SEMANTIC["text-inverse"][idx])
+        for hue in ["neutral"] + TAG_HUES:
+            fill = PALETTE[hue][60 if idx == 0 else 40]
+            r4 = contrast(bold_txt, fill)
+            rows.append(dict(theme=theme, label=f"Bold tag label on fill — {hue}",
+                             fg="text-inverse", bg=f"{hue}.{60 if idx == 0 else 40}",
+                             fg_hex=bold_txt, bg_hex=fill, ratio=r4, need=4.5, sev="AA",
+                             ok=r4 >= 4.5))
         for label, fgs, bgs, need, sev in APPEARANCE_PAIRS:
             f = composite(fgs[idx], resolve(bgs[idx]))
             b = resolve(bgs[idx])

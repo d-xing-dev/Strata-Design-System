@@ -75,7 +75,9 @@ anticipation.
 | `unbounded-entry` | `.st-field` / `textarea.st-field` | Hairline field, white fill, radius 8, label always present. `--strong` is the accessible-boundary fallback |
 | `constrained-entry` | `.st-field` — `.st-field--date` for dates | `tabular-nums` on numeric and date fields |
 | `filter-set` | `select.st-field` and/or `.st-tag--interactive` | Applied filters render as dismissible chips |
-| `status-indicator` | `.st-tag` with a hue modifier | **The dot-chip** (E-09): neutral bordered chip, 7px hue dot, text carries the meaning. The one expression the appearance axes never vary. `--icon` swaps the dot for a 12px icon |
+| `status-indicator` | `.st-tag` with a hue modifier | **The dot-chip** (E-09): neutral bordered chip, 7px hue dot, text carries the meaning. The default, and no appearance axis varies it. `--icon` swaps the dot for a 12px icon |
+| `status-indicator` (scanning key) | `.st-tag--bold` with a hue modifier | **Built 13 Dec 2026 from SR-P01 (E-35).** Solid fill, the word stays. Only when status is the key a long list or table is scanned by; one such column per table. Never with `--interactive` |
+| `locator` | `.st-crumb` (explorer) or `.st-back` (task) | **`.st-back` built 13 Dec 2026 from SR-P05 (E-34).** One way back on every screen below the top level; the screen declares `data-screen`; the gate checks it |
 | `notification-inline` | `.st-note` + status modifier | White card, hairline border, 3px semantic left rule, icon required, persists until dismissed |
 | `action-row` | `.st-btn-group` + `.st-btn` variants | Primary right in dialogs and wizards, left on full pages. One primary per surface |
 | `navigation-set` | `.st-tablist` + `.st-tab` | Peer surfaces only. Selected carries weight 600 as well as the underline |
@@ -84,11 +86,11 @@ anticipation.
 | `record-detail` | `.st-tile` **+ `.st-kv` (required — R2 cue)** | The kv anatomy is what separates it from a collection card |
 | `search` | `.st-search` + `.st-field` | The count is part of the component; idle state carries the total |
 | `disclosure` | `.st-disclose` on `<details>` | Whole summary row is the control; `__meta` states size; `--empty` removes the control |
-| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
+| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three; four with `.st-shell__panel--wide`, EXPERIMENTAL, E-38)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
 | `lineage` | `.st-lineage` + `--upstream` / `--downstream` | **Built 23 Aug 2026 from brief 6 (ledger E-23).** Distance is the structure, not an inference: each hop is a `<section>` with a real heading and its own count, nodes are a `<ul>`, expansion is a `<button>`. `__more` states within-band overflow and `__horizon` states the beyond-count — both are bands, never helper text. `__node--restricted` and `__horizon` wear `.st-empty`'s dashed `border-strong` edge, so a stated hole cannot read as an error (errors go solid in `support-error`). Empty case resolves to `.st-empty`, not a lineage variant. **Never `.st-truncate` on `__desc`** |
 | `arrangement-schematic` | `.st-schematic` + `__board` / `__row` / `__cell` / `__lane` / `__slide`; `--list` | **Built 8 Dec 2026 from SR-2, EXPERIMENTAL (E-29).** A read-only picture of another product's page. Keeps the source's 12 columns (`--st-schematic-columns`, never `--st-grid-columns`) or becomes a list — below 40rem / 48rem with a lane, or `--list` when positions were not captured. Each part is a `button.st-tile` in a `role="gridcell"`. **Selected** = `aria-selected` on the cell, wearing `.st-tile--selected`. **Marked** = `data-marked`: `--st-highlight` fill + a "uses it" chip, never a border. Keyboard is the APG layout grid. A slide frame is solid, never dashed. Empty resolves to `.st-empty`. Promote to stable on a second consumer |
-| `notification-transient` | `.st-toast` in `.st-toasts` | Confirmations only. Never an error, never anything actionable |
-| `summary-tile` | `.st-stat` | **Now a card** (E-14): hairline surface, caps label, 28/600 figure. Label required; delta sign in CSS content |
+| `notification-transient` | `.st-toast` in `.st-toasts`; optional `.st-toast__action` | Confirmations only. Never an error. **One optional action, EXPERIMENTAL (E-36, SR-P02):** allowed when ignoring it loses nothing, it commits nothing irreversible, and it asks no question |
+| `summary-tile` | `.st-stat`; `.st-stat--compact` when the stats are not the screen's anchor | **Now a card** (E-14): hairline surface, caps label, 28/600 figure. Label required; delta sign in CSS content. **`--compact`, EXPERIMENTAL (E-39, SR-P06):** same parts, figure at heading-md, no elevation |
 | `comparison — tabular` | `.st-cmp-*` cell modifiers | Inside an ordinary `.st-table`. Unchanged rows render; `--unread` exists because a blank cell reads as zero |
 | `comparison — prose` | `.st-compare` + `__panel` | Winning panel carries a text tag as well as a border |
 | `page-layout` | `.st-container` + `.st-grid` + `.st-col` | 16 columns, Carbon's breakpoints |
@@ -243,15 +245,15 @@ already has. Each record is `proposals/<ID>/record.md`; the overview is `proposa
 |---|---|---|---|
 | SR-P09 | Rules as defaults | **Accepted with a change (E-32)** | Departures stay allowed, but only through four tests (Dong, 13 Dec) |
 | SR-P11 | Skills link to Strata, no copy | **Accepted (E-33)** | Closes the stale-copy defect; follows the pull decision of 23 Sep |
-| SR-P05 | Way-back invariant + crumb defect | **Defect fixed (E-31). Invariant waits for Dong** | `SHELL-SPEC.md` says `app.locator` is "Always" and also "Hidden" in the task shell |
+| SR-P05 | Way-back invariant + crumb defect | **Defect fixed (E-31). Invariant built (E-34)** | `.st-back`, `data-screen`, and a gate condition. Dong, 13 Dec |
 | SR-P04 | Page-title type step (~24px) | **Declined** | `USAGE.md` already gives a page title `.st-display` (28px); a fifth size breaks the ramp |
 | SR-P10 | Product accent | **Declined, with a revival trigger** | No enterprise consumer; a second engagement asking revives it |
-| SR-P01 | Filled status tag | Waits for Dong | Ends "one tag everywhere", a project invariant (E-09, his locked pick) |
-| SR-P02 | Toast with one action | Waits for Dong, then stage 3 | The rule's stated reason does not cover an optional Undo |
+| SR-P01 | Filled status tag | **Built (E-35)** | `.st-tag--bold`, for the scanning key only. Dong, 13 Dec. Solid, not the tint the references use: see `proposals/SR-P01/spec.md` |
+| SR-P02 | Toast with one action | **Built, experimental (E-36)** | Not a list of allowed verbs: three tests (optional, safe, not a decision). Dong, 13 Dec |
 | SR-P03 | `st-list` | Waits for stage 3 | Fork R1 has no branch for many similar rows that are scanned and opened |
-| SR-P06 | Compact stat + precedence rule | Rule waits for Dong | `.st-meter` already exists standalone; that part needs no change |
-| SR-P07 | Panel sizes; tab cap as guidance | Waits for Dong | The cap of three exists because of the 320px width; one consumer |
-| SR-P08 | Shell: only landmarks required | Waits for Dong | Reverses the stated centre of `SHELL-SPEC.md` (`app.work-waiting`) |
+| SR-P06 | Compact stat + precedence rule | **Rule accepted; variant built, experimental (E-39)** | `.st-meter` already existed standalone |
+| SR-P07 | Panel sizes; tab cap as guidance | **Built, experimental (E-38)**, with two parts changed | The tab cap follows the width (three, or four when wide) and stays a cap. Resize stays declined |
+| SR-P08 | Shell: only landmarks required | **Accepted in part (E-37)** | The rail may carry primary navigation. `app.work-waiting` stays required when flows cross personas |
 
 ## Layout and shell
 

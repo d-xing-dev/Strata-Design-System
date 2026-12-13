@@ -12,6 +12,15 @@ when a second consumer uses them, and the promotion is its own entry.
 
 ## Unreleased
 
+- **Changed — action needed** every document with a shell must declare `data-screen="top"` or `data-screen="detail"` on `.st-shell__main` (or on each screen container), and every detail screen must show one way back. `production-check.py` fails otherwise. E-34 · SR-P05
+- **Added** `.st-back` — the back link for a detail screen in the task shell, where `.st-crumb` is hidden. Never both on one screen. E-34 · SR-P05
+- **Added** `.st-tag--bold` — the solid status tag, only when status is the key a list or table is scanned by. The dot-chip stays the default. E-35 · SR-P01
+- **Added (experimental)** `.st-toast__action` — one optional action on a toast, when ignoring it loses nothing, it commits nothing irreversible and it asks no question. The consumer implements the timing. E-36 · SR-P02
+- **Changed** the rail may carry the primary navigation, chosen once per product; the header then holds `.st-shell__menu`. `app.work-waiting` stays required when flows cross personas. E-37 · SR-P08
+- **Added (experimental)** `.st-shell__panel--wide` and token `--st-shell-panel-wide` (320 to 600px, 40% of the viewport). Four tabs are allowed at this width; three stays the cap at 320px. E-38 · SR-P07
+- **Added (experimental)** `.st-stat--compact`, for stats that are not the screen's anchor. Rule: the screen's composition decides emphasis. E-39 · SR-P06
+- **Added** `specimen-list-detail-<brand>.html` in the snapshot: a list and its detail, drawn with all of the above. E-34 to E-39
+- **Fixed** with the panel open below 672px, the page is no longer squeezed beside an empty rail column. E-40
 - **Changed** every usage rule is now an invariant or a default. `USAGE.md`, *How to read a rule*, lists the invariants and the four tests a departure must pass (not an invariant, a real precedent, a named UX principle, no existing variant fits). Record each departure in `DIFFERENCES.md`. E-32 · SR-P09
 - **Changed** `dist/skill-snapshot/` is pulled from GitHub `main` at the start of each run; no skill holds a copy. Stop if the pull fails, and record the commit ID in the artefact. E-33 · SR-P11
 - **Fixed** `.st-crumb` no longer carries the browser's list indent (40px) and block margin. Remove any local reset an engagement added. E-31 · SR-P05

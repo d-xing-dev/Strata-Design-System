@@ -69,13 +69,15 @@ finds a variant and does not argue the case again. A departure seen once stays a
 | The appearance config is chosen once per product | Screens that belong to one product |
 | A row that navigates holds a real `<a>`, an action is a real `<button>`, and a composite widget follows the WAI-ARIA Authoring Practices keyboard pattern | Accessibility |
 | A message that needs a response must not be able to disappear. An error is never a toast | Accessibility (timing) |
+| A screen below the top level shows one way back: a breadcrumb or a back link, never neither, never both (E-34) | Orientation; the gate checks it |
+| A shell carries its landmarks: banner, navigation, main, and complementary where a panel is open | Accessibility |
 | Focus, action and status keep separate hues, and no screen reassigns one | Role separation |
 | Nothing in `dist/` is edited by hand, and a local rule that redefines a system class is declared | The build's guarantees |
 
-**Held as written until its request is decided.** Three rules have an open request against
-them. Treat each as an invariant until the ledger records the decision: the dot-chip is the
-only tag (SR-P01); a toast carries no action (SR-P02); the shell regions and where navigation
-sits (SR-P05, SR-P08, `SHELL-SPEC.md`).
+**Decided on 13 Dec 2026 (E-34 to E-39).** The rules that were held here have their answers
+and are written in the default form in their own sections: the tag (dot-chip by default, bold
+for one named case), the toast (one optional action), the way back, where primary navigation
+sits (`SHELL-SPEC.md`), the panel width and its tabs, and what decides a stat's emphasis.
 
 ---
 
@@ -170,8 +172,9 @@ product's look** -- space-separated values: `chrome-coloured` (blue-90 chrome; d
 `table-head-tint` | `table-head-strong` (default is grey). Together with the shell variant and
 density, these form the product's **appearance config**: chosen ONCE per product at the binding
 decision, recorded in the ledger, held on every screen. A product that mixes coloured and light
-chrome screen-by-screen has un-chosen the choice. The dot-chip tag is deliberately not an axis --
-one tag, everywhere.
+chrome screen-by-screen has un-chosen the choice. The tag is deliberately not an axis: the
+dot-chip is the default in every product, and the bold tag has one named use (see *Status and
+action*).
 
 **When it almost fits:** a product with a real reason for two chromes (admin vs end-user areas)
 declares two zones in its config -- an extension, not a per-screen exception.
@@ -218,6 +221,7 @@ brand whose action and status colours sit close together:
 |---|---|
 | Filled rectangle with a verb | An action |
 | Bordered chip with a hue dot and a state word | A status |
+| Solid chip in the state hue with a state word (`.st-tag--bold`) | A status that is the key people scan a list by |
 | Left-ruled band with an icon | A notification |
 | Outlined panel with an attribution line | A version |
 
@@ -225,16 +229,59 @@ brand whose action and status colours sit close together:
 `.st-tag--interactive`. You want an action that looks quiet — that is `.st-btn--ghost`. Do not
 make a tag clickable to avoid a button.
 
+### `.st-tag--bold` — status as the scanning key *(E-35)*
+
+- **Default:** the dot-chip, `.st-tag` with a hue modifier.
+- **Use `.st-tag--bold` instead when:** status is the key a person scans a long list or table
+  by — they look for every row in one state without reading each row. One status column per
+  table takes it; a small group of sub-status chips beside it may take `--sm`.
+- **Keep the dot-chip** inside text, in a key-value list, in a panel, a card or a filter bar,
+  and for any second status on the same row. Two solid columns compete and neither scans.
+
+```html
+<span class="st-tag st-tag--bold st-tag--red">Off track</span>
+```
+
+**Rules that matter.** The word stays: the fill is the second channel, never the only one.
+Same hue modifiers as the dot-chip; with no modifier the fill is neutral. Never combine with
+`--interactive`: a filter is a dot-chip. Not for counts or categories, only for a state.
+
+**Why solid and not a tint.** Three fills were rendered on a 16-row table. The reference
+products use a light tint, but Strata's luminance ladder gives every hue the same lightness at
+one grade, so a red tint and an amber tint did not separate at a glance. The solid fill did.
+
 ### `.st-note` vs `.st-toast`
 
 **`.st-note` is the default.** It persists until dismissed, which is the safe behaviour.
 
 **`.st-toast` is for confirmations of something the person just did**, where the information is
-genuinely disposable. **Never an error, never anything actionable.** If it needs a response, it
-must not be able to disappear before the response.
+genuinely disposable. **Never an error** (invariant): if it needs a response, it must not be
+able to disappear before the response.
 
-**When it almost fits:** it feels too heavy for a confirmation but it does contain an action. It
-is not a toast. Keep it inline.
+**One optional action (E-36, experimental).**
+
+- **Default:** a toast carries no action.
+- **Use `.st-toast__action` when all three are true:** (1) *optional* — ignoring the toast
+  loses nothing, and the same result stays reachable somewhere permanent, such as the record's
+  history; (2) *safe* — the action deletes, sends or commits nothing that cannot be reversed;
+  (3) *not a decision* — the toast asks no question. Undo, View, Open pass. Retry fails: it
+  implies an error. Delete fails.
+
+```html
+<div class="st-toast st-toast--success" role="status">
+  <div class="st-toast__body"><div class="st-toast__title">Nudge sent to Jordan Lee</div></div>
+  <button class="st-btn st-btn--ghost st-btn--sm st-toast__action" type="button">Undo</button>
+  <button class="st-toast__close" aria-label="Dismiss">&#10005;</button>
+</div>
+```
+
+**Fixed conditions, because they are accessibility requirements (WCAG 2.2.1).** One action at
+most; two make it a dialog. A toast with an action stays for about 10 seconds and pauses while
+the pointer is over it or focus is inside it. The action is a real `<button>` a keyboard
+reaches. One toast at a time. Strata ships no JavaScript: the consumer implements the timing.
+
+**When it almost fits:** the action is required, or it is a choice. It is not a toast. Use
+`.st-note` inline, or `.st-modal` if nothing else may happen first.
 
 ---
 
@@ -254,6 +301,16 @@ information. `--unavailable` renders smaller and italic, because a missing figur
 like a zero.
 
 **When it almost fits:** you want five or more. That is a table.
+
+**The screen's composition decides emphasis (E-39).** A component's default size never
+overrides the screen's anchor. If the stats are not what the person reads first on this
+screen, they must not be the loudest thing on it.
+
+- **Default:** `.st-stat`, when the figure is the first thing the person reads.
+- **Use `.st-stat--compact` instead when** *(experimental)*: the figures support the screen's
+  anchor (a table, a record) and do not lead it. Same parts, figure at the `heading-md` step,
+  no elevation. `--lead`, `--unavailable`, the delta and the meter all still apply.
+- A bare progress bar with no figure is `.st-meter`, not a stat.
 
 ### `.st-search`
 
@@ -446,9 +503,22 @@ therefore choosing to cover the thing they were comparing — that is a frame de
 component one.
 
 **It is tabbed, and the tabs are the modifier.** When the situation changes, the panel gains or
-loses a tab rather than changing arrangement — one anatomy, every situation. **The cap is three**:
-three fit a 320px column, four are cramped, and a fourth is the point at which a panel is being
-asked to be a page. A situational tab counts toward the three.
+loses a tab rather than changing arrangement — one anatomy, every situation. **The number of
+tabs follows the width**: three fit the 320px column and four are cramped there, so the cap is
+three at the standard width and four at the wide one. A fifth is the point at which a panel is
+being asked to be a page. A situational tab counts.
+
+**Width (E-38, experimental).**
+
+- **Default:** 320px (`--st-shell-panel`).
+- **Use `.st-shell__panel--wide` instead when:** the record has four distinct jobs, or content
+  that 320px cannot hold (a table, a form). The width is `--st-shell-panel-wide`: 40% of the
+  viewport, never under 320px or over 600px. Below 1056px it is the same sheet as the standard
+  panel, up to 600px wide.
+- **One width per product**, chosen with the shell variant and recorded with it. A panel that
+  changes width between screens moves the list under the person's eyes.
+- **Not resizable.** Drag resize needs persistence, a keyboard path and an `aria-valuenow`
+  contract (declined 6 Sep 2026, CP-01). A second consumer with a reason revives it.
 
 **A tab holding something unanswered carries `data-attention`, and the panel opens on it.** The
 amber dot is the second channel; the tab's own label is the first, which is why the label must name
@@ -520,6 +590,27 @@ clothes. Every one came from measured field use rather than from anticipation.
 **When it almost fits:** the utility you want is not here. That is a finding, not a licence.
 An open-ended colour-utility set is how a token system becomes a class soup, which is why there
 are two text colours and not six.
+
+## The way back *(E-34)*
+
+**Invariant.** A screen below the top level shows one way back, and the gate checks it.
+
+- **Declare the depth.** Put `data-screen="top"` or `data-screen="detail"` on
+  `.st-shell__main`, or on each screen container when one file holds several screens. The gate
+  does not guess; a shell with no declaration is a finding.
+- **Explorer shell:** the breadcrumb, `.st-crumb`, an `<ol>` inside `<nav aria-label="Breadcrumb">`.
+- **Task shell:** the back link, `.st-back`, in the same place. That shell hides the trail,
+  because a queue has no hierarchy to be lost in; so there only the back link counts.
+- **Never both on one screen**, and never neither.
+
+```html
+<a class="st-back" href="/starters">Back to starters</a>
+```
+
+**Rules that matter.** Name the destination ("Back to starters"); a bare "Back" is for a
+linear form of one journey. It returns the person to the screen as they left it: the same
+filter, the same scroll position. It sits above the page title, where the trail would be.
+A panel is not a detail screen: it closes with its dismiss control and needs no way back.
 
 ## Tables that navigate
 

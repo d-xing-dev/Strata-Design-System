@@ -769,7 +769,13 @@ if __name__ == "__main__":
         f.write(specimens.build_page())
     with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
         f.write(specimens.build_page(specimens.skill_href()))
-    print("specimens    schematic (+ packaging copy)")
+    # [E-34 to E-39] The list-and-detail specimen: task shell, rail navigation, bold tags,
+    # compact stats, wide panel, toast action, and the way back.
+    with open(os.path.join(DIST, "specimen-list-detail.html"), "w", encoding="utf-8") as f:
+        f.write(specimens.build_list_detail())
+    with open(os.path.join(DIST, f"specimen-list-detail-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
+        f.write(specimens.build_list_detail(specimens.skill_href()))
+    print("specimens    schematic, list-detail (+ packaging copies)")
     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
     assert not bad, bad
 
@@ -795,8 +801,9 @@ if __name__ == "__main__":
     # the wrong directory would report a defect that is not one, and teach everyone to
     # ignore the gate.
     pc_mode, pc_findings = production_check.check([os.path.join(DIST, "reference.html"),
-                                                   os.path.join(DIST, "specimen-schematic.html")])
-    print(f"production   [{pc_mode}] reference page + specimen, {len(pc_findings)} findings")
+                                                   os.path.join(DIST, "specimen-schematic.html"),
+                                                   os.path.join(DIST, "specimen-list-detail.html")])
+    print(f"production   [{pc_mode}] reference page + 2 specimens, {len(pc_findings)} findings")
     assert not pc_findings, pc_findings
 
     # The icon sprite is a build output too. It was not one until 21 Aug 2026: build.py

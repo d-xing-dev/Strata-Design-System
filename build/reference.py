@@ -192,7 +192,7 @@ this page is bespoke except three declarations in the head.</p>
     </div>
   </nav>
 
-  <main class="st-shell__main" id="main" tabindex="-1">
+  <main class="st-shell__main" id="main" tabindex="-1" data-screen="detail">
     <div class="st-container">
 
       <nav aria-label="Breadcrumb">

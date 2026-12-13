@@ -106,9 +106,10 @@ def _plan() -> tuple[list[tuple[str, str]], list[str]]:
         ref = os.path.join(DIST, b, f"reference-{b}.html")
         if os.path.exists(ref):
             pairs.append((ref, f"reference-{b}.html"))
-        spec = os.path.join(DIST, b, f"specimen-schematic-{b}.html")   # [E-29]
-        if os.path.exists(spec):
-            pairs.append((spec, f"specimen-schematic-{b}.html"))
+        for name in ("specimen-schematic", "specimen-list-detail"):   # [E-29], [E-34 to E-39]
+            spec = os.path.join(DIST, b, f"{name}-{b}.html")
+            if os.path.exists(spec):
+                pairs.append((spec, f"{name}-{b}.html"))
 
     icons = os.path.join(DIST, brands[0], "strata-icons.svg")
     for b in brands:
@@ -212,7 +213,7 @@ def emit(strict: bool = True) -> list[str]:
     # like that. Prove it, do not assume the href is right.
     import production_check
     refs = [os.path.join(OUT, f"{page}-{b}.html") for b in brands
-            for page in ("reference", "specimen-schematic")
+            for page in ("reference", "specimen-schematic", "specimen-list-detail")
             if os.path.exists(os.path.join(OUT, f"{page}-{b}.html"))]
     if refs:
         mode, findings = production_check.check(refs)

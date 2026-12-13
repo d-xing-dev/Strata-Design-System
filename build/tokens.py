@@ -345,6 +345,18 @@ SHELL = {
     "panel": 320,
     "content-max": 1584,
 }
+# [E-38, 2026-12-13] The wide reveal pane (experimental). A share of the viewport between
+# the standard 320 and 600: 40vw gives 512 at 1280 and reaches 600 at 1500.
+PANEL_WIDE = {"min": 320, "share": 40, "max": 600}
+PANEL_WIDE_PROV = dict(
+    src="https://www.patternfly.org/components/drawer",
+    value="PatternFly Drawer: panel widths of 25 / 33 / 50 / 66 / 75 / 100 percent per breakpoint.",
+    delta="added",
+    why=("Engagement request SR-P07 (onboarding test, starter panel). A record with four "
+         "distinct jobs does not fit 320px. PatternFly's widths are shares of the viewport; "
+         "40vw is between its 33 and 50, bounded so the list beside it keeps at least 378px "
+         "at 1056 with the rail open. Experimental: promote when a second consumer uses it."),
+)
 SHELL_CARBON = dict(
     src=f"{C}/components/UI-shell-header/usage/",
     value=("Carbon UI Shell: 48px header, 256px side nav, optional right panel, "

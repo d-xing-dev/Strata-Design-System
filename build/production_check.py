@@ -56,7 +56,11 @@ WHAT IT CHECKS
                one · a local rule redefining a system class is declared
   full only:   horizontal overflow at each width · the stylesheet actually
                applied (a token resolves in the computed style) · every `st-`
-               class in the rendered DOM is defined by some stylesheet
+               class in the rendered DOM is defined by some stylesheet · the
+               way back (E-34): a document with a shell declares each screen
+               `data-screen="top"` or `"detail"`, and every detail screen holds
+               a `.st-crumb` or a `.st-back` (in the task shell only `.st-back`
+               counts, because that shell hides the trail), never both
   neither:     axe-core. Run it separately -- see the note at the bottom.
 
 THE PRODUCT REGION
@@ -352,7 +356,31 @@ PROBE = r"""
   const vis = el => { const s = getComputedStyle(el);
     return s.display !== 'none' && s.visibility !== 'hidden' && el.offsetParent !== null; };
   const all = [...scope.querySelectorAll('*')].filter(e => !inReview(e));
-  const out = {overflow: [], styled: null, used: []};
+  const out = {overflow: [], styled: null, used: [], depth: null};
+
+  // The way back (E-34). Depth is DECLARED, never inferred: a screen says whether it
+  // is a top-level screen or a detail. A detail screen that is hidden at load (another
+  // route of a multi-screen file) is judged by structure; a visible one must also
+  // SHOW its way back, because a trail hidden by the shell variant is not a way back.
+  const shells = [...scope.querySelectorAll('.st-shell')].filter(e => !inReview(e));
+  const screens = [...scope.querySelectorAll('[data-screen]')].filter(e => !inReview(e));
+  const d = {shell: shells.length > 0, declared: screens.length, bad: [], noway: [], both: []};
+  const nameOf = s => s.id || s.getAttribute('data-region') || s.tagName.toLowerCase();
+  for (const s of screens) {
+    const v = s.getAttribute('data-screen');
+    if (v !== 'top' && v !== 'detail') { d.bad.push(String(v)); continue; }
+    if (v !== 'detail') continue;
+    const shell = s.closest('.st-shell');
+    const alone = shell && shell.querySelectorAll('[data-screen]').length === 1;
+    const root = alone ? shell : s;
+    const task = shell && shell.classList.contains('st-shell--task');
+    const find = sel => [...root.querySelectorAll(sel)].filter(e => !inReview(e));
+    let crumbs = task ? [] : find('.st-crumb'), backs = find('.st-back');
+    if (vis(s)) { crumbs = crumbs.filter(vis); backs = backs.filter(vis); }
+    if (!crumbs.length && !backs.length) d.noway.push(nameOf(s));
+    if (crumbs.length && backs.length) d.both.push(nameOf(s));
+  }
+  out.depth = d;
 
   // What the product markup USES. The browser is asked ONLY this, because it is the half
   // the browser alone can answer -- a screen whose markup is built by script has almost
@@ -400,6 +428,26 @@ def _full(paths, allow, shots_dir=None, system_css=None, allow_override=()):
                         findings.append(f"{p.name}: stylesheet did not apply "
                                         f"(--st-grid-columns is empty) — check the <link>")
                     used.update(r.get("used") or ())
+                    dp = r.get("depth") if (theme == "light" and w == WIDTHS[0]) else None
+                    if dp and dp["shell"]:
+                        if not dp["declared"]:
+                            findings.append(
+                                f"{p.name}: screen depth is not declared, so the way back "
+                                f"was NOT checked — put data-screen=\"top\" or "
+                                f"data-screen=\"detail\" on `.st-shell__main`, or on each "
+                                f"screen container in a multi-screen file")
+                        for v in dp["bad"]:
+                            findings.append(f"{p.name}: data-screen={v!r} — the only values "
+                                            f"are \"top\" and \"detail\"")
+                        for n in dp["noway"]:
+                            findings.append(
+                                f"{p.name}: detail screen <{n}> shows no way back — it needs "
+                                f"a `.st-crumb` or a `.st-back` (in `.st-shell--task` the "
+                                f"trail is hidden, so only `.st-back` counts)")
+                        for n in dp["both"]:
+                            findings.append(
+                                f"{p.name}: detail screen <{n}> shows a breadcrumb AND a back "
+                                f"link — one way back per screen, never both")
                     for x in r["overflow"]:
                         findings.append(f"{p.name} [{theme} {w}px]: horizontal overflow "
                                         f"{x['over']}px on {x['sel']}")

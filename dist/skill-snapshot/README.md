@@ -14,6 +14,7 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
 | `reference-scaffold.html`, `reference-deloitte.html` | **Before writing any layout CSS** | One assembled screen, laid out entirely with system classes. The only artefact that transmits composition |
 | `usage.md` | Whenever a component almost fits | When each applies, when it does not, and what to do when it nearly does |
 | `specimen-schematic-scaffold.html`, `specimen-schematic-deloitte.html` | When a region draws another product's page | Generated specimen of `.st-schematic` (experimental, E-29): every state, the list, the empty case, and the reference keyboard script |
+| `specimen-list-detail-scaffold.html`, `specimen-list-detail-deloitte.html` | **Before drawing a list with a detail panel** | Generated specimen (E-34 to E-39): a task shell whose rail carries the primary navigation, a table scanned by bold status tags, compact stats, the wide panel with four tabs, a toast with one action, and a detail screen with its back link |
 | `changelog.md` | **At the start of every engagement session** | What changed in the system since you last looked, one line each, with the ledger ID |
 | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
 | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
@@ -79,7 +80,8 @@ inventory is a duplicated system, which is worse than the gap it closed.
 | Choice | `.st-choice` `.st-radio` `.st-check` |
 | Toggle | `.st-toggle` `.st-toggle-wrap` |
 | Table | `.st-table` `.st-table--zebra` `.st-table-wrap` — the wrap **scrolls** a table wider than itself and keeps its radius; it no longer clips one away |
-| Tag | `.st-tag` + `--sm` `--lg` `--outline` `--interactive` and hue modifiers |
+| Tag | `.st-tag` + `--sm` `--lg` `--outline` `--interactive` and hue modifiers. **`--bold`** (E-35) is the solid form, only when status is the key a list is scanned by |
+| Way back | `.st-back` (E-34) — the back link a detail screen shows in the task shell, where `.st-crumb` is hidden. Declare `data-screen="top"` or `"detail"` on `.st-shell__main` or on each screen container |
 | Notification | `.st-note` + `--error` `--success` `--warning` |
 | Tile | `.st-tile` `.st-tile--clickable` `.st-tile--selected` (`__title` / `__body`). A tile that acts rather than navigates must be a real `<button>`; `button.st-tile` resets the UA font, alignment and width so it needs no inline style |
 | Schematic *(experimental)* | `.st-schematic` `__page` `__board` `__row` `__cell` `__lane` `__lanelabel` `__slide` `__slidelabel` `__type` `__meta` `__badges`, `--list`, `[data-marked]` — a picture of another product's page, never our own layout |
@@ -89,16 +91,16 @@ inventory is a duplicated system, which is worse than the gap it closed.
 | Utility | `.st-focusable` |
 | **Layout** | `.st-container` `.st-container--full` `.st-grid` `.st-grid--narrow` `.st-grid--condensed` `.st-col` |
 | **Composition** | `.st-stack` `.st-row` + `--top` `--between` `--end`, `.st-fill` `.st-page` `.st-page__head` `.st-page__title` `.st-page__sub` `.st-section` `.st-section__head` `.st-hr` |
-| **Shell** | `.st-shell` + `--task` `--explorer` `--norail`, `__header` `__brand` `__nav` `__navlink` `__spacer` `__util` `__utilbtn` `__account` `__avatar` `__rail` `__main` `__panel`, `.st-crumb`, `.st-waiting` + `--due` `--none`, `.st-skip` |
+| **Shell** | `.st-shell` + `--task` `--explorer` `--norail`, `__header` `__brand` `__nav` `__navlink` `__spacer` `__util` `__utilbtn` `__account` `__avatar` `__rail` `__main` `__panel` `__menu`, `.st-crumb`, `.st-back`, `.st-waiting` + `--due` `--none`, `.st-skip`. The rail may carry the primary navigation (E-37): see `shell-spec.md` |
 | **Rail** | `.st-rail__group` (`[data-open]`) `.st-rail__label` (a `<button>`) `.st-rail__chev` `.st-rail__count` `.st-rail__items` `.st-rail__link` + `--sub` `.st-rail__meta` + `--due` `.st-rail__more` — **one level of nesting only**; a third tier is a drill and belongs to the page |
-| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never persistent, dismiss required |
+| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never persistent, dismiss required. **`--wide`** *(experimental, E-38)*: 40% of the viewport, 320 to 600px, four tabs allowed; one width per product |
 | **Lineage** | `.st-lineage` + `--upstream` `--downstream`, `__origin` `__hop` `__hoplabel` `__hopcount` `__nodes` `__node` (+ `--open` `--restricted`) `__node-toggle` `__desc` `__nest` `__more` `__horizon`. **`--path`** is the second view: `__step` (+ `--origin` `--terminal`) `__via` `__rule` — one route end to end with the formula at each step, where the hop bands answer *what is one step away* |
 | Density | `[data-density="compact"]` on the shell or a surface |
-| Toast | `.st-toasts` `.st-toast` + `--success` `--warning` `--info`, `__body` `__title` `__close` |
+| Toast | `.st-toasts` `.st-toast` + `--success` `--warning` `--info`, `__body` `__title` `__close`, and `__action` *(experimental, E-36)* on one ghost button — see `usage.md` for the three tests |
 | Search | `.st-search` `__field` `__icon` `__clear` `__count` + `--over` |
 | Disclosure | `.st-disclose` + `--empty`, `__chev` `__title` `__meta` `__body` |
 | Steps | `.st-steps` `.st-step` + `--done` `--current` `--todo` `--failed`, `__num` `__text` `__pos` |
-| Stat | `.st-stat` + `--lead` `--unavailable`, `__figure` `__label` `__delta` (`--up` `--down`) `__meter` (`--warn`) — see **Meter** for the standalone bar |
+| Stat | `.st-stat` + `--lead` `--unavailable` `--compact` *(experimental, E-39)*, `__figure` `__label` `__delta` (`--up` `--down`) `__meter` (`--warn`) — see **Meter** for the standalone bar |
 | Comparison | `.st-compare` `__panel` (`--winning` `--absent`) `__label` `__body` `__attrib`; `.st-cmp-before` `.st-cmp-after` `.st-cmp-same` `.st-cmp-unread` |
 | Subject state | `.st-statusband` `__item` (`--stale` `--blocked`) `__dot` |
 | Empty state | `.st-empty` + `--error`, `__title` `__body` |
@@ -214,20 +216,22 @@ ring and its success colour as the same literal.
 > |---|---|---|
 > | `LICENCE-AND-ATTRIBUTION.md` | `LICENCE-AND-ATTRIBUTION.md` | `f3e3c534c51f` |
 > | `NOTICE` | `NOTICE` | `71997f0d924a` |
-> | `changelog.md` | `CHANGELOG.md` | `df389d71c1cd` |
+> | `changelog.md` | `CHANGELOG.md` | `bfff3226c582` |
 > | `composition.md` | `COMPOSITION.md` | `cb949fd27fca` |
-> | `patterns.md` | `PATTERNS.md` | `2d69139031e7` |
-> | `production-check.py` | `build/production_check.py` | `fef4c58e3345` |
-> | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `533b947e9bc3` |
-> | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `ba57e2cbbac8` |
-> | `resolution-map.md` | `RESOLUTION-MAP.md` | `dc45783e3d27` |
-> | `shell-spec.md` | `SHELL-SPEC.md` | `4a5695bc8982` |
+> | `patterns.md` | `PATTERNS.md` | `8578c106437a` |
+> | `production-check.py` | `build/production_check.py` | `f617bc10b82c` |
+> | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `8363537edcef` |
+> | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `c1cdcda6eabc` |
+> | `resolution-map.md` | `RESOLUTION-MAP.md` | `3bb47db17ad9` |
+> | `shell-spec.md` | `SHELL-SPEC.md` | `d09616ab6fd5` |
+> | `specimen-list-detail-deloitte.html` | `dist/deloitte/specimen-list-detail-deloitte.html` | `1c06513d0820` |
+> | `specimen-list-detail-scaffold.html` | `dist/scaffold/specimen-list-detail-scaffold.html` | `d86f4cb4b45a` |
 > | `specimen-schematic-deloitte.html` | `dist/deloitte/specimen-schematic-deloitte.html` | `65b24b856fa0` |
 > | `specimen-schematic-scaffold.html` | `dist/scaffold/specimen-schematic-scaffold.html` | `42c832388a64` |
-> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `1c62091fda6b` |
+> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `5ec23b205851` |
 > | `strata-icons.svg` | `dist/deloitte/strata-icons.svg` | `35d4955d56de` |
-> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `e5e55fcff09a` |
-> | `usage.md` | `USAGE.md` | `e2db0faa5fdc` |
+> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `7aa1042754d4` |
+> | `usage.md` | `USAGE.md` | `e9905554ce0b` |
 >
 > Verify with `python3 build/snapshot.py --check`, which fails on any drift between
 > this directory and its sources. A hand-edit here is lost on the next build and, worse,

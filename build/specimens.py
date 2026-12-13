@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Emit dist/<brand>/specimen-schematic.html — the specimen page for `.st-schematic`.
+"""Emit the specimen pages: dist/<brand>/specimen-schematic.html for `.st-schematic`, and
+(below, E-34 to E-39) dist/<brand>/specimen-list-detail.html for a list and its detail.
 
 [E-29, 2026-12-08, EXPERIMENTAL] The schematic is not on the reference page: that page
 transmits the composition of one review screen and has no captured layout to draw. A
@@ -183,6 +184,177 @@ def build_page(css_href: str = "strata.css") -> str:
 {sec("Nothing captured", "The empty case is .st-empty, never a grey block.", EMPTY)}
 </div></div></main>
 <script>{KEYBOARD_JS}</script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# [E-34 to E-39, 2026-12-13] Second specimen: a list and its detail.
+#
+# Six requests of the December batch changed how an ordinary list-and-detail screen
+# is drawn, and none of them has a home on the reference page (an explorer shell with
+# header navigation and a 320px panel). This page is the other common frame, taken
+# from the onboarding test engagement: a task shell whose RAIL carries the primary
+# navigation, a table scanned by status (bold tags), compact stats that are not the
+# anchor, a wide panel with four tabs, a toast with one optional action, and a detail
+# screen with its way back. Every class on it is a system class.
+# ---------------------------------------------------------------------------
+
+STARTERS = [
+    ("Aisha Rahman", "Data Analyst", "Mon 21 Dec", "red", "Off track", "Laptop: awaiting stock"),
+    ("Ben Okafor", "Site Engineer", "Thu 17 Dec", "red", "Off track", "Building pass: 5-day lead time"),
+    ("Chloe Nguyen", "Payroll Officer", "Mon 4 Jan", "amber", "At risk", "Tax file declaration overdue"),
+    ("Daniel Ruiz", "Account Manager", "Mon 4 Jan", "amber", "At risk", "Week-one plan not started"),
+    ("Emma Walsh", "UX Designer", "Mon 11 Jan", "amber", "At risk", "Desk allocation overdue 1 day"),
+    ("Farid Haddad", "Graduate Accountant", "Mon 11 Jan", "green", "On track", "Nothing waiting"),
+    ("Grace Okafor", "Billing Analyst", "Mon 11 Jan", "green", "On track", "Nothing waiting"),
+    ("Hugo Lindqvist", "Field Technician", "Mon 18 Jan", "", "Not started", "Contract not yet received"),
+]
+
+PANEL_TASKS = [
+    ("Contract received from Workday", "HR", "green", "Done"),
+    ("Welcome email and invite sent", "HR", "green", "Done"),
+    ("Laptop ordered and imaged", "IT", "red", "Overdue"),
+    ("Tax file declaration", "Starter", "amber", "Due Fri"),
+]
+
+
+def build_list_detail(css_href: str = "strata.css") -> str:
+    rows = "\n".join(
+        f'<tr class="st-table__rowlink"{" aria-selected=" + chr(34) + "true" + chr(34) if i == 0 else ""}>'
+        f'<td class="st-nowrap"><a href="#">{E(n)}</a><br><span class="st-helper">{E(role)}</span></td>'
+        f'<td class="st-nowrap">{E(start)}</td>'
+        f'<td><span class="st-tag st-tag--bold{" st-tag--" + hue if hue else ""}">{E(state)}</span></td>'
+        f'<td class="st-truncate">{E(why)}</td></tr>'
+        for i, (n, role, start, hue, state, why) in enumerate(STARTERS))
+    tasks = "\n".join(
+        f'<tr><td>{E(t)}</td><td>{E(owner)}</td>'
+        f'<td><span class="st-tag st-tag--sm st-tag--{hue}">{E(state)}</span></td></tr>'
+        for t, owner, hue, state in PANEL_TASKS)
+    return f"""<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata specimen — a list and its detail</title>
+<link rel="stylesheet" href="{css_href}">
+</head>
+<body>
+<a class="st-skip" href="#main">Skip to main content</a>
+<div class="st-shell st-shell--task" data-density="comfortable">
+
+  <header class="st-shell__header" data-region="app.identity">
+    <button class="st-btn st-btn--ghost st-btn--sm st-shell__menu" type="button"
+            aria-controls="nav" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/></svg>
+    </button>
+    <a class="st-shell__brand" href="#">Onboarding <small>new starters</small></a>
+    <a class="st-waiting" href="#" data-region="app.work-waiting">
+      <span class="st-waiting__count">2</span>
+      <span class="st-waiting__label">starters waiting on you</span>
+    </a>
+    <span class="st-shell__account" data-region="app.account">
+      <span class="st-shell__avatar" aria-hidden="true">LP</span>
+      <span>Lena Park</span>
+    </span>
+  </header>
+
+  <nav class="st-shell__rail" id="nav" data-region="app.primary-nav" aria-label="Primary">
+    <div class="st-rail__group">
+      <a class="st-rail__link" href="#" aria-current="page">Starters <span class="st-rail__meta">31</span></a>
+      <a class="st-rail__link" href="#">Tasks by team</a>
+      <a class="st-rail__link" href="#">Task templates</a>
+    </div>
+  </nav>
+
+  <main class="st-shell__main" id="main" tabindex="-1">
+    <div class="st-container"><div class="st-page"><div class="st-stack" style="--gap:var(--st-space-07)">
+
+      <section class="st-stack" style="--gap:var(--st-space-05)" id="starters" data-screen="top">
+        <div class="st-page__head"><div>
+          <h1 class="st-display st-page__title">Starters</h1>
+          <p class="st-body-md st-page__sub">Everyone starting in the next 4 weeks, most at risk first. The status column is the key people scan by, so it takes the bold tag.</p>
+        </div></div>
+        <div class="st-row" style="--gap:var(--st-space-04)">
+          <div class="st-stat st-stat--compact"><div class="st-stat__figure">31</div><div class="st-stat__label">starting in 4 weeks</div></div>
+          <div class="st-stat st-stat--compact"><div class="st-stat__figure">2</div><div class="st-stat__label">off track</div></div>
+          <div class="st-stat st-stat--compact"><div class="st-stat__figure">8 of 14</div><div class="st-stat__label">tasks done, selected starter</div>
+            <div class="st-stat__meter"><i style="width:57%"></i></div></div>
+        </div>
+        <div class="st-table-wrap">
+        <table class="st-table" data-region="starters.readiness-list">
+          <caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">8 of 31 starters shown, ordered by readiness.</caption>
+          <thead><tr><th scope="col">Starter</th><th scope="col">Starts</th><th scope="col">Readiness</th><th scope="col">What is holding it up</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="st-stack" style="--gap:var(--st-space-04)" id="starter" data-screen="detail">
+        <div>
+          <a class="st-back" href="#starters" data-region="app.locator">Back to starters</a>
+          <h1 class="st-display st-page__title">Aisha Rahman</h1>
+          <p class="st-body-md st-page__sub">The same record as a full screen. The task shell hides the breadcrumb, so a detail screen carries a back link in the same place. One way back, never both.</p>
+        </div>
+      </section>
+
+    </div></div></div>
+
+    <div class="st-toasts" data-region="app.transient">
+      <div class="st-toast st-toast--success" role="status">
+        <div class="st-toast__body"><div class="st-toast__title">Nudge sent to Jordan Lee</div>
+          It is also listed in the starter's history.</div>
+        <button class="st-btn st-btn--ghost st-btn--sm st-toast__action" type="button">Undo</button>
+        <button class="st-toast__close" aria-label="Dismiss">&#10005;</button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="st-shell__panel st-shell__panel--wide" data-region="app.detail" data-open="true"
+         aria-label="Aisha Rahman">
+    <div class="st-panel__head">
+      <div style="flex:1;min-width:0">
+        <span class="st-label st-text-secondary">Data Analyst &middot; Melbourne</span>
+        <h2 class="st-panel__title">Aisha Rahman</h2>
+      </div>
+      <button class="st-panel__dismiss" aria-label="Close panel">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg>
+      </button>
+    </div>
+    <div class="st-tablist" role="tablist" aria-label="Starter sections">
+      <button class="st-tab" role="tab" id="lt-tasks" aria-controls="lp-tasks" aria-selected="true">Tasks</button>
+      <button class="st-tab" role="tab" id="lt-details" aria-controls="lp-details" aria-selected="false" tabindex="-1">Details</button>
+      <button class="st-tab" role="tab" id="lt-week" aria-controls="lp-week" aria-selected="false" tabindex="-1">Week one</button>
+      <button class="st-tab" role="tab" id="lt-history" aria-controls="lp-history" aria-selected="false" tabindex="-1">History</button>
+    </div>
+    <div class="st-panel__body">
+      <div role="tabpanel" id="lp-tasks" aria-labelledby="lt-tasks">
+        <div class="st-note st-note--warning" style="margin-bottom:var(--st-space-04)">
+          <div class="st-body-sm"><b>Off track: the laptop is holding it up.</b> Due Wed 16 Dec; Aisha starts Mon 21 Dec.</div>
+        </div>
+        <div class="st-table-wrap">
+        <table class="st-table">
+          <caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">4 of 14 tasks shown. Inside the panel the status is secondary, so it stays the dot-chip.</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+{tasks}
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+    <div class="st-panel__foot">
+      <div class="st-btn-group">
+        <button class="st-btn st-btn--primary st-btn--md" type="button">Nudge Jordan Lee</button>
+        <button class="st-btn st-btn--tertiary st-btn--md" type="button">Change due date</button>
+      </div>
+    </div>
+  </aside>
+</div>
 </body>
 </html>
 """
