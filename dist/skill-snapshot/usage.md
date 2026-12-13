@@ -12,6 +12,70 @@ not stretch, and nothing tells you which way to bend.
 **The standing rule when something almost fits: build what you need, and report it.** The
 invention is often correct. What is never correct is it being invisible. Reported, it becomes a
 usage rule or a new variant; unreported, it becomes the next project's starting point.
+Since E-32 that rule has four tests, in the next section.
+
+---
+
+## How to read a rule — invariants, defaults and departures
+
+*(E-32, 13 Dec 2026, request SR-P09.)* This document holds two kinds of rule. Know which kind
+you are reading before you apply it.
+
+**An invariant is absolute.** It protects accessibility, a guarantee of the build, or a choice
+that must be the same in every product. The invariants are listed at the end of this section.
+Nothing overrides one.
+
+**Every other rule is a default**, even where its sentence still says "always" or "never".
+Those words were written before this section existed, and agents applied them literally: a
+design copied from a tested product was changed by the wording of a rule, not by its reason.
+Each rule is rewritten in the form below when it is next touched. Until then, read it in this
+form:
+
+- **Default:** do X.
+- **Use Y instead when:** a named condition applies. Y is a class or variant Strata already has.
+- **Departure:** anything else. Allowed only when all four tests below pass, and always recorded.
+
+### The four tests for a departure
+
+A departure is drawn only when the agent can write down all four. One missing answer means the
+default is drawn and the gap is raised as a request.
+
+1. **Not an invariant.** The rule is not in the list below.
+2. **Precedent.** A shipped product or a published design system does it this way, for people
+   doing a similar job. Give the captured screen and its source. "Common practice" with no
+   capture is not a precedent.
+3. **Principle.** Name the fundamental UX principle the departure serves here: for example
+   error recovery, recognition instead of recall, scanning a long list, or visible system
+   status. "Cleaner", "more modern" and "more consistent" are not principles.
+4. **No variant fits.** Name each existing Strata variant that was considered, and say what it
+   fails to do for this region. "None fits" with no names is not an answer.
+
+**Record it** as one row in the engagement's `DIFFERENCES.md`: the rule, what was drawn, the
+precedent, the principle, and the variants rejected.
+
+**A departure is also a request.** The review at the end of the pipeline run checks every
+recorded departure and raises each one to the Strata project in the intake format. When Strata
+accepts it, the departure becomes a named "Use Y instead when" line, so the next engagement
+finds a variant and does not argue the case again. A departure seen once stays a departure.
+
+### The invariants
+
+| Invariant | What it protects |
+|---|---|
+| A state is never carried by colour alone: a word or an icon carries it | Accessibility |
+| Colour comes from tokens only, and no pair ships below its contrast target | Accessibility, and the brand swap |
+| Eight type classes, and `font-size` is never set directly. Emphasis is weight or colour | The four-size ramp |
+| Density is declared once on the shell and never compressed by hand | One product, one density |
+| The appearance config is chosen once per product | Screens that belong to one product |
+| A row that navigates holds a real `<a>`, an action is a real `<button>`, and a composite widget follows the WAI-ARIA Authoring Practices keyboard pattern | Accessibility |
+| A message that needs a response must not be able to disappear. An error is never a toast | Accessibility (timing) |
+| Focus, action and status keep separate hues, and no screen reassigns one | Role separation |
+| Nothing in `dist/` is edited by hand, and a local rule that redefines a system class is declared | The build's guarantees |
+
+**Held as written until its request is decided.** Three rules have an open request against
+them. Treat each as an invariant until the ledger records the decision: the dot-chip is the
+only tag (SR-P01); a toast carries no action (SR-P02); the shell regions and where navigation
+sits (SR-P05, SR-P08, `SHELL-SPEC.md`).
 
 ---
 
@@ -473,6 +537,9 @@ through a styled header cell.
 ---
 
 ## Reporting an invention
+
+This applies to a departure that passed the four tests in *How to read a rule*. The pipeline's
+final review raises it, so nobody has to remember to.
 
 When you build something beside a component that almost fit, send it to the Strata project with:
 the semantic pattern it resolves, which regions consume it and how many, the markup and CSS as

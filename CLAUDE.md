@@ -36,7 +36,9 @@ file, a build on this machine, a git commit), it writes a handover file:
 - **Line endings are CRLF.** Keep them. A whole-file diff means line endings changed: stop.
 - **Never weaken a check to make it pass**: the contrast audit, role separation, the
   production check and the snapshot check all fail the build for a reason.
-- **Do not push.** Commit locally; Dong pushes.
+- **Do not push.** Commit locally; Dong pushes. **A push is a release to every engagement:**
+  since E-33 the UX skills pull `dist/skill-snapshot/` from GitHub `main` at the start of each
+  run, so what is pushed is what they render with.
 
 ## Commands (Git Bash)
 

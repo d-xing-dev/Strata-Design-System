@@ -1,0 +1,945 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e617781..8b67587 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -12,6 +12,15 @@ when a second consumer uses them, and the promotion is its own entry.
+ 
+ ## Unreleased
+ 
++- **Changed — action needed** every document with a shell must declare `data-screen="top"` or `data-screen="detail"` on `.st-shell__main` (or on each screen container), and every detail screen must show one way back. `production-check.py` fails otherwise. E-34 · SR-P05
++- **Added** `.st-back` — the back link for a detail screen in the task shell, where `.st-crumb` is hidden. Never both on one screen. E-34 · SR-P05
++- **Added** `.st-tag--bold` — the solid status tag, only when status is the key a list or table is scanned by. The dot-chip stays the default. E-35 · SR-P01
++- **Added (experimental)** `.st-toast__action` — one optional action on a toast, when ignoring it loses nothing, it commits nothing irreversible and it asks no question. The consumer implements the timing. E-36 · SR-P02
++- **Changed** the rail may carry the primary navigation, chosen once per product; the header then holds `.st-shell__menu`. `app.work-waiting` stays required when flows cross personas. E-37 · SR-P08
++- **Added (experimental)** `.st-shell__panel--wide` and token `--st-shell-panel-wide` (320 to 600px, 40% of the viewport). Four tabs are allowed at this width; three stays the cap at 320px. E-38 · SR-P07
++- **Added (experimental)** `.st-stat--compact`, for stats that are not the screen's anchor. Rule: the screen's composition decides emphasis. E-39 · SR-P06
++- **Added** `specimen-list-detail-<brand>.html` in the snapshot: a list and its detail, drawn with all of the above. E-34 to E-39
++- **Fixed** with the panel open below 672px, the page is no longer squeezed beside an empty rail column. E-40
+ - **Changed** every usage rule is now an invariant or a default. `USAGE.md`, *How to read a rule*, lists the invariants and the four tests a departure must pass (not an invariant, a real precedent, a named UX principle, no existing variant fits). Record each departure in `DIFFERENCES.md`. E-32 · SR-P09
+ - **Changed** `dist/skill-snapshot/` is pulled from GitHub `main` at the start of each run; no skill holds a copy. Stop if the pull fails, and record the commit ID in the artefact. E-33 · SR-P11
+ - **Fixed** `.st-crumb` no longer carries the browser's list indent (40px) and block margin. Remove any local reset an engagement added. E-31 · SR-P05
+diff --git a/ENCODE-LEDGER.md b/ENCODE-LEDGER.md
+index da663ef..2d815b8 100644
+--- a/ENCODE-LEDGER.md
++++ b/ENCODE-LEDGER.md
+@@ -16,7 +16,7 @@ build output and was not one. Leaving the paragraph up for two days is the same
+ whole system argues against: **a stale assertion outlives the condition it described, and it stops
+ anyone looking.**
+ 
+-**Current state (13 Dec 2026):** both brands build clean at **358 contrast checks, 0 AA failing, 14 advisory
++**Current state (13 Dec 2026):** both brands build clean at **376 contrast checks, 0 AA failing, 14 advisory
+ below target**, production check 0 findings, `snapshot.py --check` clean.
+ 
+ ---
+@@ -59,6 +59,13 @@ below target**, production check 0 findings, `snapshot.py --check` clean.
+ | E-31 | **Breadcrumb list reset** | `.st-crumb` gains `margin: 0; padding-inline: 0; list-style: none` | Request SR-P05, defect part (13 Dec 2026). The documented markup is `<ol class="st-crumb">`, and the rule never reset the list: measured in Chromium, 40px of inline padding and a 12px block margin, so the trail sat 40px to the right of the heading below it. Seen in two test engagements (C, D). After the fix the trail and the heading share one edge. No new contrast pair: 358 checks before and after |
+ | E-32 | **Rules are invariants or defaults; a departure has four tests** | `USAGE.md` gains *How to read a rule* (the invariant list, the default form, the four tests, the record); pointers in `PATTERNS.md` and the fork rules of `RESOLUTION-MAP.md` | Request SR-P09, **Dong's decision of 13 Dec 2026**. In three test engagements the pipeline copied a tested design and a rule's wording changed it; agents read "always" and "never" literally. The request offered free departures with a recorded reason. Dong kept departures but made them precise: not an invariant, a real precedent, a named UX principle, and a reason why no existing variant fits. The UX skills gain an end review that checks the departures and raises each as a request. Three rules with an open request (SR-P01, SR-P02, SR-P05/P08) are held as written until decided. Convention rows rest on experience of GOV.UK, Material and Carbon guidance pages ("when to use / when not to use"), not on captures |
+ | E-33 | **The snapshot is pulled, not copied** | `build/snapshot/README.md` gains *How this folder reaches you*; wording in `README.md`, `CLAUDE.md` and the docstring of `snapshot.py`. No change to what is emitted | Request SR-P11, **Dong's decision of 13 Dec 2026**, applying the pull decision of 23 Sep to the last consumer that still held a copy. The copy inside `raise-design-fidelity` was refreshed by hand and went stale after every change (found 23 Aug, seen 6 Sep, and again in this batch: SR-P04 asked for a page-title size and SR-P06 for a standalone meter, and Strata had both). The skill now pulls `dist/skill-snapshot/` from GitHub `main` at the start of a run, stops if it cannot, and records the commit ID. Consequence: a push is a release to every engagement |
++| E-34 | **The way back is an invariant, and the gate checks it** | `.st-back`; `data-screen="top"|"detail"`; a new full-mode condition in `production_check.py`; `USAGE.md` *The way back*; `SHELL-SPEC.md` region table and variant table; the reference page declares `data-screen` | Request SR-P05, **Dong's decision of 13 Dec 2026**. Two test engagements lost the way back in the task shell and no check noticed: the spec said `app.locator` is "Always" and, in the variant table, "Hidden". Convention: GOV.UK back link (fetched 13 Dec: top of the page, names its destination in complex services, **never together with breadcrumbs**); Fiori object page and Boulder Creator captures. Depth is declared, never inferred, so the gate cannot be satisfied by guessing. The back link is the `.st-link` expression with a CSS chevron; of two rendered options the link-coloured one read as a link and the quiet one read as a caption. Nine test pages prove the condition, five of them negative. +2 contrast checks |
++| E-35 | **Bold tag** | `.st-tag--bold` with the six hue modifiers and a neutral; fill grade 60 with `text-inverse` in light, grade 40 in dark; `USAGE.md`, `PATTERNS.md` governing rule reworded | Request SR-P01, **Dong's decision of 13 Dec 2026**, reopening part of E-09: the dot-chip stays the default, and the bold tag has one use, status as the key a list is scanned by. **One recorded deviation from convention:** the captures (Atlassian Projects: a tinted lozenge; Fiori list report: coloured text) do not show a solid fill. Three fills were rendered on a 16-row table, both brands and themes. The tint and the bright fill did not separate red from amber, because the luminance ladder pins every hue to one lightness per grade; the solid did. The ladder protects contrast, so the deviation rests on an invariant. +14 contrast checks, all AA |
++| E-36 | **Toast may carry one optional action — EXPERIMENTAL** | `.st-toast__action` on a ghost button; the toast rule rewritten in the default form with three tests | Request SR-P02, **Dong's decisions of 13 Dec 2026**: allow it, and do not limit it to a list of verbs. The old rule's own reason (a required response must not disappear) does not cover an optional action. Three tests instead: optional, safe, not a decision. Convention: Carbon (fetched 13 Dec) allows one action and keeps an actionable notification until dismissed; Material's snackbar (experience, page did not render) allows one action with a longer timeout. No majority on duration, so the timing is stated as a contract: about 10 seconds, paused on hover and focus (WCAG 2.2.1). Experimental: one enterprise consumer, and no captured Undo toast. +2 contrast checks |
++| E-37 | **Shell: what is required, and what a product chooses** | `SHELL-SPEC.md` gains *What is required, and what is a pattern*; `.st-shell__menu` | Request SR-P08, **Dong's decision of 13 Dec 2026, accepted in part**. The rail may carry the primary navigation, chosen once per product: both reference frames in the test (Atlassian, PatternFly captures) do so. `app.work-waiting` stays required whenever a flow crosses personas: it is the one region this shell derives, and no evidence showed that removing it helps. `.st-shell__menu` exists because a rail that is hidden below 672px must stay reachable |
++| E-38 | **Wide panel — EXPERIMENTAL** | `.st-shell__panel--wide`; token `--st-shell-panel-wide: clamp(20rem, 40vw, 37.5rem)`; the tab cap follows the width (three, or four when wide) | Request SR-P07, **Dong's decision of 13 Dec 2026**. The cap of three existed because three tabs fit 320px (E-28), so the width and the cap are one decision. PatternFly's drawer (fetched 13 Dec) sizes its panel as a share of the viewport; 40vw sits between its 33 and 50 and leaves the list 378px at 1056 with the rail. **Changed from the request:** the cap stays a cap, and resize stays declined (6 Sep, CP-01). One width per product. Experimental: one consumer |
++| E-39 | **The composition decides emphasis; compact stat — EXPERIMENTAL** | Rule in `USAGE.md` and `PATTERNS.md`; `.st-stat--compact` (figure at heading-md, no elevation) | Request SR-P06, **Dong's decision of 13 Dec 2026**. On a summary screen the 28px stat cards were louder than the screen's anchor, and nothing said which wins. Of two rendered forms the stacked one keeps the anatomy (figure, label, meter); the inline one cannot carry a meter. No new type size. Experimental: one consumer. The standalone meter the request also asked for has existed since 6 Sep |
++| E-40 | **Panel open below 672px no longer reserves the rail's column** | One media rule in `build.py` | Found while verifying E-38. Below 672px the rail is hidden, but the panel-open rule still laid out a 256px rail column, so the page was squeezed into 224px of a 480px screen. Not seen before because the gate renders at 1024px and wider. Measured after the fix: main and sheet both 480px |
+ 
+ **Deliberately unchanged:** the palette (all ten ramps — the language is carried by structure,
+ not new colours), the luminance ladder, role separation and `check_role_separation()`, the focus
+diff --git a/PATTERNS.md b/PATTERNS.md
+index b8cfd41..e2e5350 100644
+--- a/PATTERNS.md
++++ b/PATTERNS.md
+@@ -137,8 +137,13 @@ rather than *loading* — the job slot's words are what tell those apart.
+ - **Appearance axes are product-constant.** Chrome, table-header treatment, shell variant,
+   density, register: chosen once per product at binding, in the appearance config, recorded in
+   the ledger. Screens never re-choose.
+-- **The dot-chip is the one non-variable element.** One tag expression, everywhere, every
+-  product.
++- **The dot-chip is the default tag in every product, and no appearance axis varies it.**
++  Since E-35 there is one named exception: `.st-tag--bold`, when status is the key a list is
++  scanned by. Which of the two applies is decided by that rule, never by taste or by product.
++- **One way back on every screen below the top level (E-34).** A breadcrumb or a back link,
++  never neither, never both. The gate checks it.
++- **The screen's composition decides emphasis (E-39).** A component's default size never
++  overrides the screen's anchor.
+ - **Expression consistency is gated.** The looking-gate's fifth question: does every instance
+   of the same pattern wear the same expression, and do any two patterns share one without a
+   separating cue? Judged against the map's fork rules.
+diff --git a/RESOLUTION-MAP.md b/RESOLUTION-MAP.md
+index 3b49b85..e684d70 100644
+--- a/RESOLUTION-MAP.md
++++ b/RESOLUTION-MAP.md
+@@ -75,7 +75,9 @@ anticipation.
+ | `unbounded-entry` | `.st-field` / `textarea.st-field` | Hairline field, white fill, radius 8, label always present. `--strong` is the accessible-boundary fallback |
+ | `constrained-entry` | `.st-field` — `.st-field--date` for dates | `tabular-nums` on numeric and date fields |
+ | `filter-set` | `select.st-field` and/or `.st-tag--interactive` | Applied filters render as dismissible chips |
+-| `status-indicator` | `.st-tag` with a hue modifier | **The dot-chip** (E-09): neutral bordered chip, 7px hue dot, text carries the meaning. The one expression the appearance axes never vary. `--icon` swaps the dot for a 12px icon |
++| `status-indicator` | `.st-tag` with a hue modifier | **The dot-chip** (E-09): neutral bordered chip, 7px hue dot, text carries the meaning. The default, and no appearance axis varies it. `--icon` swaps the dot for a 12px icon |
++| `status-indicator` (scanning key) | `.st-tag--bold` with a hue modifier | **Built 13 Dec 2026 from SR-P01 (E-35).** Solid fill, the word stays. Only when status is the key a long list or table is scanned by; one such column per table. Never with `--interactive` |
++| `locator` | `.st-crumb` (explorer) or `.st-back` (task) | **`.st-back` built 13 Dec 2026 from SR-P05 (E-34).** One way back on every screen below the top level; the screen declares `data-screen`; the gate checks it |
+ | `notification-inline` | `.st-note` + status modifier | White card, hairline border, 3px semantic left rule, icon required, persists until dismissed |
+ | `action-row` | `.st-btn-group` + `.st-btn` variants | Primary right in dialogs and wizards, left on full pages. One primary per surface |
+ | `navigation-set` | `.st-tablist` + `.st-tab` | Peer surfaces only. Selected carries weight 600 as well as the underline |
+@@ -84,11 +86,11 @@ anticipation.
+ | `record-detail` | `.st-tile` **+ `.st-kv` (required — R2 cue)** | The kv anatomy is what separates it from a collection card |
+ | `search` | `.st-search` + `.st-field` | The count is part of the component; idle state carries the total |
+ | `disclosure` | `.st-disclose` on `<details>` | Whole summary row is the control; `__meta` states size; `--empty` removes the control |
+-| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
++| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three; four with `.st-shell__panel--wide`, EXPERIMENTAL, E-38)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
+ | `lineage` | `.st-lineage` + `--upstream` / `--downstream` | **Built 23 Aug 2026 from brief 6 (ledger E-23).** Distance is the structure, not an inference: each hop is a `<section>` with a real heading and its own count, nodes are a `<ul>`, expansion is a `<button>`. `__more` states within-band overflow and `__horizon` states the beyond-count — both are bands, never helper text. `__node--restricted` and `__horizon` wear `.st-empty`'s dashed `border-strong` edge, so a stated hole cannot read as an error (errors go solid in `support-error`). Empty case resolves to `.st-empty`, not a lineage variant. **Never `.st-truncate` on `__desc`** |
+ | `arrangement-schematic` | `.st-schematic` + `__board` / `__row` / `__cell` / `__lane` / `__slide`; `--list` | **Built 8 Dec 2026 from SR-2, EXPERIMENTAL (E-29).** A read-only picture of another product's page. Keeps the source's 12 columns (`--st-schematic-columns`, never `--st-grid-columns`) or becomes a list — below 40rem / 48rem with a lane, or `--list` when positions were not captured. Each part is a `button.st-tile` in a `role="gridcell"`. **Selected** = `aria-selected` on the cell, wearing `.st-tile--selected`. **Marked** = `data-marked`: `--st-highlight` fill + a "uses it" chip, never a border. Keyboard is the APG layout grid. A slide frame is solid, never dashed. Empty resolves to `.st-empty`. Promote to stable on a second consumer |
+-| `notification-transient` | `.st-toast` in `.st-toasts` | Confirmations only. Never an error, never anything actionable |
+-| `summary-tile` | `.st-stat` | **Now a card** (E-14): hairline surface, caps label, 28/600 figure. Label required; delta sign in CSS content |
++| `notification-transient` | `.st-toast` in `.st-toasts`; optional `.st-toast__action` | Confirmations only. Never an error. **One optional action, EXPERIMENTAL (E-36, SR-P02):** allowed when ignoring it loses nothing, it commits nothing irreversible, and it asks no question |
++| `summary-tile` | `.st-stat`; `.st-stat--compact` when the stats are not the screen's anchor | **Now a card** (E-14): hairline surface, caps label, 28/600 figure. Label required; delta sign in CSS content. **`--compact`, EXPERIMENTAL (E-39, SR-P06):** same parts, figure at heading-md, no elevation |
+ | `comparison — tabular` | `.st-cmp-*` cell modifiers | Inside an ordinary `.st-table`. Unchanged rows render; `--unread` exists because a blank cell reads as zero |
+ | `comparison — prose` | `.st-compare` + `__panel` | Winning panel carries a text tag as well as a border |
+ | `page-layout` | `.st-container` + `.st-grid` + `.st-col` | 16 columns, Carbon's breakpoints |
+@@ -243,15 +245,15 @@ already has. Each record is `proposals/<ID>/record.md`; the overview is `proposa
+ |---|---|---|---|
+ | SR-P09 | Rules as defaults | **Accepted with a change (E-32)** | Departures stay allowed, but only through four tests (Dong, 13 Dec) |
+ | SR-P11 | Skills link to Strata, no copy | **Accepted (E-33)** | Closes the stale-copy defect; follows the pull decision of 23 Sep |
+-| SR-P05 | Way-back invariant + crumb defect | **Defect fixed (E-31). Invariant waits for Dong** | `SHELL-SPEC.md` says `app.locator` is "Always" and also "Hidden" in the task shell |
++| SR-P05 | Way-back invariant + crumb defect | **Defect fixed (E-31). Invariant built (E-34)** | `.st-back`, `data-screen`, and a gate condition. Dong, 13 Dec |
+ | SR-P04 | Page-title type step (~24px) | **Declined** | `USAGE.md` already gives a page title `.st-display` (28px); a fifth size breaks the ramp |
+ | SR-P10 | Product accent | **Declined, with a revival trigger** | No enterprise consumer; a second engagement asking revives it |
+-| SR-P01 | Filled status tag | Waits for Dong | Ends "one tag everywhere", a project invariant (E-09, his locked pick) |
+-| SR-P02 | Toast with one action | Waits for Dong, then stage 3 | The rule's stated reason does not cover an optional Undo |
++| SR-P01 | Filled status tag | **Built (E-35)** | `.st-tag--bold`, for the scanning key only. Dong, 13 Dec. Solid, not the tint the references use: see `proposals/SR-P01/spec.md` |
++| SR-P02 | Toast with one action | **Built, experimental (E-36)** | Not a list of allowed verbs: three tests (optional, safe, not a decision). Dong, 13 Dec |
+ | SR-P03 | `st-list` | Waits for stage 3 | Fork R1 has no branch for many similar rows that are scanned and opened |
+-| SR-P06 | Compact stat + precedence rule | Rule waits for Dong | `.st-meter` already exists standalone; that part needs no change |
+-| SR-P07 | Panel sizes; tab cap as guidance | Waits for Dong | The cap of three exists because of the 320px width; one consumer |
+-| SR-P08 | Shell: only landmarks required | Waits for Dong | Reverses the stated centre of `SHELL-SPEC.md` (`app.work-waiting`) |
++| SR-P06 | Compact stat + precedence rule | **Rule accepted; variant built, experimental (E-39)** | `.st-meter` already existed standalone |
++| SR-P07 | Panel sizes; tab cap as guidance | **Built, experimental (E-38)**, with two parts changed | The tab cap follows the width (three, or four when wide) and stays a cap. Resize stays declined |
++| SR-P08 | Shell: only landmarks required | **Accepted in part (E-37)** | The rail may carry primary navigation. `app.work-waiting` stays required when flows cross personas |
+ 
+ ## Layout and shell
+ 
+diff --git a/SHELL-SPEC.md b/SHELL-SPEC.md
+index da0213c..a2ec82b 100644
+--- a/SHELL-SPEC.md
++++ b/SHELL-SPEC.md
+@@ -33,12 +33,12 @@ elsewhere can point at one.
+ | Region | Class | Job | Present when |
+ |---|---|---|---|
+ | `app.identity` | `.st-shell__brand` | Whose product this is, which product | Always |
+-| `app.primary-nav` | `.st-shell__nav` | Top-level routes | Always |
+-| `app.locator` | `.st-crumb` | Where in the hierarchy I am now | Always |
++| `app.primary-nav` | `.st-shell__nav` in the header, **or** `.st-shell__rail` | Top-level routes | Always. One place per product (E-37) |
++| `app.locator` | `.st-crumb`, or `.st-back` in the task shell | Where I am, and the way back | **Every screen below the top level** (E-34) |
+ | `app.content` | `.st-shell__main` | The page | Always |
+ | `app.account` | `.st-shell__account` | Who I am acting as, and how to leave | Always |
+ | `app.work-waiting` | `.st-waiting` | What has been handed to me | **Any flow crosses personas** |
+-| `app.secondary-nav` | `.st-shell__rail` | Within-section routes | **Nav depth ≥ 2** |
++| `app.secondary-nav` | `.st-shell__rail`, or `.st-tablist` in the page when the rail carries primary navigation | Within-section routes | **Nav depth ≥ 2** |
+ | `app.transient` | `.st-toasts` | System messages that pass | A `notification-transient` region exists |
+ | `app.subject-state` | `.st-statusband` | The state of the thing being worked on | **Product state persists across screens and changes what to trust** |
+ | `app.utility` | `.st-shell__util` | Search, help, settings | **Cap of four.** Each needs a named reason |
+@@ -135,13 +135,44 @@ The products differ on which of the three jobs dominates.
+ |---|---|---|
+ | Shape of work | Work arrives, you clear it | You navigate a structure |
+ | `app.work-waiting` | Prominent — full pill, count and label | Badge — count only, label to screen readers |
+-| `app.locator` | Hidden — there is no hierarchy to be lost in | Prominent |
++| `app.locator` | The trail is hidden; a detail screen shows `.st-back` in its place | The trail, prominent |
+ | `app.secondary-nav` | Usually absent | Usually present |
+ | Typical products | Approval, review, exception handling | Planning models, registries, hierarchies |
+ 
+ Same regions, different prominence. One shell trying to serve both gives you a rail nobody uses
+ and a queue nobody finds.
+ 
++## What is required, and what is a pattern *(E-37, 13 Dec 2026)*
++
++Three test engagements copied the frame of a shipped product (Atlassian, PatternFly), and this
++spec changed it: both references carry their main navigation in a left rail, and this spec put
++it in the header. A frame that people already know is worth more than a frame this document
++prefers. So the spec now separates what every product must have from what it chooses.
++
++**Required in every product:**
++
++- the landmarks: banner (the header), navigation, main, and complementary when a panel is open;
++- the way back on every screen below the top level (E-34);
++- `app.work-waiting` **whenever a flow crosses personas**. This stays a requirement. It is the
++  one region this shell derives and does not borrow, and a handoff with no surface is a handoff
++  nobody sees. A copied frame that has no such surface gains one.
++
++**Chosen once per product, at binding, with the shell variant:**
++
++- **Where primary navigation sits.**
++  - *Default:* the header, `.st-shell__nav`.
++  - *Use the rail instead when:* the copied frame carries its navigation in a left rail, or
++    the top-level routes do not fit the header at 1024px. The rail then takes
++    `data-region="app.primary-nav"` and `aria-label="Primary"`, the header has no
++    `.st-shell__nav`, and within-section routes move to `.st-tablist` in the page or to the
++    rail's one level of nesting.
++  - A product never has both. Two primary navigations are two answers to "where am I".
++- **Where utilities sit** (the cap of four stays).
++
++**When the rail carries primary navigation, the header holds `.st-shell__menu`**: a ghost
++button with `aria-controls` pointing at the rail and `aria-expanded`. It shows only below
++672px, where the rail is hidden, and opens it by setting `data-open="true"`.
++
+ ## What is deliberately absent
+ 
+ **No product switcher.** It answers a multi-product portfolio, and it is the single most
+@@ -182,5 +213,8 @@ wrong rather than watching it get quietly replaced.
+ - `app.primary-nav` and `app.secondary-nav` mark the current item with `aria-current="page"`, and
+   carry weight and a border as well as colour so the state survives greyscale.
+ - `.st-crumb` states position in text, not only by highlight.
++- When the rail carries the primary navigation, `.st-shell__menu` in the header opens it below
++  672px. Navigation that cannot be reached at a width is navigation that does not exist there.
++- A detail screen shows its way back (`.st-crumb` or `.st-back`) and declares `data-screen`.
+ - The rail is hidden below 672px and opened with `data-open="true"`; the header nav must remain
+   reachable at that width.
+diff --git a/USAGE.md b/USAGE.md
+index 9ade5fe..48cf94c 100644
+--- a/USAGE.md
++++ b/USAGE.md
+@@ -69,13 +69,15 @@ finds a variant and does not argue the case again. A departure seen once stays a
+ | The appearance config is chosen once per product | Screens that belong to one product |
+ | A row that navigates holds a real `<a>`, an action is a real `<button>`, and a composite widget follows the WAI-ARIA Authoring Practices keyboard pattern | Accessibility |
+ | A message that needs a response must not be able to disappear. An error is never a toast | Accessibility (timing) |
++| A screen below the top level shows one way back: a breadcrumb or a back link, never neither, never both (E-34) | Orientation; the gate checks it |
++| A shell carries its landmarks: banner, navigation, main, and complementary where a panel is open | Accessibility |
+ | Focus, action and status keep separate hues, and no screen reassigns one | Role separation |
+ | Nothing in `dist/` is edited by hand, and a local rule that redefines a system class is declared | The build's guarantees |
+ 
+-**Held as written until its request is decided.** Three rules have an open request against
+-them. Treat each as an invariant until the ledger records the decision: the dot-chip is the
+-only tag (SR-P01); a toast carries no action (SR-P02); the shell regions and where navigation
+-sits (SR-P05, SR-P08, `SHELL-SPEC.md`).
++**Decided on 13 Dec 2026 (E-34 to E-39).** The rules that were held here have their answers
++and are written in the default form in their own sections: the tag (dot-chip by default, bold
++for one named case), the toast (one optional action), the way back, where primary navigation
++sits (`SHELL-SPEC.md`), the panel width and its tabs, and what decides a stat's emphasis.
+ 
+ ---
+ 
+@@ -170,8 +172,9 @@ product's look** -- space-separated values: `chrome-coloured` (blue-90 chrome; d
+ `table-head-tint` | `table-head-strong` (default is grey). Together with the shell variant and
+ density, these form the product's **appearance config**: chosen ONCE per product at the binding
+ decision, recorded in the ledger, held on every screen. A product that mixes coloured and light
+-chrome screen-by-screen has un-chosen the choice. The dot-chip tag is deliberately not an axis --
+-one tag, everywhere.
++chrome screen-by-screen has un-chosen the choice. The tag is deliberately not an axis: the
++dot-chip is the default in every product, and the bold tag has one named use (see *Status and
++action*).
+ 
+ **When it almost fits:** a product with a real reason for two chromes (admin vs end-user areas)
+ declares two zones in its config -- an extension, not a per-screen exception.
+@@ -218,6 +221,7 @@ brand whose action and status colours sit close together:
+ |---|---|
+ | Filled rectangle with a verb | An action |
+ | Bordered chip with a hue dot and a state word | A status |
++| Solid chip in the state hue with a state word (`.st-tag--bold`) | A status that is the key people scan a list by |
+ | Left-ruled band with an icon | A notification |
+ | Outlined panel with an attribution line | A version |
+ 
+@@ -225,16 +229,59 @@ brand whose action and status colours sit close together:
+ `.st-tag--interactive`. You want an action that looks quiet — that is `.st-btn--ghost`. Do not
+ make a tag clickable to avoid a button.
+ 
++### `.st-tag--bold` — status as the scanning key *(E-35)*
++
++- **Default:** the dot-chip, `.st-tag` with a hue modifier.
++- **Use `.st-tag--bold` instead when:** status is the key a person scans a long list or table
++  by — they look for every row in one state without reading each row. One status column per
++  table takes it; a small group of sub-status chips beside it may take `--sm`.
++- **Keep the dot-chip** inside text, in a key-value list, in a panel, a card or a filter bar,
++  and for any second status on the same row. Two solid columns compete and neither scans.
++
++```html
++<span class="st-tag st-tag--bold st-tag--red">Off track</span>
++```
++
++**Rules that matter.** The word stays: the fill is the second channel, never the only one.
++Same hue modifiers as the dot-chip; with no modifier the fill is neutral. Never combine with
++`--interactive`: a filter is a dot-chip. Not for counts or categories, only for a state.
++
++**Why solid and not a tint.** Three fills were rendered on a 16-row table. The reference
++products use a light tint, but Strata's luminance ladder gives every hue the same lightness at
++one grade, so a red tint and an amber tint did not separate at a glance. The solid fill did.
++
+ ### `.st-note` vs `.st-toast`
+ 
+ **`.st-note` is the default.** It persists until dismissed, which is the safe behaviour.
+ 
+ **`.st-toast` is for confirmations of something the person just did**, where the information is
+-genuinely disposable. **Never an error, never anything actionable.** If it needs a response, it
+-must not be able to disappear before the response.
++genuinely disposable. **Never an error** (invariant): if it needs a response, it must not be
++able to disappear before the response.
++
++**One optional action (E-36, experimental).**
++
++- **Default:** a toast carries no action.
++- **Use `.st-toast__action` when all three are true:** (1) *optional* — ignoring the toast
++  loses nothing, and the same result stays reachable somewhere permanent, such as the record's
++  history; (2) *safe* — the action deletes, sends or commits nothing that cannot be reversed;
++  (3) *not a decision* — the toast asks no question. Undo, View, Open pass. Retry fails: it
++  implies an error. Delete fails.
+ 
+-**When it almost fits:** it feels too heavy for a confirmation but it does contain an action. It
+-is not a toast. Keep it inline.
++```html
++<div class="st-toast st-toast--success" role="status">
++  <div class="st-toast__body"><div class="st-toast__title">Nudge sent to Jordan Lee</div></div>
++  <button class="st-btn st-btn--ghost st-btn--sm st-toast__action" type="button">Undo</button>
++  <button class="st-toast__close" aria-label="Dismiss">&#10005;</button>
++</div>
++```
++
++**Fixed conditions, because they are accessibility requirements (WCAG 2.2.1).** One action at
++most; two make it a dialog. A toast with an action stays for about 10 seconds and pauses while
++the pointer is over it or focus is inside it. The action is a real `<button>` a keyboard
++reaches. One toast at a time. Strata ships no JavaScript: the consumer implements the timing.
++
++**When it almost fits:** the action is required, or it is a choice. It is not a toast. Use
++`.st-note` inline, or `.st-modal` if nothing else may happen first.
+ 
+ ---
+ 
+@@ -255,6 +302,16 @@ like a zero.
+ 
+ **When it almost fits:** you want five or more. That is a table.
+ 
++**The screen's composition decides emphasis (E-39).** A component's default size never
++overrides the screen's anchor. If the stats are not what the person reads first on this
++screen, they must not be the loudest thing on it.
++
++- **Default:** `.st-stat`, when the figure is the first thing the person reads.
++- **Use `.st-stat--compact` instead when** *(experimental)*: the figures support the screen's
++  anchor (a table, a record) and do not lead it. Same parts, figure at the `heading-md` step,
++  no elevation. `--lead`, `--unavailable`, the delta and the meter all still apply.
++- A bare progress bar with no figure is `.st-meter`, not a stat.
++
+ ### `.st-search`
+ 
+ **Applies to** narrowing a set too large to scroll. **The count is the component**, not the
+@@ -446,9 +503,22 @@ therefore choosing to cover the thing they were comparing — that is a frame de
+ component one.
+ 
+ **It is tabbed, and the tabs are the modifier.** When the situation changes, the panel gains or
+-loses a tab rather than changing arrangement — one anatomy, every situation. **The cap is three**:
+-three fit a 320px column, four are cramped, and a fourth is the point at which a panel is being
+-asked to be a page. A situational tab counts toward the three.
++loses a tab rather than changing arrangement — one anatomy, every situation. **The number of
++tabs follows the width**: three fit the 320px column and four are cramped there, so the cap is
++three at the standard width and four at the wide one. A fifth is the point at which a panel is
++being asked to be a page. A situational tab counts.
++
++**Width (E-38, experimental).**
++
++- **Default:** 320px (`--st-shell-panel`).
++- **Use `.st-shell__panel--wide` instead when:** the record has four distinct jobs, or content
++  that 320px cannot hold (a table, a form). The width is `--st-shell-panel-wide`: 40% of the
++  viewport, never under 320px or over 600px. Below 1056px it is the same sheet as the standard
++  panel, up to 600px wide.
++- **One width per product**, chosen with the shell variant and recorded with it. A panel that
++  changes width between screens moves the list under the person's eyes.
++- **Not resizable.** Drag resize needs persistence, a keyboard path and an `aria-valuenow`
++  contract (declined 6 Sep 2026, CP-01). A second consumer with a reason revives it.
+ 
+ **A tab holding something unanswered carries `data-attention`, and the panel opens on it.** The
+ amber dot is the second channel; the tab's own label is the first, which is why the label must name
+@@ -521,6 +591,27 @@ clothes. Every one came from measured field use rather than from anticipation.
+ An open-ended colour-utility set is how a token system becomes a class soup, which is why there
+ are two text colours and not six.
+ 
++## The way back *(E-34)*
++
++**Invariant.** A screen below the top level shows one way back, and the gate checks it.
++
++- **Declare the depth.** Put `data-screen="top"` or `data-screen="detail"` on
++  `.st-shell__main`, or on each screen container when one file holds several screens. The gate
++  does not guess; a shell with no declaration is a finding.
++- **Explorer shell:** the breadcrumb, `.st-crumb`, an `<ol>` inside `<nav aria-label="Breadcrumb">`.
++- **Task shell:** the back link, `.st-back`, in the same place. That shell hides the trail,
++  because a queue has no hierarchy to be lost in; so there only the back link counts.
++- **Never both on one screen**, and never neither.
++
++```html
++<a class="st-back" href="/starters">Back to starters</a>
++```
++
++**Rules that matter.** Name the destination ("Back to starters"); a bare "Back" is for a
++linear form of one journey. It returns the person to the screen as they left it: the same
++filter, the same scroll position. It sits above the page title, where the trail would be.
++A panel is not a detail screen: it closes with its dismiss control and needs no way back.
++
+ ## Tables that navigate
+ 
+ `.st-table__rowlink` styles a row that navigates — cursor, focus ring, and a full-row hit area
+diff --git a/build/build.py b/build/build.py
+index 53f0290..455e75b 100644
+--- a/build/build.py
++++ b/build/build.py
+@@ -246,6 +246,8 @@ def build_css():
+     for k, v in T.SHELL.items():
+         add(f"  --st-shell-{k}: {v/16:g}rem; /* {v}px */")
+     # [E-29] schematic: the source product's grid, not ours (see tokens.SCHEMATIC)
++    add(f"  --st-shell-panel-wide: clamp({T.PANEL_WIDE['min']/16:g}rem, {T.PANEL_WIDE['share']}vw, "
++        f"{T.PANEL_WIDE['max']/16:g}rem); /* {T.PANEL_WIDE['min']}px to {T.PANEL_WIDE['max']}px */")
+     add(f"  --st-schematic-columns: {T.SCHEMATIC['columns']};")
+     add(f"  --st-schematic-lane: {T.SCHEMATIC['lane']/16:g}rem; /* {T.SCHEMATIC['lane']}px */")
+     add("")
+@@ -585,6 +587,29 @@ select.st-field { -webkit-appearance: none; appearance: none; padding-right: 40p
+ .st-tag--interactive:hover { background: var(--st-layer-hover-01); }
+ .st-tag__x { display: grid; place-items: center; width: 16px; height: 16px; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; border-radius: var(--st-radius-full); }
+ .st-tag__x:hover { background: var(--st-background-hover); }
++/* E-35: the bold tag. For ONE job: status is the key a person scans a long list or
++   table by. The fill replaces the dot, the word stays (never colour alone). Solid
++   grade 60 with white text in light, grade 40 with dark text in dark -- the same
++   grades the dot uses. Three fills were rendered on a 16-row table: the tint
++   (grade 20) and the bright fill (grade 40 in light) did not separate red from
++   amber at a glance, because the luminance ladder gives every hue the same
++   lightness at one grade; the solid did. Not for filters: never with --interactive. */
++.st-tag--bold { border-color: transparent; background: var(--st-neutral-60); color: var(--st-text-inverse); }
++.st-tag--bold::before { content: none; }
++.st-tag--bold.st-tag--blue    { background: var(--st-blue-60); }
++.st-tag--bold.st-tag--teal    { background: var(--st-teal-60); }
++.st-tag--bold.st-tag--green   { background: var(--st-green-60); }
++.st-tag--bold.st-tag--amber   { background: var(--st-amber-60); }
++.st-tag--bold.st-tag--red     { background: var(--st-red-60); }
++.st-tag--bold.st-tag--magenta { background: var(--st-magenta-60); }
++[data-theme="dark"] .st-tag--bold                 { background: var(--st-neutral-40); }
++[data-theme="dark"] .st-tag--bold.st-tag--blue    { background: var(--st-blue-40); }
++[data-theme="dark"] .st-tag--bold.st-tag--teal    { background: var(--st-teal-40); }
++[data-theme="dark"] .st-tag--bold.st-tag--green   { background: var(--st-green-40); }
++[data-theme="dark"] .st-tag--bold.st-tag--amber   { background: var(--st-amber-40); }
++[data-theme="dark"] .st-tag--bold.st-tag--red     { background: var(--st-red-40); }
++[data-theme="dark"] .st-tag--bold.st-tag--magenta { background: var(--st-magenta-40); }
++.st-tag--bold.st-tag--icon > svg { color: currentColor; }
+ 
+ /* ==========================================================================
+    Tile
+@@ -1177,6 +1202,23 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+ 
+ /* The two variants. Same regions, different prominence. A shell that tries to
+    serve both gives you a rail nobody uses and a queue nobody finds. */
++/* E-34: the way back. A screen below the top level shows a breadcrumb or a back link,
++   never neither. The task shell hides the trail (a queue has no hierarchy to be lost
++   in), so there the back link takes the same slot. Never both on one screen. It is the
++   .st-link expression with a chevron drawn in CSS, so it scales with the text. */
++.st-back { display: inline-flex; align-items: center; gap: var(--st-space-03);
++           padding-block: var(--st-space-04); color: var(--st-link-primary); text-decoration: none;
++           font: 600 var(--st-type-body-sm-size)/var(--st-type-body-sm-lh) var(--st-font-sans); }
++.st-back::before { content: ""; width: 0.45em; height: 0.45em; margin-inline-start: 2px;
++                   border: solid currentColor; border-width: 0 0 1.5px 1.5px;
++                   transform: rotate(45deg); }
++.st-back:hover { color: var(--st-link-hover); text-decoration: underline; text-underline-offset: 2px; }
++.st-back:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 1px;
++                         border-radius: var(--st-radius-xs); }
++/* E-37: when the rail carries the primary navigation, this button opens it below
++   672px, where the rail is hidden. Shown only there. */
++.st-shell__menu { display: none; }
++@media (max-width: 671px) { .st-shell__menu { display: inline-flex; } }
+ .st-shell--task .st-crumb { display: none; }
+ .st-shell--task .st-waiting { height: var(--st-size-md); font-weight: 600; }
+ .st-shell--explorer .st-waiting { padding-inline: var(--st-space-03); }
+@@ -1254,8 +1296,10 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+    dismissed is safer -- and toast is for confirmations of an action the person
+    just took, where the information is genuinely disposable.
+ 
+-   Never carry an error or anything actionable in a toast. If it needs a
+-   response, it must not be able to disappear before the response.
++   Never carry an error in a toast. If it needs a response, it must not be able to
++   disappear before the response. [E-36] One OPTIONAL action is allowed
++   (.st-toast__action on a ghost button): ignoring it loses nothing, it commits
++   nothing that cannot be reversed, and it asks no question. See USAGE.md.
+    ========================================================================== */
+ .st-toast { display: flex; gap: var(--st-space-04); padding: var(--st-space-04) var(--st-space-05);
+             background: var(--st-layer-02); color: var(--st-text-primary);
+@@ -1267,6 +1311,7 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+ .st-toast--info    { border-left-color: var(--st-support-info); }
+ .st-toast__body { flex: 1; min-width: 0; }
+ .st-toast__title { font-weight: 600; }
++.st-toast__action { flex: none; align-self: center; }
+ .st-toast__close { border: 0; background: none; color: var(--st-icon-secondary); cursor: pointer;
+                    width: 20px; height: 20px; border-radius: var(--st-radius-sm); line-height: 1; }
+ .st-toast__close:hover { background: var(--st-layer-hover-01); color: var(--st-icon-primary); }
+@@ -1381,6 +1426,14 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+                    border-inline-start: 1px solid var(--st-border-subtle-01);
+                    overflow: hidden; }
+ .st-shell__panel[data-open="false"], .st-shell__panel:not([data-open]) { display: none; }
++/* E-38 (experimental): the wide pane, for a record with more jobs than 320px holds.
++   The shell reads one width variable, so the modifier re-points it and every rule
++   that uses the width follows. Chosen once per product, like the other shell choices. */
++.st-shell:has(> .st-shell__panel--wide[data-open="true"]) { --st-shell-panel: var(--st-shell-panel-wide); }
++@media (min-width: 1056px) {
++  .st-shell:has(> .st-shell__panel--wide[data-open="true"]) ~ .st-toasts {
++             inset-inline-end: calc(var(--st-shell-panel-wide) + var(--st-space-05)); }
++}
+ .st-panel__head { flex: none; display: flex; align-items: flex-start; gap: var(--st-space-03);
+                   padding: var(--st-space-05); }
+ .st-panel__title { flex: 1; min-width: 0; margin: 0;
+@@ -1474,6 +1527,16 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+                                        justify-self: end; width: min(100%, 28rem);
+                                        border-inline-start: 1px solid var(--st-border-strong-01);
+                                        box-shadow: var(--st-elevation-01); }
++  .st-shell__panel--wide[data-open="true"] { width: min(100%, 37.5rem); }
++}
++/* E-40: below 672px the rail is hidden, but the rule above still reserved its column
++   whenever the panel was open, so the page was squeezed into what was left (224px
++   of a 480px screen). One column here, as the shell already says for the closed case. */
++@media (max-width: 671px) {
++  .st-shell:has(> .st-shell__panel[data-open="true"]) {
++            grid-template-columns: 1fr; grid-template-areas: "header" "main"; }
++  .st-shell:has(> .st-statusband):has(> .st-shell__panel[data-open="true"]) {
++            grid-template-areas: "header" "band" "main"; }
+ }
+ 
+ /* ==========================================================================
+@@ -1835,6 +1898,14 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+                       transition: width var(--st-duration-slow) var(--st-ease-standard); }
+ .st-meter--warn > i, .st-stat__meter--warn > i { background: var(--st-support-warning); }
+ /* A missing figure must never look like a zero. */
++/* E-39 (experimental): the stat when it is NOT the anchor of the screen. Same anatomy,
++   figure at the heading-md step, no elevation. The screen's composition decides
++   emphasis; a component's default size does not. */
++.st-stat--compact { padding: var(--st-space-04); gap: 0; border-radius: var(--st-radius-md);
++                    box-shadow: none; }
++.st-stat--compact .st-stat__figure {
++  font: var(--st-type-heading-md-weight) var(--st-type-heading-md-size)/var(--st-type-heading-md-lh) var(--st-font-sans);
++  letter-spacing: var(--st-type-heading-md-ls); }
+ .st-stat--unavailable .st-stat__figure { color: var(--st-text-secondary); font-weight: 400;
+                                          font-size: var(--st-type-heading-md-size); font-style: italic; }
+ 
+@@ -2429,6 +2500,7 @@ a.st-code:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 1p
+   .st-toast { border-left-width: 3px; }
+   .st-search__field .st-field { border-color: ButtonText; }
+   .st-statusband a, .st-note a, .st-toast a, .st-empty a { color: LinkText; }
++  .st-back { color: LinkText; }
+   .st-skeleton { border: 1px solid GrayText; }
+   .st-loading__spinner { border-color: CanvasText; border-top-color: Highlight; }
+   .st-review { border-color: CanvasText; }
+@@ -2490,6 +2562,8 @@ AUDIT_PAIRS = [
+     ("Work-waiting border on header",  "border-subtle-01","layer-01",              1.0, "advisory"),
+     ("Avatar initials on avatar",      "text-primary",    "layer-accent-01",       4.5, "AA"),
+     ("Toast body on toast",            "text-primary",    "layer-02",              4.5, "AA"),
++    ("Toast action on toast",          "link-primary",    "layer-02",              4.5, "AA"),
++    ("Back link on page",              "link-primary",    "background",            4.5, "AA"),
+     ("Toast success rule on toast",    "support-success", "layer-02",              3.0, "AA"),
+     ("Toast warning rule on toast",    "support-warning", "layer-02",              3.0, "AA"),
+     ("Toast info rule on toast",       "support-info",    "layer-02",              3.0, "AA"),
+@@ -2685,6 +2759,15 @@ def audit():
+                              fg=f"{hue}.{60 if idx == 0 else 40}", bg="layer-01",
+                              fg_hex=dot, bg_hex=chip, ratio=r2, need=3.0, sev="advisory",
+                              ok=r2 >= 3.0))
++        # bold tag (E-35): the label on the solid fill, every hue and the neutral
++        bold_txt = resolve(T.SEMANTIC["text-inverse"][idx])
++        for hue in ["neutral"] + TAG_HUES:
++            fill = PALETTE[hue][60 if idx == 0 else 40]
++            r4 = contrast(bold_txt, fill)
++            rows.append(dict(theme=theme, label=f"Bold tag label on fill — {hue}",
++                             fg="text-inverse", bg=f"{hue}.{60 if idx == 0 else 40}",
++                             fg_hex=bold_txt, bg_hex=fill, ratio=r4, need=4.5, sev="AA",
++                             ok=r4 >= 4.5))
+         for label, fgs, bgs, need, sev in APPEARANCE_PAIRS:
+             f = composite(fgs[idx], resolve(bgs[idx]))
+             b = resolve(bgs[idx])
+diff --git a/build/make.py b/build/make.py
+index 24b6ed0..020a410 100644
+--- a/build/make.py
++++ b/build/make.py
+@@ -769,7 +769,13 @@ if __name__ == "__main__":
+         f.write(specimens.build_page())
+     with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
+         f.write(specimens.build_page(specimens.skill_href()))
+-    print("specimens    schematic (+ packaging copy)")
++    # [E-34 to E-39] The list-and-detail specimen: task shell, rail navigation, bold tags,
++    # compact stats, wide panel, toast action, and the way back.
++    with open(os.path.join(DIST, "specimen-list-detail.html"), "w", encoding="utf-8") as f:
++        f.write(specimens.build_list_detail())
++    with open(os.path.join(DIST, f"specimen-list-detail-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
++        f.write(specimens.build_list_detail(specimens.skill_href()))
++    print("specimens    schematic, list-detail (+ packaging copies)")
+     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
+     assert not bad, bad
+ 
+@@ -795,8 +801,9 @@ if __name__ == "__main__":
+     # the wrong directory would report a defect that is not one, and teach everyone to
+     # ignore the gate.
+     pc_mode, pc_findings = production_check.check([os.path.join(DIST, "reference.html"),
+-                                                   os.path.join(DIST, "specimen-schematic.html")])
+-    print(f"production   [{pc_mode}] reference page + specimen, {len(pc_findings)} findings")
++                                                   os.path.join(DIST, "specimen-schematic.html"),
++                                                   os.path.join(DIST, "specimen-list-detail.html")])
++    print(f"production   [{pc_mode}] reference page + 2 specimens, {len(pc_findings)} findings")
+     assert not pc_findings, pc_findings
+ 
+     # The icon sprite is a build output too. It was not one until 21 Aug 2026: build.py
+diff --git a/build/production_check.py b/build/production_check.py
+index 0d5db2f..d0d7920 100644
+--- a/build/production_check.py
++++ b/build/production_check.py
+@@ -56,7 +56,11 @@ WHAT IT CHECKS
+                one · a local rule redefining a system class is declared
+   full only:   horizontal overflow at each width · the stylesheet actually
+                applied (a token resolves in the computed style) · every `st-`
+-               class in the rendered DOM is defined by some stylesheet
++               class in the rendered DOM is defined by some stylesheet · the
++               way back (E-34): a document with a shell declares each screen
++               `data-screen="top"` or `"detail"`, and every detail screen holds
++               a `.st-crumb` or a `.st-back` (in the task shell only `.st-back`
++               counts, because that shell hides the trail), never both
+   neither:     axe-core. Run it separately -- see the note at the bottom.
+ 
+ THE PRODUCT REGION
+@@ -352,7 +356,31 @@ PROBE = r"""
+   const vis = el => { const s = getComputedStyle(el);
+     return s.display !== 'none' && s.visibility !== 'hidden' && el.offsetParent !== null; };
+   const all = [...scope.querySelectorAll('*')].filter(e => !inReview(e));
+-  const out = {overflow: [], styled: null, used: []};
++  const out = {overflow: [], styled: null, used: [], depth: null};
++
++  // The way back (E-34). Depth is DECLARED, never inferred: a screen says whether it
++  // is a top-level screen or a detail. A detail screen that is hidden at load (another
++  // route of a multi-screen file) is judged by structure; a visible one must also
++  // SHOW its way back, because a trail hidden by the shell variant is not a way back.
++  const shells = [...scope.querySelectorAll('.st-shell')].filter(e => !inReview(e));
++  const screens = [...scope.querySelectorAll('[data-screen]')].filter(e => !inReview(e));
++  const d = {shell: shells.length > 0, declared: screens.length, bad: [], noway: [], both: []};
++  const nameOf = s => s.id || s.getAttribute('data-region') || s.tagName.toLowerCase();
++  for (const s of screens) {
++    const v = s.getAttribute('data-screen');
++    if (v !== 'top' && v !== 'detail') { d.bad.push(String(v)); continue; }
++    if (v !== 'detail') continue;
++    const shell = s.closest('.st-shell');
++    const alone = shell && shell.querySelectorAll('[data-screen]').length === 1;
++    const root = alone ? shell : s;
++    const task = shell && shell.classList.contains('st-shell--task');
++    const find = sel => [...root.querySelectorAll(sel)].filter(e => !inReview(e));
++    let crumbs = task ? [] : find('.st-crumb'), backs = find('.st-back');
++    if (vis(s)) { crumbs = crumbs.filter(vis); backs = backs.filter(vis); }
++    if (!crumbs.length && !backs.length) d.noway.push(nameOf(s));
++    if (crumbs.length && backs.length) d.both.push(nameOf(s));
++  }
++  out.depth = d;
+ 
+   // What the product markup USES. The browser is asked ONLY this, because it is the half
+   // the browser alone can answer -- a screen whose markup is built by script has almost
+@@ -400,6 +428,26 @@ def _full(paths, allow, shots_dir=None, system_css=None, allow_override=()):
+                         findings.append(f"{p.name}: stylesheet did not apply "
+                                         f"(--st-grid-columns is empty) — check the <link>")
+                     used.update(r.get("used") or ())
++                    dp = r.get("depth") if (theme == "light" and w == WIDTHS[0]) else None
++                    if dp and dp["shell"]:
++                        if not dp["declared"]:
++                            findings.append(
++                                f"{p.name}: screen depth is not declared, so the way back "
++                                f"was NOT checked — put data-screen=\"top\" or "
++                                f"data-screen=\"detail\" on `.st-shell__main`, or on each "
++                                f"screen container in a multi-screen file")
++                        for v in dp["bad"]:
++                            findings.append(f"{p.name}: data-screen={v!r} — the only values "
++                                            f"are \"top\" and \"detail\"")
++                        for n in dp["noway"]:
++                            findings.append(
++                                f"{p.name}: detail screen <{n}> shows no way back — it needs "
++                                f"a `.st-crumb` or a `.st-back` (in `.st-shell--task` the "
++                                f"trail is hidden, so only `.st-back` counts)")
++                        for n in dp["both"]:
++                            findings.append(
++                                f"{p.name}: detail screen <{n}> shows a breadcrumb AND a back "
++                                f"link — one way back per screen, never both")
+                     for x in r["overflow"]:
+                         findings.append(f"{p.name} [{theme} {w}px]: horizontal overflow "
+                                         f"{x['over']}px on {x['sel']}")
+diff --git a/build/reference.py b/build/reference.py
+index 8d73c84..a25f066 100644
+--- a/build/reference.py
++++ b/build/reference.py
+@@ -192,7 +192,7 @@ this page is bespoke except three declarations in the head.</p>
+     </div>
+   </nav>
+ 
+-  <main class="st-shell__main" id="main" tabindex="-1">
++  <main class="st-shell__main" id="main" tabindex="-1" data-screen="detail">
+     <div class="st-container">
+ 
+       <nav aria-label="Breadcrumb">
+diff --git a/build/snapshot.py b/build/snapshot.py
+index 314759c..14425a9 100644
+--- a/build/snapshot.py
++++ b/build/snapshot.py
+@@ -106,9 +106,10 @@ def _plan() -> tuple[list[tuple[str, str]], list[str]]:
+         ref = os.path.join(DIST, b, f"reference-{b}.html")
+         if os.path.exists(ref):
+             pairs.append((ref, f"reference-{b}.html"))
+-        spec = os.path.join(DIST, b, f"specimen-schematic-{b}.html")   # [E-29]
+-        if os.path.exists(spec):
+-            pairs.append((spec, f"specimen-schematic-{b}.html"))
++        for name in ("specimen-schematic", "specimen-list-detail"):   # [E-29], [E-34 to E-39]
++            spec = os.path.join(DIST, b, f"{name}-{b}.html")
++            if os.path.exists(spec):
++                pairs.append((spec, f"{name}-{b}.html"))
+ 
+     icons = os.path.join(DIST, brands[0], "strata-icons.svg")
+     for b in brands:
+@@ -212,7 +213,7 @@ def emit(strict: bool = True) -> list[str]:
+     # like that. Prove it, do not assume the href is right.
+     import production_check
+     refs = [os.path.join(OUT, f"{page}-{b}.html") for b in brands
+-            for page in ("reference", "specimen-schematic")
++            for page in ("reference", "specimen-schematic", "specimen-list-detail")
+             if os.path.exists(os.path.join(OUT, f"{page}-{b}.html"))]
+     if refs:
+         mode, findings = production_check.check(refs)
+diff --git a/build/snapshot/README.md b/build/snapshot/README.md
+index 557a7a4..dd2b7bf 100644
+--- a/build/snapshot/README.md
++++ b/build/snapshot/README.md
+@@ -14,6 +14,7 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
+ | `reference-scaffold.html`, `reference-deloitte.html` | **Before writing any layout CSS** | One assembled screen, laid out entirely with system classes. The only artefact that transmits composition |
+ | `usage.md` | Whenever a component almost fits | When each applies, when it does not, and what to do when it nearly does |
+ | `specimen-schematic-scaffold.html`, `specimen-schematic-deloitte.html` | When a region draws another product's page | Generated specimen of `.st-schematic` (experimental, E-29): every state, the list, the empty case, and the reference keyboard script |
++| `specimen-list-detail-scaffold.html`, `specimen-list-detail-deloitte.html` | **Before drawing a list with a detail panel** | Generated specimen (E-34 to E-39): a task shell whose rail carries the primary navigation, a table scanned by bold status tags, compact stats, the wide panel with four tabs, a toast with one action, and a detail screen with its back link |
+ | `changelog.md` | **At the start of every engagement session** | What changed in the system since you last looked, one line each, with the ledger ID |
+ | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
+ | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
+@@ -79,7 +80,8 @@ inventory is a duplicated system, which is worse than the gap it closed.
+ | Choice | `.st-choice` `.st-radio` `.st-check` |
+ | Toggle | `.st-toggle` `.st-toggle-wrap` |
+ | Table | `.st-table` `.st-table--zebra` `.st-table-wrap` — the wrap **scrolls** a table wider than itself and keeps its radius; it no longer clips one away |
+-| Tag | `.st-tag` + `--sm` `--lg` `--outline` `--interactive` and hue modifiers |
++| Tag | `.st-tag` + `--sm` `--lg` `--outline` `--interactive` and hue modifiers. **`--bold`** (E-35) is the solid form, only when status is the key a list is scanned by |
++| Way back | `.st-back` (E-34) — the back link a detail screen shows in the task shell, where `.st-crumb` is hidden. Declare `data-screen="top"` or `"detail"` on `.st-shell__main` or on each screen container |
+ | Notification | `.st-note` + `--error` `--success` `--warning` |
+ | Tile | `.st-tile` `.st-tile--clickable` `.st-tile--selected` (`__title` / `__body`). A tile that acts rather than navigates must be a real `<button>`; `button.st-tile` resets the UA font, alignment and width so it needs no inline style |
+ | Schematic *(experimental)* | `.st-schematic` `__page` `__board` `__row` `__cell` `__lane` `__lanelabel` `__slide` `__slidelabel` `__type` `__meta` `__badges`, `--list`, `[data-marked]` — a picture of another product's page, never our own layout |
+@@ -89,16 +91,16 @@ inventory is a duplicated system, which is worse than the gap it closed.
+ | Utility | `.st-focusable` |
+ | **Layout** | `.st-container` `.st-container--full` `.st-grid` `.st-grid--narrow` `.st-grid--condensed` `.st-col` |
+ | **Composition** | `.st-stack` `.st-row` + `--top` `--between` `--end`, `.st-fill` `.st-page` `.st-page__head` `.st-page__title` `.st-page__sub` `.st-section` `.st-section__head` `.st-hr` |
+-| **Shell** | `.st-shell` + `--task` `--explorer` `--norail`, `__header` `__brand` `__nav` `__navlink` `__spacer` `__util` `__utilbtn` `__account` `__avatar` `__rail` `__main` `__panel`, `.st-crumb`, `.st-waiting` + `--due` `--none`, `.st-skip` |
++| **Shell** | `.st-shell` + `--task` `--explorer` `--norail`, `__header` `__brand` `__nav` `__navlink` `__spacer` `__util` `__utilbtn` `__account` `__avatar` `__rail` `__main` `__panel` `__menu`, `.st-crumb`, `.st-back`, `.st-waiting` + `--due` `--none`, `.st-skip`. The rail may carry the primary navigation (E-37): see `shell-spec.md` |
+ | **Rail** | `.st-rail__group` (`[data-open]`) `.st-rail__label` (a `<button>`) `.st-rail__chev` `.st-rail__count` `.st-rail__items` `.st-rail__link` + `--sub` `.st-rail__meta` + `--due` `.st-rail__more` — **one level of nesting only**; a third tier is a drill and belongs to the page |
+-| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never persistent, dismiss required |
++| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never persistent, dismiss required. **`--wide`** *(experimental, E-38)*: 40% of the viewport, 320 to 600px, four tabs allowed; one width per product |
+ | **Lineage** | `.st-lineage` + `--upstream` `--downstream`, `__origin` `__hop` `__hoplabel` `__hopcount` `__nodes` `__node` (+ `--open` `--restricted`) `__node-toggle` `__desc` `__nest` `__more` `__horizon`. **`--path`** is the second view: `__step` (+ `--origin` `--terminal`) `__via` `__rule` — one route end to end with the formula at each step, where the hop bands answer *what is one step away* |
+ | Density | `[data-density="compact"]` on the shell or a surface |
+-| Toast | `.st-toasts` `.st-toast` + `--success` `--warning` `--info`, `__body` `__title` `__close` |
++| Toast | `.st-toasts` `.st-toast` + `--success` `--warning` `--info`, `__body` `__title` `__close`, and `__action` *(experimental, E-36)* on one ghost button — see `usage.md` for the three tests |
+ | Search | `.st-search` `__field` `__icon` `__clear` `__count` + `--over` |
+ | Disclosure | `.st-disclose` + `--empty`, `__chev` `__title` `__meta` `__body` |
+ | Steps | `.st-steps` `.st-step` + `--done` `--current` `--todo` `--failed`, `__num` `__text` `__pos` |
+-| Stat | `.st-stat` + `--lead` `--unavailable`, `__figure` `__label` `__delta` (`--up` `--down`) `__meter` (`--warn`) — see **Meter** for the standalone bar |
++| Stat | `.st-stat` + `--lead` `--unavailable` `--compact` *(experimental, E-39)*, `__figure` `__label` `__delta` (`--up` `--down`) `__meter` (`--warn`) — see **Meter** for the standalone bar |
+ | Comparison | `.st-compare` `__panel` (`--winning` `--absent`) `__label` `__body` `__attrib`; `.st-cmp-before` `.st-cmp-after` `.st-cmp-same` `.st-cmp-unread` |
+ | Subject state | `.st-statusband` `__item` (`--stale` `--blocked`) `__dot` |
+ | Empty state | `.st-empty` + `--error`, `__title` `__body` |
+diff --git a/build/specimens.py b/build/specimens.py
+index 39b96ce..a91359c 100644
+--- a/build/specimens.py
++++ b/build/specimens.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+-"""Emit dist/<brand>/specimen-schematic.html — the specimen page for `.st-schematic`.
++"""Emit the specimen pages: dist/<brand>/specimen-schematic.html for `.st-schematic`, and
++(below, E-34 to E-39) dist/<brand>/specimen-list-detail.html for a list and its detail.
+ 
+ [E-29, 2026-12-08, EXPERIMENTAL] The schematic is not on the reference page: that page
+ transmits the composition of one review screen and has no captured layout to draw. A
+@@ -188,6 +189,177 @@ def build_page(css_href: str = "strata.css") -> str:
+ """
+ 
+ 
++# ---------------------------------------------------------------------------
++# [E-34 to E-39, 2026-12-13] Second specimen: a list and its detail.
++#
++# Six requests of the December batch changed how an ordinary list-and-detail screen
++# is drawn, and none of them has a home on the reference page (an explorer shell with
++# header navigation and a 320px panel). This page is the other common frame, taken
++# from the onboarding test engagement: a task shell whose RAIL carries the primary
++# navigation, a table scanned by status (bold tags), compact stats that are not the
++# anchor, a wide panel with four tabs, a toast with one optional action, and a detail
++# screen with its way back. Every class on it is a system class.
++# ---------------------------------------------------------------------------
++
++STARTERS = [
++    ("Aisha Rahman", "Data Analyst", "Mon 21 Dec", "red", "Off track", "Laptop: awaiting stock"),
++    ("Ben Okafor", "Site Engineer", "Thu 17 Dec", "red", "Off track", "Building pass: 5-day lead time"),
++    ("Chloe Nguyen", "Payroll Officer", "Mon 4 Jan", "amber", "At risk", "Tax file declaration overdue"),
++    ("Daniel Ruiz", "Account Manager", "Mon 4 Jan", "amber", "At risk", "Week-one plan not started"),
++    ("Emma Walsh", "UX Designer", "Mon 11 Jan", "amber", "At risk", "Desk allocation overdue 1 day"),
++    ("Farid Haddad", "Graduate Accountant", "Mon 11 Jan", "green", "On track", "Nothing waiting"),
++    ("Grace Okafor", "Billing Analyst", "Mon 11 Jan", "green", "On track", "Nothing waiting"),
++    ("Hugo Lindqvist", "Field Technician", "Mon 18 Jan", "", "Not started", "Contract not yet received"),
++]
++
++PANEL_TASKS = [
++    ("Contract received from Workday", "HR", "green", "Done"),
++    ("Welcome email and invite sent", "HR", "green", "Done"),
++    ("Laptop ordered and imaged", "IT", "red", "Overdue"),
++    ("Tax file declaration", "Starter", "amber", "Due Fri"),
++]
++
++
++def build_list_detail(css_href: str = "strata.css") -> str:
++    rows = "\n".join(
++        f'<tr class="st-table__rowlink"{" aria-selected=" + chr(34) + "true" + chr(34) if i == 0 else ""}>'
++        f'<td class="st-nowrap"><a href="#">{E(n)}</a><br><span class="st-helper">{E(role)}</span></td>'
++        f'<td class="st-nowrap">{E(start)}</td>'
++        f'<td><span class="st-tag st-tag--bold{" st-tag--" + hue if hue else ""}">{E(state)}</span></td>'
++        f'<td class="st-truncate">{E(why)}</td></tr>'
++        for i, (n, role, start, hue, state, why) in enumerate(STARTERS))
++    tasks = "\n".join(
++        f'<tr><td>{E(t)}</td><td>{E(owner)}</td>'
++        f'<td><span class="st-tag st-tag--sm st-tag--{hue}">{E(state)}</span></td></tr>'
++        for t, owner, hue, state in PANEL_TASKS)
++    return f"""<!doctype html>
++<html lang="en" data-theme="light">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Strata specimen — a list and its detail</title>
++<link rel="stylesheet" href="{css_href}">
++</head>
++<body>
++<a class="st-skip" href="#main">Skip to main content</a>
++<div class="st-shell st-shell--task" data-density="comfortable">
++
++  <header class="st-shell__header" data-region="app.identity">
++    <button class="st-btn st-btn--ghost st-btn--sm st-shell__menu" type="button"
++            aria-controls="nav" aria-expanded="false" aria-label="Open navigation">
++      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/></svg>
++    </button>
++    <a class="st-shell__brand" href="#">Onboarding <small>new starters</small></a>
++    <a class="st-waiting" href="#" data-region="app.work-waiting">
++      <span class="st-waiting__count">2</span>
++      <span class="st-waiting__label">starters waiting on you</span>
++    </a>
++    <span class="st-shell__account" data-region="app.account">
++      <span class="st-shell__avatar" aria-hidden="true">LP</span>
++      <span>Lena Park</span>
++    </span>
++  </header>
++
++  <nav class="st-shell__rail" id="nav" data-region="app.primary-nav" aria-label="Primary">
++    <div class="st-rail__group">
++      <a class="st-rail__link" href="#" aria-current="page">Starters <span class="st-rail__meta">31</span></a>
++      <a class="st-rail__link" href="#">Tasks by team</a>
++      <a class="st-rail__link" href="#">Task templates</a>
++    </div>
++  </nav>
++
++  <main class="st-shell__main" id="main" tabindex="-1">
++    <div class="st-container"><div class="st-page"><div class="st-stack" style="--gap:var(--st-space-07)">
++
++      <section class="st-stack" style="--gap:var(--st-space-05)" id="starters" data-screen="top">
++        <div class="st-page__head"><div>
++          <h1 class="st-display st-page__title">Starters</h1>
++          <p class="st-body-md st-page__sub">Everyone starting in the next 4 weeks, most at risk first. The status column is the key people scan by, so it takes the bold tag.</p>
++        </div></div>
++        <div class="st-row" style="--gap:var(--st-space-04)">
++          <div class="st-stat st-stat--compact"><div class="st-stat__figure">31</div><div class="st-stat__label">starting in 4 weeks</div></div>
++          <div class="st-stat st-stat--compact"><div class="st-stat__figure">2</div><div class="st-stat__label">off track</div></div>
++          <div class="st-stat st-stat--compact"><div class="st-stat__figure">8 of 14</div><div class="st-stat__label">tasks done, selected starter</div>
++            <div class="st-stat__meter"><i style="width:57%"></i></div></div>
++        </div>
++        <div class="st-table-wrap">
++        <table class="st-table" data-region="starters.readiness-list">
++          <caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">8 of 31 starters shown, ordered by readiness.</caption>
++          <thead><tr><th scope="col">Starter</th><th scope="col">Starts</th><th scope="col">Readiness</th><th scope="col">What is holding it up</th></tr></thead>
++          <tbody>
++{rows}
++          </tbody>
++        </table>
++        </div>
++      </section>
++
++      <section class="st-stack" style="--gap:var(--st-space-04)" id="starter" data-screen="detail">
++        <div>
++          <a class="st-back" href="#starters" data-region="app.locator">Back to starters</a>
++          <h1 class="st-display st-page__title">Aisha Rahman</h1>
++          <p class="st-body-md st-page__sub">The same record as a full screen. The task shell hides the breadcrumb, so a detail screen carries a back link in the same place. One way back, never both.</p>
++        </div>
++      </section>
++
++    </div></div></div>
++
++    <div class="st-toasts" data-region="app.transient">
++      <div class="st-toast st-toast--success" role="status">
++        <div class="st-toast__body"><div class="st-toast__title">Nudge sent to Jordan Lee</div>
++          It is also listed in the starter's history.</div>
++        <button class="st-btn st-btn--ghost st-btn--sm st-toast__action" type="button">Undo</button>
++        <button class="st-toast__close" aria-label="Dismiss">&#10005;</button>
++      </div>
++    </div>
++  </main>
++
++  <aside class="st-shell__panel st-shell__panel--wide" data-region="app.detail" data-open="true"
++         aria-label="Aisha Rahman">
++    <div class="st-panel__head">
++      <div style="flex:1;min-width:0">
++        <span class="st-label st-text-secondary">Data Analyst &middot; Melbourne</span>
++        <h2 class="st-panel__title">Aisha Rahman</h2>
++      </div>
++      <button class="st-panel__dismiss" aria-label="Close panel">
++        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
++          <path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg>
++      </button>
++    </div>
++    <div class="st-tablist" role="tablist" aria-label="Starter sections">
++      <button class="st-tab" role="tab" id="lt-tasks" aria-controls="lp-tasks" aria-selected="true">Tasks</button>
++      <button class="st-tab" role="tab" id="lt-details" aria-controls="lp-details" aria-selected="false" tabindex="-1">Details</button>
++      <button class="st-tab" role="tab" id="lt-week" aria-controls="lp-week" aria-selected="false" tabindex="-1">Week one</button>
++      <button class="st-tab" role="tab" id="lt-history" aria-controls="lp-history" aria-selected="false" tabindex="-1">History</button>
++    </div>
++    <div class="st-panel__body">
++      <div role="tabpanel" id="lp-tasks" aria-labelledby="lt-tasks">
++        <div class="st-note st-note--warning" style="margin-bottom:var(--st-space-04)">
++          <div class="st-body-sm"><b>Off track: the laptop is holding it up.</b> Due Wed 16 Dec; Aisha starts Mon 21 Dec.</div>
++        </div>
++        <div class="st-table-wrap">
++        <table class="st-table">
++          <caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">4 of 14 tasks shown. Inside the panel the status is secondary, so it stays the dot-chip.</caption>
++          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
++          <tbody>
++{tasks}
++          </tbody>
++        </table>
++        </div>
++      </div>
++    </div>
++    <div class="st-panel__foot">
++      <div class="st-btn-group">
++        <button class="st-btn st-btn--primary st-btn--md" type="button">Nudge Jordan Lee</button>
++        <button class="st-btn st-btn--tertiary st-btn--md" type="button">Change due date</button>
++      </div>
++    </div>
++  </aside>
++</div>
++</body>
++</html>
++"""
++
++
+ def skill_href() -> str:
+     import build as B
+     return f"strata-{B.ACTIVE_BRAND}.css"
+diff --git a/build/tokens.py b/build/tokens.py
+index 70b6402..260730a 100644
+--- a/build/tokens.py
++++ b/build/tokens.py
+@@ -345,6 +345,18 @@ SHELL = {
+     "panel": 320,
+     "content-max": 1584,
+ }
++# [E-38, 2026-12-13] The wide reveal pane (experimental). A share of the viewport between
++# the standard 320 and 600: 40vw gives 512 at 1280 and reaches 600 at 1500.
++PANEL_WIDE = {"min": 320, "share": 40, "max": 600}
++PANEL_WIDE_PROV = dict(
++    src="https://www.patternfly.org/components/drawer",
++    value="PatternFly Drawer: panel widths of 25 / 33 / 50 / 66 / 75 / 100 percent per breakpoint.",
++    delta="added",
++    why=("Engagement request SR-P07 (onboarding test, starter panel). A record with four "
++         "distinct jobs does not fit 320px. PatternFly's widths are shares of the viewport; "
++         "40vw is between its 33 and 50, bounded so the list beside it keeps at least 378px "
++         "at 1056 with the rail open. Experimental: promote when a second consumer uses it."),
++)
+ SHELL_CARBON = dict(
+     src=f"{C}/components/UI-shell-header/usage/",
+     value=("Carbon UI Shell: 48px header, 256px side nav, optional right panel, "

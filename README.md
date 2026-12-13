@@ -76,7 +76,7 @@ strata/
 │  ├─ build.py        emits tokens.json and strata.css; runs the contrast audit
 │  ├─ guide.py        renders the documentation tables from the same data
 │  ├─ icons.py        the shipping `st-i-*` sprite; emits dist/<brand>/strata-icons.svg
-│  ├─ snapshot.py     emits dist/skill-snapshot/ — the flattened copy the UX skill ships
+│  ├─ snapshot.py     emits dist/skill-snapshot/ — the flattened copy the UX skills pull
 │  ├─ snapshot/       the one authored file that copy needs (its own README)
 │  ├─ check_env.py    checks this machine can run the full build; run it first
 │  └─ make.py         `python3 build/make.py` rebuilds everything
@@ -94,8 +94,8 @@ write names its encoding, so a Windows build writes the same bytes as a Linux on
 The build asserts on any failing contrast check, so a token edit that breaks an accessibility
 guarantee fails rather than shipping.
 
-**Run both brands.** `dist/skill-snapshot/` — the flattened copy that ships inside the
-`raise-design-fidelity` UX skill — needs every brand's CSS, so it is emitted on the run that
+**Run both brands.** `dist/skill-snapshot/` — the flattened copy that the UX skills pull from
+this repository at the start of each run (E-33; no skill holds a copy) — needs every brand's CSS, so it is emitted on the run that
 completes the set and skipped with a named reason otherwise. `python3 build/snapshot.py --check`
 verifies it against its sources and exits non-zero on any drift. It exists because that copy was
 assembled by hand for a fortnight and accumulated three invisible defects: a `usage.md` teaching

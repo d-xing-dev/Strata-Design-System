@@ -130,6 +130,10 @@ rather than *loading* — the job slot's words are what tell those apart.
 
 ## Governing rules that sit above every entry
 
+- **A rule is an invariant or a default (E-32).** `USAGE.md`, *How to read a rule*, lists the
+  invariants. Every other rule in these documents is a default: a departure from it is allowed
+  when it passes the four tests there, and it is recorded and raised. The rules below this
+  line are invariants unless that section names an open request against one.
 - **Appearance axes are product-constant.** Chrome, table-header treatment, shell variant,
   density, register: chosen once per product at binding, in the appearance config, recorded in
   the ledger. Screens never re-choose.

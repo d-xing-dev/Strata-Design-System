@@ -12,6 +12,9 @@ when a second consumer uses them, and the promotion is its own entry.
 
 ## Unreleased
 
+- **Changed** every usage rule is now an invariant or a default. `USAGE.md`, *How to read a rule*, lists the invariants and the four tests a departure must pass (not an invariant, a real precedent, a named UX principle, no existing variant fits). Record each departure in `DIFFERENCES.md`. E-32 · SR-P09
+- **Changed** `dist/skill-snapshot/` is pulled from GitHub `main` at the start of each run; no skill holds a copy. Stop if the pull fails, and record the commit ID in the artefact. E-33 · SR-P11
+- **Fixed** `.st-crumb` no longer carries the browser's list indent (40px) and block margin. Remove any local reset an engagement added. E-31 · SR-P05
 - **Fixed** the build writes and reads every text file as UTF-8, whatever the machine's default; on Windows it crashed or wrote corrupt pages. `production_check.py` now reads pages as strict UTF-8. E-30
 - **Added** `build/check_env.py` (Python 3.10+, Playwright, Chromium, git) and `build/check_source.py` (no text I/O without an encoding). Run both before a build on a new machine. E-30
 

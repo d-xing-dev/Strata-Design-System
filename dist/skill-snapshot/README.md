@@ -18,6 +18,24 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
 | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
 | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
 
+## How this folder reaches you — pull it, never keep a copy (E-33)
+
+This folder is `dist/skill-snapshot/` in the Strata repository. **A skill does not hold a copy
+of it.** At the start of every run, the skill gets the current folder from the repository
+(`https://github.com/d-xing-dev/Strata-Design-System`, branch `main`) and works from that. On a
+computer where the Strata folder is connected, the pushed state of that folder is the same thing.
+
+Why: a copy inside a skill is refreshed only when somebody remembers, and nobody did. In
+December 2026 two component requests reached Strata for things it already had, because the
+skill's copy was older than the system.
+
+Three rules for the consumer:
+
+1. **If the pull fails, stop and say so.** Do not render from memory or from an older copy.
+2. **Record what you used.** Write the commit ID into the artefact's manifest. With no git
+   (a plain download), record the SHA-256 of `manifest.json` instead.
+3. **Do not edit anything here.** A change is a request to the Strata project.
+
 ## Read the reference page first
 
 `reference-scaffold.html` (moderate) and `reference-deloitte.html` (high) are one assembled
@@ -196,20 +214,20 @@ ring and its success colour as the same literal.
 > |---|---|---|
 > | `LICENCE-AND-ATTRIBUTION.md` | `LICENCE-AND-ATTRIBUTION.md` | `f3e3c534c51f` |
 > | `NOTICE` | `NOTICE` | `71997f0d924a` |
-> | `changelog.md` | `CHANGELOG.md` | `ca25809cd6d7` |
+> | `changelog.md` | `CHANGELOG.md` | `df389d71c1cd` |
 > | `composition.md` | `COMPOSITION.md` | `cb949fd27fca` |
-> | `patterns.md` | `PATTERNS.md` | `6d800ad7bde5` |
+> | `patterns.md` | `PATTERNS.md` | `2d69139031e7` |
 > | `production-check.py` | `build/production_check.py` | `fef4c58e3345` |
 > | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `533b947e9bc3` |
 > | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `ba57e2cbbac8` |
-> | `resolution-map.md` | `RESOLUTION-MAP.md` | `ae0bab9f7190` |
+> | `resolution-map.md` | `RESOLUTION-MAP.md` | `dc45783e3d27` |
 > | `shell-spec.md` | `SHELL-SPEC.md` | `4a5695bc8982` |
 > | `specimen-schematic-deloitte.html` | `dist/deloitte/specimen-schematic-deloitte.html` | `65b24b856fa0` |
 > | `specimen-schematic-scaffold.html` | `dist/scaffold/specimen-schematic-scaffold.html` | `42c832388a64` |
-> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `e6c741e69e1e` |
+> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `1c62091fda6b` |
 > | `strata-icons.svg` | `dist/deloitte/strata-icons.svg` | `35d4955d56de` |
-> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `54f7e47156d2` |
-> | `usage.md` | `USAGE.md` | `37e45cbce861` |
+> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `e5e55fcff09a` |
+> | `usage.md` | `USAGE.md` | `e2db0faa5fdc` |
 >
 > Verify with `python3 build/snapshot.py --check`, which fails on any drift between
 > this directory and its sources. A hand-edit here is lost on the next build and, worse,

@@ -1226,7 +1226,11 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
 /* app.locator. States position in text, not only by highlight -- the same rule
    the stepper follows, and for the same reason: it has to survive greyscale and
    reach a screen reader. */
+/* E-31: the documented markup is an <ol>, and a list brings 40px of inline padding
+   and a block margin from the browser. Reset both here, so the trail starts on the
+   same edge as the heading below it and its height is the padding-block alone. */
 .st-crumb { display: flex; align-items: center; gap: var(--st-space-03); flex-wrap: wrap;
+            margin: 0; padding-inline: 0; list-style: none;
             padding-block: var(--st-space-04); color: var(--st-text-secondary);
             font-size: var(--st-type-body-sm-size); }
 .st-crumb a { color: var(--st-link-primary); text-decoration: none; }

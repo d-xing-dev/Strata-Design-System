@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Emit dist/skill-snapshot/ -- the flattened copy of Strata that ships inside the
-`raise-design-fidelity` UX skill.
+"""Emit dist/skill-snapshot/ -- the flattened copy of Strata that the UX skills pull
+from this repository at the start of each run (E-33; until then it was copied by hand
+into the `raise-design-fidelity` skill).
 
 WHY THIS EXISTS
 ---------------

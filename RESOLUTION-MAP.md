@@ -29,6 +29,8 @@ for the intent-indexed usage tier that sits above this map.
 
 A fork rule exists so that the same input always produces the same expression. If neither
 branch of a fork clearly applies, that is a finding for the map, not a local judgement call.
+Since E-32 the engagement may still draw a departure that passes the four tests in `USAGE.md`
+(*How to read a rule*). It raises the finding either way, so the map gains the missing branch.
 
 **R1 — `collection`:**
 - **R1a → `.st-table`** when the items share comparable fields that the user scans *across*
@@ -228,6 +230,28 @@ not that the problem was unreal.
 `st-panel`. **The raising stage owns the numbering, so the maintainer's ID was never valid** —
 `st-lineage` is built and carries its ledger event (E-23) rather than a proposal ID, and `CP-01`
 means `st-panel`. A system-side prefix for maintainer-assigned IDs is an open governance question.
+
+### Adjudicated 13 Dec 2026 — batch SR-P01 to SR-P11 (UX pipeline v2 test)
+
+Ten requests arrived from three test engagements (C project status, D onboarding, E consumer
+climbing app), and SR-P11 was raised in the same review. The claim of the batch: copied, tested
+designs were changed by Strata's **usage rules**, not by missing components. The source check
+found a second cause as well: two requests exist because the skills did not know what Strata
+already has. Each record is `proposals/<ID>/record.md`; the overview is `proposals/BATCH-2026-12-13.md`.
+
+| ID | Asked for | State on 13 Dec | Reason |
+|---|---|---|---|
+| SR-P09 | Rules as defaults | **Accepted with a change (E-32)** | Departures stay allowed, but only through four tests (Dong, 13 Dec) |
+| SR-P11 | Skills link to Strata, no copy | **Accepted (E-33)** | Closes the stale-copy defect; follows the pull decision of 23 Sep |
+| SR-P05 | Way-back invariant + crumb defect | **Defect fixed (E-31). Invariant waits for Dong** | `SHELL-SPEC.md` says `app.locator` is "Always" and also "Hidden" in the task shell |
+| SR-P04 | Page-title type step (~24px) | **Declined** | `USAGE.md` already gives a page title `.st-display` (28px); a fifth size breaks the ramp |
+| SR-P10 | Product accent | **Declined, with a revival trigger** | No enterprise consumer; a second engagement asking revives it |
+| SR-P01 | Filled status tag | Waits for Dong | Ends "one tag everywhere", a project invariant (E-09, his locked pick) |
+| SR-P02 | Toast with one action | Waits for Dong, then stage 3 | The rule's stated reason does not cover an optional Undo |
+| SR-P03 | `st-list` | Waits for stage 3 | Fork R1 has no branch for many similar rows that are scanned and opened |
+| SR-P06 | Compact stat + precedence rule | Rule waits for Dong | `.st-meter` already exists standalone; that part needs no change |
+| SR-P07 | Panel sizes; tab cap as guidance | Waits for Dong | The cap of three exists because of the 320px width; one consumer |
+| SR-P08 | Shell: only landmarks required | Waits for Dong | Reverses the stated centre of `SHELL-SPEC.md` (`app.work-waiting`) |
 
 ## Layout and shell
 

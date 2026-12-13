@@ -1,0 +1,277 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 88cb8e2..e617781 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -12,6 +12,9 @@ when a second consumer uses them, and the promotion is its own entry.
+ 
+ ## Unreleased
+ 
++- **Changed** every usage rule is now an invariant or a default. `USAGE.md`, *How to read a rule*, lists the invariants and the four tests a departure must pass (not an invariant, a real precedent, a named UX principle, no existing variant fits). Record each departure in `DIFFERENCES.md`. E-32 · SR-P09
++- **Changed** `dist/skill-snapshot/` is pulled from GitHub `main` at the start of each run; no skill holds a copy. Stop if the pull fails, and record the commit ID in the artefact. E-33 · SR-P11
++- **Fixed** `.st-crumb` no longer carries the browser's list indent (40px) and block margin. Remove any local reset an engagement added. E-31 · SR-P05
+ - **Fixed** the build writes and reads every text file as UTF-8, whatever the machine's default; on Windows it crashed or wrote corrupt pages. `production_check.py` now reads pages as strict UTF-8. E-30
+ - **Added** `build/check_env.py` (Python 3.10+, Playwright, Chromium, git) and `build/check_source.py` (no text I/O without an encoding). Run both before a build on a new machine. E-30
+ 
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 0398e4b..9c53bc2 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -36,7 +36,9 @@ file, a build on this machine, a git commit), it writes a handover file:
+ - **Line endings are CRLF.** Keep them. A whole-file diff means line endings changed: stop.
+ - **Never weaken a check to make it pass**: the contrast audit, role separation, the
+   production check and the snapshot check all fail the build for a reason.
+-- **Do not push.** Commit locally; Dong pushes.
++- **Do not push.** Commit locally; Dong pushes. **A push is a release to every engagement:**
++  since E-33 the UX skills pull `dist/skill-snapshot/` from GitHub `main` at the start of each
++  run, so what is pushed is what they render with.
+ 
+ ## Commands (Git Bash)
+ 
+diff --git a/ENCODE-LEDGER.md b/ENCODE-LEDGER.md
+index 7b2e40a..da663ef 100644
+--- a/ENCODE-LEDGER.md
++++ b/ENCODE-LEDGER.md
+@@ -16,7 +16,7 @@ build output and was not one. Leaving the paragraph up for two days is the same
+ whole system argues against: **a stale assertion outlives the condition it described, and it stops
+ anyone looking.**
+ 
+-**Current state (8 Dec 2026):** both brands build clean at **358 contrast checks, 0 AA failing, 14 advisory
++**Current state (13 Dec 2026):** both brands build clean at **358 contrast checks, 0 AA failing, 14 advisory
+ below target**, production check 0 findings, `snapshot.py --check` clean.
+ 
+ ---
+@@ -56,6 +56,9 @@ below target**, production check 0 findings, `snapshot.py --check` clean.
+ | E-28 | **Panel tabbed; boxed fragments; the scroll-container fix** | `.st-tablist` composed into `.st-shell__panel` (**cap of three tabs**); `.st-tab[data-attention]` dot for a situational tab; `.st-panel__box` + `__boxlabel`; rail **and** panel given `align-self: start` + viewport-relative height; toasts move clear of an open panel | Dong's pick, 23 Aug 2026: option 2 as the base, option 3's box for the one fragment that must read as an object, option 5 arriving **as a tab rather than a class modifier** — one anatomy, and the situation adds a tab. A panel with an unanswered tab opens on it, else the decision is behind a click, which was the whole objection to tabbing it. `__box` is separated from `.st-tile` on three cues (recessed `layer-accent-01`, no elevation, radius-md vs the tile's raised white card at radius-xl). **Latent defect closed:** neither the rail nor the panel had ever been a scroll container — both stretched to the grid row's height, so `overflow` never engaged, sticky headers would have been inert and `__foot` sat at the bottom of the page. 6 audit pairs added, 342 → 348 checks, still 0 AA failing |
+ | E-29 | **`.st-schematic` added — EXPERIMENTAL** | `.st-schematic` + `__page` / `__board` / `__row` / `__cell` / `__lane` / `__lanelabel` / `__slide` / `__slidelabel` / `__type` / `__meta` / `__badges`, `--list`, `[data-marked]`; tokens `--st-schematic-columns: 12`, `--st-schematic-lane: 168px`; `.st-tile--selected` joined by `[aria-selected="true"] > .st-tile`; first `@container` rule in the system; `production_check.py` accepts roving tabindex inside an APG composite; generated `specimen-schematic.html` per brand, gated and in the snapshot | Engagement request **SR-2** (Anaplan Semantic Layer, UX-03), the first run of the `update-strata` skill. A read-only picture of a captured Anaplan page must keep the source's 12-column proportions, so the count is the component's, not `--st-grid-columns`. **Convention before invention:** selected is the tile's existing border; marked parts take a `--st-highlight` fill plus a "uses it" word, as find-in-page does — rendered against a chip-in-a-corner option, and the fill was found at a glance where the chip was not; keyboard is the APG layout grid. The width floor (40rem, 48rem with a lane) replaces a no-cut guarantee that had rested on short text measured at one width. **Experimental** because the evidence is one consumer and the convention table rests partly on experience, not captured screenshots (`proposals/SR-2/record.md` §3). 5 audit pairs added, 348 → 358 checks, still 0 AA failing |
+ | E-30 | **Build text I/O names its encoding** | `encoding="utf-8"` on every text `open()`, `read_text()` and `write_text()` in `build/` and `demo/` (22 sites); `production_check.py` reads pages as strict UTF-8 instead of `errors="replace"`; new `build/check_source.py` fails on any text I/O without an encoding; `__pycache__/` ignored | Found by the first local run of an SR-2 handover (11 Dec 2026): on Windows, Python's default text encoding is cp1252, so `open(path, "w")` crashed on the `→` already in `make.py`'s guide page, after emptying `index.html`. Every earlier build ran on Linux, where the default is UTF-8, so the defect never showed. Characters cp1252 *does* have (—) would have been written as single cp1252 bytes into pages declaring UTF-8 — corrupt with no error. The production check read with the platform default and `errors="replace"`, so on Windows it could pass a page it had not read correctly; a strict read now fails loudly instead. Verified by simulating the Windows default: the old build reproduced the crash exactly, the new one built both brands with every gate passing and all 32 text outputs valid UTF-8 |
++| E-31 | **Breadcrumb list reset** | `.st-crumb` gains `margin: 0; padding-inline: 0; list-style: none` | Request SR-P05, defect part (13 Dec 2026). The documented markup is `<ol class="st-crumb">`, and the rule never reset the list: measured in Chromium, 40px of inline padding and a 12px block margin, so the trail sat 40px to the right of the heading below it. Seen in two test engagements (C, D). After the fix the trail and the heading share one edge. No new contrast pair: 358 checks before and after |
++| E-32 | **Rules are invariants or defaults; a departure has four tests** | `USAGE.md` gains *How to read a rule* (the invariant list, the default form, the four tests, the record); pointers in `PATTERNS.md` and the fork rules of `RESOLUTION-MAP.md` | Request SR-P09, **Dong's decision of 13 Dec 2026**. In three test engagements the pipeline copied a tested design and a rule's wording changed it; agents read "always" and "never" literally. The request offered free departures with a recorded reason. Dong kept departures but made them precise: not an invariant, a real precedent, a named UX principle, and a reason why no existing variant fits. The UX skills gain an end review that checks the departures and raises each as a request. Three rules with an open request (SR-P01, SR-P02, SR-P05/P08) are held as written until decided. Convention rows rest on experience of GOV.UK, Material and Carbon guidance pages ("when to use / when not to use"), not on captures |
++| E-33 | **The snapshot is pulled, not copied** | `build/snapshot/README.md` gains *How this folder reaches you*; wording in `README.md`, `CLAUDE.md` and the docstring of `snapshot.py`. No change to what is emitted | Request SR-P11, **Dong's decision of 13 Dec 2026**, applying the pull decision of 23 Sep to the last consumer that still held a copy. The copy inside `raise-design-fidelity` was refreshed by hand and went stale after every change (found 23 Aug, seen 6 Sep, and again in this batch: SR-P04 asked for a page-title size and SR-P06 for a standalone meter, and Strata had both). The skill now pulls `dist/skill-snapshot/` from GitHub `main` at the start of a run, stops if it cannot, and records the commit ID. Consequence: a push is a release to every engagement |
+ 
+ **Deliberately unchanged:** the palette (all ten ramps — the language is carried by structure,
+ not new colours), the luminance ladder, role separation and `check_role_separation()`, the focus
+diff --git a/PATTERNS.md b/PATTERNS.md
+index d634fb8..b8cfd41 100644
+--- a/PATTERNS.md
++++ b/PATTERNS.md
+@@ -130,6 +130,10 @@ rather than *loading* — the job slot's words are what tell those apart.
+ 
+ ## Governing rules that sit above every entry
+ 
++- **A rule is an invariant or a default (E-32).** `USAGE.md`, *How to read a rule*, lists the
++  invariants. Every other rule in these documents is a default: a departure from it is allowed
++  when it passes the four tests there, and it is recorded and raised. The rules below this
++  line are invariants unless that section names an open request against one.
+ - **Appearance axes are product-constant.** Chrome, table-header treatment, shell variant,
+   density, register: chosen once per product at binding, in the appearance config, recorded in
+   the ledger. Screens never re-choose.
+diff --git a/README.md b/README.md
+index 059efb8..f3f85ec 100644
+--- a/README.md
++++ b/README.md
+@@ -76,7 +76,7 @@ strata/
+ │  ├─ build.py        emits tokens.json and strata.css; runs the contrast audit
+ │  ├─ guide.py        renders the documentation tables from the same data
+ │  ├─ icons.py        the shipping `st-i-*` sprite; emits dist/<brand>/strata-icons.svg
+-│  ├─ snapshot.py     emits dist/skill-snapshot/ — the flattened copy the UX skill ships
++│  ├─ snapshot.py     emits dist/skill-snapshot/ — the flattened copy the UX skills pull
+ │  ├─ snapshot/       the one authored file that copy needs (its own README)
+ │  ├─ check_env.py    checks this machine can run the full build; run it first
+ │  └─ make.py         `python3 build/make.py` rebuilds everything
+@@ -94,8 +94,8 @@ write names its encoding, so a Windows build writes the same bytes as a Linux on
+ The build asserts on any failing contrast check, so a token edit that breaks an accessibility
+ guarantee fails rather than shipping.
+ 
+-**Run both brands.** `dist/skill-snapshot/` — the flattened copy that ships inside the
+-`raise-design-fidelity` UX skill — needs every brand's CSS, so it is emitted on the run that
++**Run both brands.** `dist/skill-snapshot/` — the flattened copy that the UX skills pull from
++this repository at the start of each run (E-33; no skill holds a copy) — needs every brand's CSS, so it is emitted on the run that
+ completes the set and skipped with a named reason otherwise. `python3 build/snapshot.py --check`
+ verifies it against its sources and exits non-zero on any drift. It exists because that copy was
+ assembled by hand for a fortnight and accumulated three invisible defects: a `usage.md` teaching
+diff --git a/RESOLUTION-MAP.md b/RESOLUTION-MAP.md
+index a60a489..3b49b85 100644
+--- a/RESOLUTION-MAP.md
++++ b/RESOLUTION-MAP.md
+@@ -29,6 +29,8 @@ for the intent-indexed usage tier that sits above this map.
+ 
+ A fork rule exists so that the same input always produces the same expression. If neither
+ branch of a fork clearly applies, that is a finding for the map, not a local judgement call.
++Since E-32 the engagement may still draw a departure that passes the four tests in `USAGE.md`
++(*How to read a rule*). It raises the finding either way, so the map gains the missing branch.
+ 
+ **R1 — `collection`:**
+ - **R1a → `.st-table`** when the items share comparable fields that the user scans *across*
+@@ -229,6 +231,28 @@ not that the problem was unreal.
+ `st-lineage` is built and carries its ledger event (E-23) rather than a proposal ID, and `CP-01`
+ means `st-panel`. A system-side prefix for maintainer-assigned IDs is an open governance question.
+ 
++### Adjudicated 13 Dec 2026 — batch SR-P01 to SR-P11 (UX pipeline v2 test)
++
++Ten requests arrived from three test engagements (C project status, D onboarding, E consumer
++climbing app), and SR-P11 was raised in the same review. The claim of the batch: copied, tested
++designs were changed by Strata's **usage rules**, not by missing components. The source check
++found a second cause as well: two requests exist because the skills did not know what Strata
++already has. Each record is `proposals/<ID>/record.md`; the overview is `proposals/BATCH-2026-12-13.md`.
++
++| ID | Asked for | State on 13 Dec | Reason |
++|---|---|---|---|
++| SR-P09 | Rules as defaults | **Accepted with a change (E-32)** | Departures stay allowed, but only through four tests (Dong, 13 Dec) |
++| SR-P11 | Skills link to Strata, no copy | **Accepted (E-33)** | Closes the stale-copy defect; follows the pull decision of 23 Sep |
++| SR-P05 | Way-back invariant + crumb defect | **Defect fixed (E-31). Invariant waits for Dong** | `SHELL-SPEC.md` says `app.locator` is "Always" and also "Hidden" in the task shell |
++| SR-P04 | Page-title type step (~24px) | **Declined** | `USAGE.md` already gives a page title `.st-display` (28px); a fifth size breaks the ramp |
++| SR-P10 | Product accent | **Declined, with a revival trigger** | No enterprise consumer; a second engagement asking revives it |
++| SR-P01 | Filled status tag | Waits for Dong | Ends "one tag everywhere", a project invariant (E-09, his locked pick) |
++| SR-P02 | Toast with one action | Waits for Dong, then stage 3 | The rule's stated reason does not cover an optional Undo |
++| SR-P03 | `st-list` | Waits for stage 3 | Fork R1 has no branch for many similar rows that are scanned and opened |
++| SR-P06 | Compact stat + precedence rule | Rule waits for Dong | `.st-meter` already exists standalone; that part needs no change |
++| SR-P07 | Panel sizes; tab cap as guidance | Waits for Dong | The cap of three exists because of the 320px width; one consumer |
++| SR-P08 | Shell: only landmarks required | Waits for Dong | Reverses the stated centre of `SHELL-SPEC.md` (`app.work-waiting`) |
++
+ ## Layout and shell
+ 
+ Unchanged in structure from the previous revision: grid (`.st-container` `.st-grid` `.st-col`),
+diff --git a/USAGE.md b/USAGE.md
+index 625ae6e..9ade5fe 100644
+--- a/USAGE.md
++++ b/USAGE.md
+@@ -12,6 +12,70 @@ not stretch, and nothing tells you which way to bend.
+ **The standing rule when something almost fits: build what you need, and report it.** The
+ invention is often correct. What is never correct is it being invisible. Reported, it becomes a
+ usage rule or a new variant; unreported, it becomes the next project's starting point.
++Since E-32 that rule has four tests, in the next section.
++
++---
++
++## How to read a rule — invariants, defaults and departures
++
++*(E-32, 13 Dec 2026, request SR-P09.)* This document holds two kinds of rule. Know which kind
++you are reading before you apply it.
++
++**An invariant is absolute.** It protects accessibility, a guarantee of the build, or a choice
++that must be the same in every product. The invariants are listed at the end of this section.
++Nothing overrides one.
++
++**Every other rule is a default**, even where its sentence still says "always" or "never".
++Those words were written before this section existed, and agents applied them literally: a
++design copied from a tested product was changed by the wording of a rule, not by its reason.
++Each rule is rewritten in the form below when it is next touched. Until then, read it in this
++form:
++
++- **Default:** do X.
++- **Use Y instead when:** a named condition applies. Y is a class or variant Strata already has.
++- **Departure:** anything else. Allowed only when all four tests below pass, and always recorded.
++
++### The four tests for a departure
++
++A departure is drawn only when the agent can write down all four. One missing answer means the
++default is drawn and the gap is raised as a request.
++
++1. **Not an invariant.** The rule is not in the list below.
++2. **Precedent.** A shipped product or a published design system does it this way, for people
++   doing a similar job. Give the captured screen and its source. "Common practice" with no
++   capture is not a precedent.
++3. **Principle.** Name the fundamental UX principle the departure serves here: for example
++   error recovery, recognition instead of recall, scanning a long list, or visible system
++   status. "Cleaner", "more modern" and "more consistent" are not principles.
++4. **No variant fits.** Name each existing Strata variant that was considered, and say what it
++   fails to do for this region. "None fits" with no names is not an answer.
++
++**Record it** as one row in the engagement's `DIFFERENCES.md`: the rule, what was drawn, the
++precedent, the principle, and the variants rejected.
++
++**A departure is also a request.** The review at the end of the pipeline run checks every
++recorded departure and raises each one to the Strata project in the intake format. When Strata
++accepts it, the departure becomes a named "Use Y instead when" line, so the next engagement
++finds a variant and does not argue the case again. A departure seen once stays a departure.
++
++### The invariants
++
++| Invariant | What it protects |
++|---|---|
++| A state is never carried by colour alone: a word or an icon carries it | Accessibility |
++| Colour comes from tokens only, and no pair ships below its contrast target | Accessibility, and the brand swap |
++| Eight type classes, and `font-size` is never set directly. Emphasis is weight or colour | The four-size ramp |
++| Density is declared once on the shell and never compressed by hand | One product, one density |
++| The appearance config is chosen once per product | Screens that belong to one product |
++| A row that navigates holds a real `<a>`, an action is a real `<button>`, and a composite widget follows the WAI-ARIA Authoring Practices keyboard pattern | Accessibility |
++| A message that needs a response must not be able to disappear. An error is never a toast | Accessibility (timing) |
++| Focus, action and status keep separate hues, and no screen reassigns one | Role separation |
++| Nothing in `dist/` is edited by hand, and a local rule that redefines a system class is declared | The build's guarantees |
++
++**Held as written until its request is decided.** Three rules have an open request against
++them. Treat each as an invariant until the ledger records the decision: the dot-chip is the
++only tag (SR-P01); a toast carries no action (SR-P02); the shell regions and where navigation
++sits (SR-P05, SR-P08, `SHELL-SPEC.md`).
+ 
+ ---
+ 
+@@ -474,6 +538,9 @@ through a styled header cell.
+ 
+ ## Reporting an invention
+ 
++This applies to a departure that passed the four tests in *How to read a rule*. The pipeline's
++final review raises it, so nobody has to remember to.
++
+ When you build something beside a component that almost fit, send it to the Strata project with:
+ the semantic pattern it resolves, which regions consume it and how many, the markup and CSS as
+ built, the rules that matter and why, and an honest assumptions table — including whether you
+diff --git a/build/build.py b/build/build.py
+index 0d717df..53f0290 100644
+--- a/build/build.py
++++ b/build/build.py
+@@ -1162,7 +1162,11 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+ /* app.locator. States position in text, not only by highlight -- the same rule
+    the stepper follows, and for the same reason: it has to survive greyscale and
+    reach a screen reader. */
++/* E-31: the documented markup is an <ol>, and a list brings 40px of inline padding
++   and a block margin from the browser. Reset both here, so the trail starts on the
++   same edge as the heading below it and its height is the padding-block alone. */
+ .st-crumb { display: flex; align-items: center; gap: var(--st-space-03); flex-wrap: wrap;
++            margin: 0; padding-inline: 0; list-style: none;
+             padding-block: var(--st-space-04); color: var(--st-text-secondary);
+             font-size: var(--st-type-body-sm-size); }
+ .st-crumb a { color: var(--st-link-primary); text-decoration: none; }
+diff --git a/build/snapshot.py b/build/snapshot.py
+index 2529b51..314759c 100644
+--- a/build/snapshot.py
++++ b/build/snapshot.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+-"""Emit dist/skill-snapshot/ -- the flattened copy of Strata that ships inside the
+-`raise-design-fidelity` UX skill.
++"""Emit dist/skill-snapshot/ -- the flattened copy of Strata that the UX skills pull
++from this repository at the start of each run (E-33; until then it was copied by hand
++into the `raise-design-fidelity` skill).
+ 
+ WHY THIS EXISTS
+ ---------------
+diff --git a/build/snapshot/README.md b/build/snapshot/README.md
+index 6b6abec..557a7a4 100644
+--- a/build/snapshot/README.md
++++ b/build/snapshot/README.md
+@@ -18,6 +18,24 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
+ | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
+ | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
+ 
++## How this folder reaches you — pull it, never keep a copy (E-33)
++
++This folder is `dist/skill-snapshot/` in the Strata repository. **A skill does not hold a copy
++of it.** At the start of every run, the skill gets the current folder from the repository
++(`https://github.com/d-xing-dev/Strata-Design-System`, branch `main`) and works from that. On a
++computer where the Strata folder is connected, the pushed state of that folder is the same thing.
++
++Why: a copy inside a skill is refreshed only when somebody remembers, and nobody did. In
++December 2026 two component requests reached Strata for things it already had, because the
++skill's copy was older than the system.
++
++Three rules for the consumer:
++
++1. **If the pull fails, stop and say so.** Do not render from memory or from an older copy.
++2. **Record what you used.** Write the commit ID into the artefact's manifest. With no git
++   (a plain download), record the SHA-256 of `manifest.json` instead.
++3. **Do not edit anything here.** A change is a request to the Strata project.
++
+ ## Read the reference page first
+ 
+ `reference-scaffold.html` (moderate) and `reference-deloitte.html` (high) are one assembled

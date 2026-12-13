@@ -18,6 +18,24 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
 | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
 | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
 
+## How this folder reaches you — pull it, never keep a copy (E-33)
+
+This folder is `dist/skill-snapshot/` in the Strata repository. **A skill does not hold a copy
+of it.** At the start of every run, the skill gets the current folder from the repository
+(`https://github.com/d-xing-dev/Strata-Design-System`, branch `main`) and works from that. On a
+computer where the Strata folder is connected, the pushed state of that folder is the same thing.
+
+Why: a copy inside a skill is refreshed only when somebody remembers, and nobody did. In
+December 2026 two component requests reached Strata for things it already had, because the
+skill's copy was older than the system.
+
+Three rules for the consumer:
+
+1. **If the pull fails, stop and say so.** Do not render from memory or from an older copy.
+2. **Record what you used.** Write the commit ID into the artefact's manifest. With no git
+   (a plain download), record the SHA-256 of `manifest.json` instead.
+3. **Do not edit anything here.** A change is a request to the Strata project.
+
 ## Read the reference page first
 
 `reference-scaffold.html` (moderate) and `reference-deloitte.html` (high) are one assembled

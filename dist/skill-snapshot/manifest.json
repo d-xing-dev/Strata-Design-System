@@ -13,11 +13,11 @@
       "source": "NOTICE"
     },
     "README.md": {
-      "sha256": "4c9520a4f76c5a464805ff0f480de1c6970239115d2799be8326e226829d5e51",
+      "sha256": "5de5d78f4a6424f6d44d2f322feb597b4c63bdc0350ec8fcbe32356e9a21a335",
       "source": "build/snapshot/README.md (authored, state block generated)"
     },
     "changelog.md": {
-      "sha256": "ca25809cd6d7aeeb3cdeb94a11002962185fd0332e9d617035185d851dd6a98b",
+      "sha256": "df389d71c1cd2156713d509972810779c7ef6f7aef433e151bb6f3b3e04d545e",
       "source": "CHANGELOG.md"
     },
     "composition.md": {
@@ -25,7 +25,7 @@
       "source": "COMPOSITION.md"
     },
     "patterns.md": {
-      "sha256": "6d800ad7bde5d88235ef00c2667cfd21584048e40fed6db8464f824df5679fd1",
+      "sha256": "2d69139031e78562de3fc0239a791bc0dc5bac549d0d6404a1dae8d1128771ea",
       "source": "PATTERNS.md"
     },
     "production-check.py": {
@@ -41,7 +41,7 @@
       "source": "dist/scaffold/reference-scaffold.html"
     },
     "resolution-map.md": {
-      "sha256": "ae0bab9f7190e9dced2cb5d21c2ce08485e420d207609fe74adb0aa676b3f680",
+      "sha256": "dc45783e3d275385ee49b3a799c487e897eb7061eddb4aae30da045326b72aaf",
       "source": "RESOLUTION-MAP.md"
     },
     "shell-spec.md": {
@@ -57,7 +57,7 @@
       "source": "dist/scaffold/specimen-schematic-scaffold.html"
     },
     "strata-deloitte.css": {
-      "sha256": "e6c741e69e1ee734a66d094096c6ea14c265d29247e573b3d95eb135eea39a5f",
+      "sha256": "1c62091fda6b377b809909ccc7a819a108ce941f54ee563edaae661bec6965d9",
       "source": "dist/deloitte/strata.css"
     },
     "strata-icons.svg": {
@@ -65,11 +65,11 @@
       "source": "dist/deloitte/strata-icons.svg"
     },
     "strata-scaffold.css": {
-      "sha256": "54f7e47156d2b58f823b9d253ec2160b2791270e1bde7b5efc48c4d0a58a76d5",
+      "sha256": "e5e55fcff09ae0fb90323162f7d9ae732cec92642eb3db4dfae6c9f45f234187",
       "source": "dist/scaffold/strata.css"
     },
     "usage.md": {
-      "sha256": "37e45cbce861e5e939e9a808549dcfd85c3e5d29b44e22ec622bd871e9f596eb",
+      "sha256": "e2db0faa5fdc7ec3442fbc08632479d5746531a6836cc60c4fcd8fbc4168a47d",
       "source": "USAGE.md"
     }
   }
