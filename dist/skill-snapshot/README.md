@@ -196,10 +196,10 @@ ring and its success colour as the same literal.
 > |---|---|---|
 > | `LICENCE-AND-ATTRIBUTION.md` | `LICENCE-AND-ATTRIBUTION.md` | `f3e3c534c51f` |
 > | `NOTICE` | `NOTICE` | `71997f0d924a` |
-> | `changelog.md` | `CHANGELOG.md` | `839e425f891d` |
+> | `changelog.md` | `CHANGELOG.md` | `ca25809cd6d7` |
 > | `composition.md` | `COMPOSITION.md` | `cb949fd27fca` |
 > | `patterns.md` | `PATTERNS.md` | `6d800ad7bde5` |
-> | `production-check.py` | `build/production_check.py` | `8c8e676bcbd3` |
+> | `production-check.py` | `build/production_check.py` | `fef4c58e3345` |
 > | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `533b947e9bc3` |
 > | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `ba57e2cbbac8` |
 > | `resolution-map.md` | `RESOLUTION-MAP.md` | `ae0bab9f7190` |

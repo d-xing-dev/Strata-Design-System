@@ -373,7 +373,7 @@ def build_page():
     D = demos()
     tokens_doc = B.build_tokens_json()
     B.build_css()
-    with open(os.path.join(DIST, "strata.css")) as f:
+    with open(os.path.join(DIST, "strata.css"), encoding="utf-8") as f:
         css = f.read()
 
     ramps = "".join(G.swatch_row(n, r) for n, r in B.PALETTE.items() if n not in ("white", "black"))
@@ -733,7 +733,7 @@ def build_page():
 </script>
 </body></html>"""
 
-    with open(os.path.join(DIST, "index.html"), "w") as f:
+    with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_out)
     return html_out
 
@@ -755,19 +755,19 @@ if __name__ == "__main__":
     print(f"index.html   {len(page)/1024:.1f} KB")
     import reference
     ref = reference.build_page()
-    with open(os.path.join(DIST, "reference.html"), "w") as f:
+    with open(os.path.join(DIST, "reference.html"), "w", encoding="utf-8") as f:
         f.write(ref)
     # Packaging copy: brand-qualified stylesheet href, for the flattened skill folder.
     refpkg = reference.build_page(reference.skill_href())
-    with open(os.path.join(DIST, f"reference-{ACTIVE_BRAND}.html"), "w") as f:
+    with open(os.path.join(DIST, f"reference-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
         f.write(refpkg)
     print(f"reference    {len(ref)/1024:.1f} KB (+ packaging copy)")
     # [E-29] Specimen pages: components with no home on the reference page (experimental
     # ones first) still face the gate. Generated, never hand-written, same as reference.
     import specimens
-    with open(os.path.join(DIST, "specimen-schematic.html"), "w") as f:
+    with open(os.path.join(DIST, "specimen-schematic.html"), "w", encoding="utf-8") as f:
         f.write(specimens.build_page())
-    with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w") as f:
+    with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
         f.write(specimens.build_page(specimens.skill_href()))
     print("specimens    schematic (+ packaging copy)")
     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
@@ -804,7 +804,7 @@ if __name__ == "__main__":
     # the artefact in dist/ -- unreproducible, and hand-appended to during the encode.
     import icons
     sprite_path = os.path.join(DIST, "strata-icons.svg")
-    with open(sprite_path, "w") as f:
+    with open(sprite_path, "w", encoding="utf-8") as f:
         f.write(icons.sprite())
     odd = icons.odd_constructions()
     print(f"icons        {len(icons.ICONS)} symbols, {os.path.getsize(sprite_path)/1024:.1f} KB"

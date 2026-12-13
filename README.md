@@ -89,7 +89,8 @@ Rebuild: `cd build && python3 make.py` (scaffold, the default) or
 library, on **Python 3.10 or later** (`icons.py` uses a `str | None` annotation that older
 versions reject). The production check needs **Playwright with Chromium** for its full mode;
 without it, it drops to static mode. `python3 build/check_env.py` checks all of this and names
-the fix for anything missing.
+the fix for anything missing. `python3 build/check_source.py` checks that every text read and
+write names its encoding, so a Windows build writes the same bytes as a Linux one.
 The build asserts on any failing contrast check, so a token edit that breaks an accessibility
 guarantee fails rather than shipping.
 

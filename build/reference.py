@@ -578,6 +578,6 @@ def skill_href() -> str:
 
 if __name__ == "__main__":
     html = build_page()
-    with open(os.path.join(DIST, "reference.html"), "w") as f:
+    with open(os.path.join(DIST, "reference.html"), "w", encoding="utf-8") as f:
         f.write(html)
     print(f"reference.html {len(html)/1024:.1f} KB  ({B.ACTIVE_BRAND})")

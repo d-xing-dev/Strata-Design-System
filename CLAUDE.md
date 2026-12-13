@@ -44,6 +44,7 @@ file, a build on this machine, a git commit), it writes a handover file:
     STRATA_BRAND=deloitte python build/make.py
     python build/snapshot.py --check
     python build/check_env.py      # Python 3.10+, Playwright, Chromium, git
+    python build/check_source.py   # every text read/write names its encoding
 
 If `python` is not found, use `py`. In PowerShell, set the brand first:
 `$env:STRATA_BRAND="scaffold"; python build/make.py`.

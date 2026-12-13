@@ -1,0 +1,322 @@
+diff --git a/.gitignore b/.gitignore
+index 8ba3e5e..f8c7b4f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1 +1,2 @@
+ .tmp.drive*/
++__pycache__/
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1773880..88cb8e2 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -12,7 +12,8 @@ when a second consumer uses them, and the promotion is its own entry.
+ 
+ ## Unreleased
+ 
+-Nothing yet.
++- **Fixed** the build writes and reads every text file as UTF-8, whatever the machine's default; on Windows it crashed or wrote corrupt pages. `production_check.py` now reads pages as strict UTF-8. E-30
++- **Added** `build/check_env.py` (Python 3.10+, Playwright, Chromium, git) and `build/check_source.py` (no text I/O without an encoding). Run both before a build on a new machine. E-30
+ 
+ ## 2026-12-11 — first release (commit dc03428)
+ 
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 0d6be04..0398e4b 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -44,6 +44,7 @@ file, a build on this machine, a git commit), it writes a handover file:
+     STRATA_BRAND=deloitte python build/make.py
+     python build/snapshot.py --check
+     python build/check_env.py      # Python 3.10+, Playwright, Chromium, git
++    python build/check_source.py   # every text read/write names its encoding
+ 
+ If `python` is not found, use `py`. In PowerShell, set the brand first:
+ `$env:STRATA_BRAND="scaffold"; python build/make.py`.
+diff --git a/ENCODE-LEDGER.md b/ENCODE-LEDGER.md
+index 3942fc2..7b2e40a 100644
+--- a/ENCODE-LEDGER.md
++++ b/ENCODE-LEDGER.md
+@@ -55,6 +55,7 @@ below target**, production check 0 findings, `snapshot.py --check` clean.
+ | E-27 | **Rail sectioned, group headers sticky** | `.st-rail__group` gap → hairline between groups; `.st-rail__label` full-bleed, opaque and `position: sticky` within the rail's scroll; row padding one step roomier | Chosen by eye from five rendered options, 23 Aug 2026. Fixes the biggest failure of a long rail — at 312 modules the group you are inside scrolls away and you are reading names with no idea which group owns them. A sticky header costs nothing horizontally, which is the currency this frame is short of. **Cost, recorded rather than discovered:** the roomier rhythm shows fewer rows at once, so more scrolling in exactly the product that has the most to scroll |
+ | E-28 | **Panel tabbed; boxed fragments; the scroll-container fix** | `.st-tablist` composed into `.st-shell__panel` (**cap of three tabs**); `.st-tab[data-attention]` dot for a situational tab; `.st-panel__box` + `__boxlabel`; rail **and** panel given `align-self: start` + viewport-relative height; toasts move clear of an open panel | Dong's pick, 23 Aug 2026: option 2 as the base, option 3's box for the one fragment that must read as an object, option 5 arriving **as a tab rather than a class modifier** — one anatomy, and the situation adds a tab. A panel with an unanswered tab opens on it, else the decision is behind a click, which was the whole objection to tabbing it. `__box` is separated from `.st-tile` on three cues (recessed `layer-accent-01`, no elevation, radius-md vs the tile's raised white card at radius-xl). **Latent defect closed:** neither the rail nor the panel had ever been a scroll container — both stretched to the grid row's height, so `overflow` never engaged, sticky headers would have been inert and `__foot` sat at the bottom of the page. 6 audit pairs added, 342 → 348 checks, still 0 AA failing |
+ | E-29 | **`.st-schematic` added — EXPERIMENTAL** | `.st-schematic` + `__page` / `__board` / `__row` / `__cell` / `__lane` / `__lanelabel` / `__slide` / `__slidelabel` / `__type` / `__meta` / `__badges`, `--list`, `[data-marked]`; tokens `--st-schematic-columns: 12`, `--st-schematic-lane: 168px`; `.st-tile--selected` joined by `[aria-selected="true"] > .st-tile`; first `@container` rule in the system; `production_check.py` accepts roving tabindex inside an APG composite; generated `specimen-schematic.html` per brand, gated and in the snapshot | Engagement request **SR-2** (Anaplan Semantic Layer, UX-03), the first run of the `update-strata` skill. A read-only picture of a captured Anaplan page must keep the source's 12-column proportions, so the count is the component's, not `--st-grid-columns`. **Convention before invention:** selected is the tile's existing border; marked parts take a `--st-highlight` fill plus a "uses it" word, as find-in-page does — rendered against a chip-in-a-corner option, and the fill was found at a glance where the chip was not; keyboard is the APG layout grid. The width floor (40rem, 48rem with a lane) replaces a no-cut guarantee that had rested on short text measured at one width. **Experimental** because the evidence is one consumer and the convention table rests partly on experience, not captured screenshots (`proposals/SR-2/record.md` §3). 5 audit pairs added, 348 → 358 checks, still 0 AA failing |
++| E-30 | **Build text I/O names its encoding** | `encoding="utf-8"` on every text `open()`, `read_text()` and `write_text()` in `build/` and `demo/` (22 sites); `production_check.py` reads pages as strict UTF-8 instead of `errors="replace"`; new `build/check_source.py` fails on any text I/O without an encoding; `__pycache__/` ignored | Found by the first local run of an SR-2 handover (11 Dec 2026): on Windows, Python's default text encoding is cp1252, so `open(path, "w")` crashed on the `→` already in `make.py`'s guide page, after emptying `index.html`. Every earlier build ran on Linux, where the default is UTF-8, so the defect never showed. Characters cp1252 *does* have (—) would have been written as single cp1252 bytes into pages declaring UTF-8 — corrupt with no error. The production check read with the platform default and `errors="replace"`, so on Windows it could pass a page it had not read correctly; a strict read now fails loudly instead. Verified by simulating the Windows default: the old build reproduced the crash exactly, the new one built both brands with every gate passing and all 32 text outputs valid UTF-8 |
+ 
+ **Deliberately unchanged:** the palette (all ten ramps — the language is carried by structure,
+ not new colours), the luminance ladder, role separation and `check_role_separation()`, the focus
+diff --git a/README.md b/README.md
+index e17b9bf..059efb8 100644
+--- a/README.md
++++ b/README.md
+@@ -89,7 +89,8 @@ Rebuild: `cd build && python3 make.py` (scaffold, the default) or
+ library, on **Python 3.10 or later** (`icons.py` uses a `str | None` annotation that older
+ versions reject). The production check needs **Playwright with Chromium** for its full mode;
+ without it, it drops to static mode. `python3 build/check_env.py` checks all of this and names
+-the fix for anything missing.
++the fix for anything missing. `python3 build/check_source.py` checks that every text read and
++write names its encoding, so a Windows build writes the same bytes as a Linux one.
+ The build asserts on any failing contrast check, so a token edit that breaks an accessibility
+ guarantee fails rather than shipping.
+ 
+diff --git a/build/build.py b/build/build.py
+index 9d0c4aa..0d717df 100644
+--- a/build/build.py
++++ b/build/build.py
+@@ -184,7 +184,7 @@ def build_tokens_json():
+             ],
+         },
+     }
+-    with open(os.path.join(DIST, "tokens.json"), "w") as f:
++    with open(os.path.join(DIST, "tokens.json"), "w", encoding="utf-8") as f:
+         json.dump(doc, f, indent=2)
+     return doc
+ 
+@@ -283,7 +283,7 @@ def build_css():
+ 
+     add(COMPONENT_CSS)
+     css = "\n".join(L)
+-    with open(os.path.join(DIST, "strata.css"), "w") as f:
++    with open(os.path.join(DIST, "strata.css"), "w", encoding="utf-8") as f:
+         f.write(css)
+     return css
+ 
+diff --git a/build/check_source.py b/build/check_source.py
+new file mode 100644
+index 0000000..2535c60
+--- /dev/null
++++ b/build/check_source.py
+@@ -0,0 +1,67 @@
++#!/usr/bin/env python3
++"""Check the build's own source for platform-dependent text I/O. Run:  python build/check_source.py
++
++Reports every text-mode `open()` and every `Path.read_text()` / `Path.write_text()` that does
++not pass `encoding=`. Exits 1 if it finds any.
++
++Why: Python's default text encoding is the platform's. On Linux and macOS it is UTF-8; on
++Windows it is the ANSI code page (cp1252 in Australia). An `open(path, "w")` therefore writes
++UTF-8 in the cloud and cp1252 on Dong's machine. Characters cp1252 lacks (→, ≈) crash the
++write after the file has been emptied; characters it has (—, ’) are written as single
++cp1252 bytes into a page that declares `charset="utf-8"`, which a browser shows as garbage
++with no error anywhere. Both happened on 11 Dec 2026 (SR-2). The build is only reproducible
++if every text read and write names its encoding.
++
++Binary-mode opens (`"rb"`, `"wb"`) are exempt: they have no encoding.
++"""
++
++from __future__ import annotations
++import ast
++import pathlib
++import sys
++
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++FILES = sorted([*ROOT.glob("build/*.py"), *ROOT.glob("demo/*.py")])
++
++
++def _mode(call: ast.Call) -> str | None:
++    if len(call.args) >= 2 and isinstance(call.args[1], ast.Constant):
++        return str(call.args[1].value)
++    for kw in call.keywords:
++        if kw.arg == "mode" and isinstance(kw.value, ast.Constant):
++            return str(kw.value.value)
++    return None if len(call.args) >= 2 or any(k.arg == "mode" for k in call.keywords) else "r"
++
++
++def _has_encoding(call: ast.Call) -> bool:
++    return any(kw.arg == "encoding" for kw in call.keywords)
++
++
++def findings() -> list[str]:
++    out = []
++    for path in FILES:
++        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
++        for node in ast.walk(tree):
++            if not isinstance(node, ast.Call):
++                continue
++            f = node.func
++            name = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ""
++            if name == "open" and isinstance(f, ast.Name):
++                mode = _mode(node)
++                if mode is not None and "b" in mode:
++                    continue
++                if not _has_encoding(node):
++                    out.append(f"{path.relative_to(ROOT)}:{node.lineno}  open(..., {mode or '?'!r}) has no encoding=")
++            elif name in ("read_text", "write_text") and not _has_encoding(node):
++                out.append(f"{path.relative_to(ROOT)}:{node.lineno}  {name}() has no encoding=")
++    return out
++
++
++if __name__ == "__main__":
++    found = findings()
++    for line in found:
++        print(f"source       FAIL  {line}")
++    if found:
++        print(f"source       {len(found)} text reads/writes without an encoding -- add encoding=\"utf-8\"")
++        sys.exit(1)
++    print(f"source       ok -- every text read and write in {len(FILES)} files names its encoding")
+diff --git a/build/make.py b/build/make.py
+index fa3939b..24b6ed0 100644
+--- a/build/make.py
++++ b/build/make.py
+@@ -373,7 +373,7 @@ def build_page():
+     D = demos()
+     tokens_doc = B.build_tokens_json()
+     B.build_css()
+-    with open(os.path.join(DIST, "strata.css")) as f:
++    with open(os.path.join(DIST, "strata.css"), encoding="utf-8") as f:
+         css = f.read()
+ 
+     ramps = "".join(G.swatch_row(n, r) for n, r in B.PALETTE.items() if n not in ("white", "black"))
+@@ -733,7 +733,7 @@ def build_page():
+ </script>
+ </body></html>"""
+ 
+-    with open(os.path.join(DIST, "index.html"), "w") as f:
++    with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as f:
+         f.write(html_out)
+     return html_out
+ 
+@@ -755,19 +755,19 @@ if __name__ == "__main__":
+     print(f"index.html   {len(page)/1024:.1f} KB")
+     import reference
+     ref = reference.build_page()
+-    with open(os.path.join(DIST, "reference.html"), "w") as f:
++    with open(os.path.join(DIST, "reference.html"), "w", encoding="utf-8") as f:
+         f.write(ref)
+     # Packaging copy: brand-qualified stylesheet href, for the flattened skill folder.
+     refpkg = reference.build_page(reference.skill_href())
+-    with open(os.path.join(DIST, f"reference-{ACTIVE_BRAND}.html"), "w") as f:
++    with open(os.path.join(DIST, f"reference-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
+         f.write(refpkg)
+     print(f"reference    {len(ref)/1024:.1f} KB (+ packaging copy)")
+     # [E-29] Specimen pages: components with no home on the reference page (experimental
+     # ones first) still face the gate. Generated, never hand-written, same as reference.
+     import specimens
+-    with open(os.path.join(DIST, "specimen-schematic.html"), "w") as f:
++    with open(os.path.join(DIST, "specimen-schematic.html"), "w", encoding="utf-8") as f:
+         f.write(specimens.build_page())
+-    with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w") as f:
++    with open(os.path.join(DIST, f"specimen-schematic-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
+         f.write(specimens.build_page(specimens.skill_href()))
+     print("specimens    schematic (+ packaging copy)")
+     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
+@@ -804,7 +804,7 @@ if __name__ == "__main__":
+     # the artefact in dist/ -- unreproducible, and hand-appended to during the encode.
+     import icons
+     sprite_path = os.path.join(DIST, "strata-icons.svg")
+-    with open(sprite_path, "w") as f:
++    with open(sprite_path, "w", encoding="utf-8") as f:
+         f.write(icons.sprite())
+     odd = icons.odd_constructions()
+     print(f"icons        {len(icons.ICONS)} symbols, {os.path.getsize(sprite_path)/1024:.1f} KB"
+diff --git a/build/production_check.py b/build/production_check.py
+index 89e1520..0d5db2f 100644
+--- a/build/production_check.py
++++ b/build/production_check.py
+@@ -255,10 +255,10 @@ def _defined_classes(path: pathlib.Path, system_css=None):
+     texts = []
+     if system_css:
+         try:
+-            texts.append(pathlib.Path(system_css).read_text(errors="replace"))
++            texts.append(pathlib.Path(system_css).read_text(encoding="utf-8"))
+         except OSError:
+             pass
+-    src = path.read_text(errors="replace")
++    src = path.read_text(encoding="utf-8")
+     sc = _Scan()
+     sc.feed(src)
+     texts.extend(sc.styles)
+@@ -267,7 +267,7 @@ def _defined_classes(path: pathlib.Path, system_css=None):
+             continue
+         f = path.parent / href
+         if f.exists():
+-            texts.append(f.read_text(errors="replace"))
++            texts.append(f.read_text(encoding="utf-8"))
+     if not any(t.strip() for t in texts):
+         return None
+     return css_classes("\n".join(texts))
+@@ -275,7 +275,7 @@ def _defined_classes(path: pathlib.Path, system_css=None):
+ 
+ def _static(path: pathlib.Path, allow, system_css=None,
+             allow_override=()) -> list[str]:
+-    src = path.read_text(errors="replace")
++    src = path.read_text(encoding="utf-8")
+     s = _Scan()
+     s.feed(src)
+     out = []
+@@ -310,7 +310,7 @@ def _static(path: pathlib.Path, allow, system_css=None,
+     local_blocks = [b for b in s.styles if SYSTEM_MARKER not in b]
+ 
+     if system_css:
+-        want = pathlib.Path(system_css).read_text(errors="replace")
++        want = pathlib.Path(system_css).read_text(encoding="utf-8")
+         for b in system_blocks:
+             if b.strip() != want.strip():
+                 extra = len(b.strip()) - len(want.strip())
+@@ -324,7 +324,7 @@ def _static(path: pathlib.Path, allow, system_css=None,
+                        "<style> with the build marker and no <link>")
+ 
+     if system_blocks or system_css:
+-        system_css_text = (pathlib.Path(system_css).read_text(errors="replace")
++        system_css_text = (pathlib.Path(system_css).read_text(encoding="utf-8")
+                            if system_css else "\n".join(system_blocks))
+         system_classes = css_classes(system_css_text)
+         redefined = set()
+diff --git a/build/reference.py b/build/reference.py
+index 3fd9915..8d73c84 100644
+--- a/build/reference.py
++++ b/build/reference.py
+@@ -578,6 +578,6 @@ def skill_href() -> str:
+ 
+ if __name__ == "__main__":
+     html = build_page()
+-    with open(os.path.join(DIST, "reference.html"), "w") as f:
++    with open(os.path.join(DIST, "reference.html"), "w", encoding="utf-8") as f:
+         f.write(html)
+     print(f"reference.html {len(html)/1024:.1f} KB  ({B.ACTIVE_BRAND})")
+diff --git a/build/specimens.py b/build/specimens.py
+index 74162cd..39b96ce 100644
+--- a/build/specimens.py
++++ b/build/specimens.py
+@@ -195,6 +195,6 @@ def skill_href() -> str:
+ 
+ if __name__ == "__main__":
+     import build as B
+-    with open(os.path.join(B.DIST, "specimen-schematic.html"), "w") as f:
++    with open(os.path.join(B.DIST, "specimen-schematic.html"), "w", encoding="utf-8") as f:
+         f.write(build_page())
+     print("specimen  ->", os.path.join(B.DIST, "specimen-schematic.html"))
+diff --git a/demo/build.py b/demo/build.py
+index 27b43b7..f9f4c47 100644
+--- a/demo/build.py
++++ b/demo/build.py
+@@ -15,7 +15,7 @@ DIST = ROOT / "dist"
+ OUT = HERE
+ OUT.mkdir(exist_ok=True)
+ 
+-SPRITE = (DIST / "scaffold" / "strata-icons.svg").read_text()
++SPRITE = (DIST / "scaffold" / "strata-icons.svg").read_text(encoding="utf-8")
+ 
+ 
+ def icon(name, cls=""):
+@@ -350,17 +350,18 @@ for brand, other in (("scaffold", "deloitte"), ("deloitte", "scaffold")):
+         brand=brand, other=other, sprite=SPRITE,
+         body=BODY.replace("__SHELL_STYLE__", 'style="--st-shell-offset: 44px"'),
+     )
+-    (OUT / f"approval-queue-{brand}.html").write_text(html)
++    (OUT / f"approval-queue-{brand}.html").write_text(html, encoding="utf-8")
+     print("wrote", OUT / f"approval-queue-{brand}.html")
+ 
+ # The self-contained copy for the hosted artifact: same body, both stylesheets inlined,
+ # brand chosen at runtime. No <html>/<head>/<body> — the artifact host supplies those.
+-css = {b: (DIST / b / "strata.css").read_text() for b in ("scaffold", "deloitte")}
++css = {b: (DIST / b / "strata.css").read_text(encoding="utf-8") for b in ("scaffold", "deloitte")}
+ ART = HERE / "artifact.html"
+-ART.write_text((HERE / "artifact_template.html").read_text()
++ART.write_text((HERE / "artifact_template.html").read_text(encoding="utf-8")
+                .replace("__SPRITE__", SPRITE)
+                .replace("__CSS_SCAFFOLD__", css["scaffold"])
+                .replace("__CSS_DELOITTE__", css["deloitte"])
+                .replace("__BODY__", BODY.replace("__SHELL_STYLE__",
+-                                                 'style="--st-shell-offset: 48px"')))
++                                                 'style="--st-shell-offset: 48px"')),
++               encoding="utf-8")
+ print("wrote", ART)

@@ -13,11 +13,11 @@
       "source": "NOTICE"
     },
     "README.md": {
-      "sha256": "d35fe924dfc5e2a5437ee2b463c46e3bd665766521a268cd3040483b618e7bba",
+      "sha256": "4c9520a4f76c5a464805ff0f480de1c6970239115d2799be8326e226829d5e51",
       "source": "build/snapshot/README.md (authored, state block generated)"
     },
     "changelog.md": {
-      "sha256": "839e425f891d0bb933c1aac0e57cb6d0dc599a853eb7ff43773b9425be9d5f33",
+      "sha256": "ca25809cd6d7aeeb3cdeb94a11002962185fd0332e9d617035185d851dd6a98b",
       "source": "CHANGELOG.md"
     },
     "composition.md": {
@@ -29,7 +29,7 @@
       "source": "PATTERNS.md"
     },
     "production-check.py": {
-      "sha256": "8c8e676bcbd343ea8584dcae7f41abd7e8466675897cbe1cbafda1568e40cdbf",
+      "sha256": "fef4c58e334506dc2bf6610b48140cd8d61d0b83ee9848708aec3ec94a3279d1",
       "source": "build/production_check.py"
     },
     "reference-deloitte.html": {

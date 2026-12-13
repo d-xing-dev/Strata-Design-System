@@ -195,6 +195,6 @@ def skill_href() -> str:
 
 if __name__ == "__main__":
     import build as B
-    with open(os.path.join(B.DIST, "specimen-schematic.html"), "w") as f:
+    with open(os.path.join(B.DIST, "specimen-schematic.html"), "w", encoding="utf-8") as f:
         f.write(build_page())
     print("specimen  ->", os.path.join(B.DIST, "specimen-schematic.html"))

@@ -255,10 +255,10 @@ def _defined_classes(path: pathlib.Path, system_css=None):
     texts = []
     if system_css:
         try:
-            texts.append(pathlib.Path(system_css).read_text(errors="replace"))
+            texts.append(pathlib.Path(system_css).read_text(encoding="utf-8"))
         except OSError:
             pass
-    src = path.read_text(errors="replace")
+    src = path.read_text(encoding="utf-8")
     sc = _Scan()
     sc.feed(src)
     texts.extend(sc.styles)
@@ -267,7 +267,7 @@ def _defined_classes(path: pathlib.Path, system_css=None):
             continue
         f = path.parent / href
         if f.exists():
-            texts.append(f.read_text(errors="replace"))
+            texts.append(f.read_text(encoding="utf-8"))
     if not any(t.strip() for t in texts):
         return None
     return css_classes("\n".join(texts))
@@ -275,7 +275,7 @@ def _defined_classes(path: pathlib.Path, system_css=None):
 
 def _static(path: pathlib.Path, allow, system_css=None,
             allow_override=()) -> list[str]:
-    src = path.read_text(errors="replace")
+    src = path.read_text(encoding="utf-8")
     s = _Scan()
     s.feed(src)
     out = []
@@ -310,7 +310,7 @@ def _static(path: pathlib.Path, allow, system_css=None,
     local_blocks = [b for b in s.styles if SYSTEM_MARKER not in b]
 
     if system_css:
-        want = pathlib.Path(system_css).read_text(errors="replace")
+        want = pathlib.Path(system_css).read_text(encoding="utf-8")
         for b in system_blocks:
             if b.strip() != want.strip():
                 extra = len(b.strip()) - len(want.strip())
@@ -324,7 +324,7 @@ def _static(path: pathlib.Path, allow, system_css=None,
                        "<style> with the build marker and no <link>")
 
     if system_blocks or system_css:
-        system_css_text = (pathlib.Path(system_css).read_text(errors="replace")
+        system_css_text = (pathlib.Path(system_css).read_text(encoding="utf-8")
                            if system_css else "\n".join(system_blocks))
         system_classes = css_classes(system_css_text)
         redefined = set()

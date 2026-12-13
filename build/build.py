@@ -184,7 +184,7 @@ def build_tokens_json():
             ],
         },
     }
-    with open(os.path.join(DIST, "tokens.json"), "w") as f:
+    with open(os.path.join(DIST, "tokens.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=2)
     return doc
 
@@ -283,7 +283,7 @@ def build_css():
 
     add(COMPONENT_CSS)
     css = "\n".join(L)
-    with open(os.path.join(DIST, "strata.css"), "w") as f:
+    with open(os.path.join(DIST, "strata.css"), "w", encoding="utf-8") as f:
         f.write(css)
     return css
 

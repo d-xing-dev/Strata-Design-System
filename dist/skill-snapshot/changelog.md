@@ -12,7 +12,8 @@ when a second consumer uses them, and the promotion is its own entry.
 
 ## Unreleased
 
-Nothing yet.
+- **Fixed** the build writes and reads every text file as UTF-8, whatever the machine's default; on Windows it crashed or wrote corrupt pages. `production_check.py` now reads pages as strict UTF-8. E-30
+- **Added** `build/check_env.py` (Python 3.10+, Playwright, Chromium, git) and `build/check_source.py` (no text I/O without an encoding). Run both before a build on a new machine. E-30
 
 ## 2026-12-11 — first release (commit dc03428)
 

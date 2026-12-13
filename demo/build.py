@@ -15,7 +15,7 @@ DIST = ROOT / "dist"
 OUT = HERE
 OUT.mkdir(exist_ok=True)
 
-SPRITE = (DIST / "scaffold" / "strata-icons.svg").read_text()
+SPRITE = (DIST / "scaffold" / "strata-icons.svg").read_text(encoding="utf-8")
 
 
 def icon(name, cls=""):
@@ -350,17 +350,18 @@ for brand, other in (("scaffold", "deloitte"), ("deloitte", "scaffold")):
         brand=brand, other=other, sprite=SPRITE,
         body=BODY.replace("__SHELL_STYLE__", 'style="--st-shell-offset: 44px"'),
     )
-    (OUT / f"approval-queue-{brand}.html").write_text(html)
+    (OUT / f"approval-queue-{brand}.html").write_text(html, encoding="utf-8")
     print("wrote", OUT / f"approval-queue-{brand}.html")
 
 # The self-contained copy for the hosted artifact: same body, both stylesheets inlined,
 # brand chosen at runtime. No <html>/<head>/<body> — the artifact host supplies those.
-css = {b: (DIST / b / "strata.css").read_text() for b in ("scaffold", "deloitte")}
+css = {b: (DIST / b / "strata.css").read_text(encoding="utf-8") for b in ("scaffold", "deloitte")}
 ART = HERE / "artifact.html"
-ART.write_text((HERE / "artifact_template.html").read_text()
+ART.write_text((HERE / "artifact_template.html").read_text(encoding="utf-8")
                .replace("__SPRITE__", SPRITE)
                .replace("__CSS_SCAFFOLD__", css["scaffold"])
                .replace("__CSS_DELOITTE__", css["deloitte"])
                .replace("__BODY__", BODY.replace("__SHELL_STYLE__",
-                                                 'style="--st-shell-offset: 48px"')))
+                                                 'style="--st-shell-offset: 48px"')),
+               encoding="utf-8")
 print("wrote", ART)
