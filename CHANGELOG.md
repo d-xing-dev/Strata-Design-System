@@ -14,6 +14,13 @@ when a second consumer uses them, and the promotion is its own entry.
 
 Nothing yet.
 
+## 2026-12-15 — third release (commit 573abaf)
+
+- **Changed** the panel rule is "never empty" instead of "never persistent". By default the panel still opens on selection and closes on dismiss. E-41 · MP-2
+- **Added (experimental)** `data-record="parent"` / `"part"` on `.st-shell__panel--wide`: for a picture of one record and its parts, the panel shows the parent when nothing is selected, Esc goes up one level, the dismiss button always closes, and a toggle in the page head reopens it on the parent. Five tabs are allowed on a parent record. E-41 · MP-2
+- **Changed — action needed** `production-check.py` now fails a panel whose tabs are over the cap (three standard, four wide, five wide on a parent record) or do not fit the panel's width beside the page at 1056px (320px standard, 422px wide). Shorten the labels or drop a tab. E-41 · MP-2
+- **Added** `specimen-page-panel-<brand>.html` in the snapshot: the panel on a page record, with the reference script for Esc, close and reopen. E-41
+
 ## 2026-12-13 — second release (commit e710652)
 
 - **Changed — action needed** every document with a shell must declare `data-screen="top"` or `data-screen="detail"` on `.st-shell__main` (or on each screen container), and every detail screen must show one way back. `production-check.py` fails otherwise. E-34 · SR-P05

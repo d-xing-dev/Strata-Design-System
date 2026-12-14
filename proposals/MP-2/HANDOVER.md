@@ -1,6 +1,6 @@
 # Handover — MP-2 · the panel on a parent record, panel tabs gated (E-41), and the third release
 
-Status: pending
+Status: done 2026-12-15
 Written: 2026-12-15, by the `update-strata` skill (Strata project in Claude)
 Why local: `source.patch` changes `build/make.py`, which is protected from remote writes; the
 final build, two commits and the push. **Dong asked for this handover to commit, release and
