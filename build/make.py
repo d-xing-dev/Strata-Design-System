@@ -775,7 +775,12 @@ if __name__ == "__main__":
         f.write(specimens.build_list_detail())
     with open(os.path.join(DIST, f"specimen-list-detail-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
         f.write(specimens.build_list_detail(specimens.skill_href()))
-    print("specimens    schematic, list-detail (+ packaging copies)")
+    # [E-41] The panel on a parent record: a picture of one page, documented beside it.
+    with open(os.path.join(DIST, "specimen-page-panel.html"), "w", encoding="utf-8") as f:
+        f.write(specimens.build_page_panel())
+    with open(os.path.join(DIST, f"specimen-page-panel-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
+        f.write(specimens.build_page_panel(specimens.skill_href()))
+    print("specimens    schematic, list-detail, page-panel (+ packaging copies)")
     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
     assert not bad, bad
 
@@ -802,8 +807,9 @@ if __name__ == "__main__":
     # ignore the gate.
     pc_mode, pc_findings = production_check.check([os.path.join(DIST, "reference.html"),
                                                    os.path.join(DIST, "specimen-schematic.html"),
-                                                   os.path.join(DIST, "specimen-list-detail.html")])
-    print(f"production   [{pc_mode}] reference page + 2 specimens, {len(pc_findings)} findings")
+                                                   os.path.join(DIST, "specimen-list-detail.html"),
+                                                   os.path.join(DIST, "specimen-page-panel.html")])
+    print(f"production   [{pc_mode}] reference page + 3 specimens, {len(pc_findings)} findings")
     assert not pc_findings, pc_findings
 
     # The icon sprite is a build output too. It was not one until 21 Aug 2026: build.py

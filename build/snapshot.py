@@ -106,7 +106,8 @@ def _plan() -> tuple[list[tuple[str, str]], list[str]]:
         ref = os.path.join(DIST, b, f"reference-{b}.html")
         if os.path.exists(ref):
             pairs.append((ref, f"reference-{b}.html"))
-        for name in ("specimen-schematic", "specimen-list-detail"):   # [E-29], [E-34 to E-39]
+        for name in ("specimen-schematic", "specimen-list-detail",
+                     "specimen-page-panel"):   # [E-29], [E-34 to E-39], [E-41]
             spec = os.path.join(DIST, b, f"{name}-{b}.html")
             if os.path.exists(spec):
                 pairs.append((spec, f"{name}-{b}.html"))
@@ -213,7 +214,8 @@ def emit(strict: bool = True) -> list[str]:
     # like that. Prove it, do not assume the href is right.
     import production_check
     refs = [os.path.join(OUT, f"{page}-{b}.html") for b in brands
-            for page in ("reference", "specimen-schematic", "specimen-list-detail")
+            for page in ("reference", "specimen-schematic", "specimen-list-detail",
+                         "specimen-page-panel")
             if os.path.exists(os.path.join(OUT, f"{page}-{b}.html"))]
     if refs:
         mode, findings = production_check.check(refs)

@@ -1,0 +1,547 @@
+diff --git a/ENCODE-LEDGER.md b/ENCODE-LEDGER.md
+index 2d815b8..ea7d2c8 100644
+--- a/ENCODE-LEDGER.md
++++ b/ENCODE-LEDGER.md
+@@ -16,8 +16,8 @@ build output and was not one. Leaving the paragraph up for two days is the same
+ whole system argues against: **a stale assertion outlives the condition it described, and it stops
+ anyone looking.**
+ 
+-**Current state (13 Dec 2026):** both brands build clean at **376 contrast checks, 0 AA failing, 14 advisory
+-below target**, production check 0 findings, `snapshot.py --check` clean.
++**Current state (15 Dec 2026):** both brands build clean at **376 contrast checks, 0 AA failing, 14 advisory
++below target**, production check 0 findings on the reference page and 3 specimens, `snapshot.py --check` clean (21 files).
+ 
+ ---
+ 
+@@ -66,6 +66,7 @@ below target**, production check 0 findings, `snapshot.py --check` clean.
+ | E-38 | **Wide panel — EXPERIMENTAL** | `.st-shell__panel--wide`; token `--st-shell-panel-wide: clamp(20rem, 40vw, 37.5rem)`; the tab cap follows the width (three, or four when wide) | Request SR-P07, **Dong's decision of 13 Dec 2026**. The cap of three existed because three tabs fit 320px (E-28), so the width and the cap are one decision. PatternFly's drawer (fetched 13 Dec) sizes its panel as a share of the viewport; 40vw sits between its 33 and 50 and leaves the list 378px at 1056 with the rail. **Changed from the request:** the cap stays a cap, and resize stays declined (6 Sep, CP-01). One width per product. Experimental: one consumer |
+ | E-39 | **The composition decides emphasis; compact stat — EXPERIMENTAL** | Rule in `USAGE.md` and `PATTERNS.md`; `.st-stat--compact` (figure at heading-md, no elevation) | Request SR-P06, **Dong's decision of 13 Dec 2026**. On a summary screen the 28px stat cards were louder than the screen's anchor, and nothing said which wins. Of two rendered forms the stacked one keeps the anatomy (figure, label, meter); the inline one cannot carry a meter. No new type size. Experimental: one consumer. The standalone meter the request also asked for has existed since 6 Sep |
+ | E-40 | **Panel open below 672px no longer reserves the rail's column** | One media rule in `build.py` | Found while verifying E-38. Below 672px the rail is hidden, but the panel-open rule still laid out a 256px rail column, so the page was squeezed into 224px of a 480px screen. Not seen before because the gate renders at 1024px and wider. Measured after the fix: main and sheet both 480px |
++| E-41 | **The panel may show a parent record; tabs must fit — EXPERIMENTAL** | `data-record="parent"` / `"part"` on `.st-shell__panel` with `--wide`; the rule "never persistent" becomes "never empty" (`USAGE.md`, `SHELL-SPEC.md`); five tabs allowed on a parent record; a new full-mode condition in `production_check.py` (tab count over the cap, or tabs wider than the panel at 1056px); generated `specimen-page-panel.html` per brand, gated and in the snapshot | Request MP-2 (Anaplan Semantic Layer, UX-03; no ID given), **Dong's decisions of 15 Dec 2026** on both rule changes. The old rule's reason was "a persistent empty panel is an invitation"; a panel that documents a page always has the page to show, so the reason does not apply. **Convention:** inspectors beside a canvas show the container when nothing is selected (Figma, Power Apps: Doc; Webflow, Xcode: Experience), and Esc goes up one level. **Changed from the request:** the panel still closes from the parent, because with the wide panel open the main area is 378 / 512 / 608 / 728px at 1056 / 1280 / 1440 / 1584 and `.st-schematic` drops to its list below 640px (768 with a lane) — measured, both brands; and the dismiss button always closes, with a link to the parent in the part's head, because one control with two meanings is a mode error. **Five tabs:** the cap's reason since E-38 is width; the five labels need 394px of the 422px the wide panel has at 1056. A count alone did not protect that, so the gate now measures the fit; four negative pages prove it reports. No overflow menu: the measurement removed the need. Experimental: one engagement (two regions), and the convention rests on documentation pages, not captures. No CSS rule changed; 376 checks, unchanged |
+ 
+ **Deliberately unchanged:** the palette (all ten ramps — the language is carried by structure,
+ not new colours), the luminance ladder, role separation and `check_role_separation()`, the focus
+diff --git a/RESOLUTION-MAP.md b/RESOLUTION-MAP.md
+index e684d70..826d4eb 100644
+--- a/RESOLUTION-MAP.md
++++ b/RESOLUTION-MAP.md
+@@ -86,7 +86,7 @@ anticipation.
+ | `record-detail` | `.st-tile` **+ `.st-kv` (required — R2 cue)** | The kv anatomy is what separates it from a collection card |
+ | `search` | `.st-search` + `.st-field` | The count is part of the component; idle state carries the total |
+ | `disclosure` | `.st-disclose` on `<details>` | Whole summary row is the control; `__meta` states size; `--empty` removes the control |
+-| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three; four with `.st-shell__panel--wide`, EXPERIMENTAL, E-38)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
++| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three; four with `.st-shell__panel--wide`, EXPERIMENTAL, E-38; five with `--wide` and `data-record="parent"`, EXPERIMENTAL, E-41; every tab must fit at 1056px, gated)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never empty** — by default the column does not exist when nothing is selected. **On a parent record** (E-41, experimental, `data-record`), it shows the parent when nothing is selected; Esc goes up one level; dismiss always closes; a toggle in the page head reopens it. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
+ | `lineage` | `.st-lineage` + `--upstream` / `--downstream` | **Built 23 Aug 2026 from brief 6 (ledger E-23).** Distance is the structure, not an inference: each hop is a `<section>` with a real heading and its own count, nodes are a `<ul>`, expansion is a `<button>`. `__more` states within-band overflow and `__horizon` states the beyond-count — both are bands, never helper text. `__node--restricted` and `__horizon` wear `.st-empty`'s dashed `border-strong` edge, so a stated hole cannot read as an error (errors go solid in `support-error`). Empty case resolves to `.st-empty`, not a lineage variant. **Never `.st-truncate` on `__desc`** |
+ | `arrangement-schematic` | `.st-schematic` + `__board` / `__row` / `__cell` / `__lane` / `__slide`; `--list` | **Built 8 Dec 2026 from SR-2, EXPERIMENTAL (E-29).** A read-only picture of another product's page. Keeps the source's 12 columns (`--st-schematic-columns`, never `--st-grid-columns`) or becomes a list — below 40rem / 48rem with a lane, or `--list` when positions were not captured. Each part is a `button.st-tile` in a `role="gridcell"`. **Selected** = `aria-selected` on the cell, wearing `.st-tile--selected`. **Marked** = `data-marked`: `--st-highlight` fill + a "uses it" chip, never a border. Keyboard is the APG layout grid. A slide frame is solid, never dashed. Empty resolves to `.st-empty`. Promote to stable on a second consumer |
+ | `notification-transient` | `.st-toast` in `.st-toasts`; optional `.st-toast__action` | Confirmations only. Never an error. **One optional action, EXPERIMENTAL (E-36, SR-P02):** allowed when ignoring it loses nothing, it commits nothing irreversible, and it asks no question |
+@@ -206,6 +206,25 @@ towards the weaker one.
+ **Outside SR-2, reported back:** the Draft's right panel has 4 tabs (card) and 5 (page)
+ against `.st-shell__panel`'s cap of three, and it is persistent when no card is selected,
+ against "never persistent". Both will fail at Bound; they need their own request or a redesign.
++**Answered 15 Dec 2026 by MP-2 (E-41)**: see the adjudication below.
++
++### Adjudicated 15 Dec 2026 — MP-2, the panel on a parent record (Anaplan Semantic Layer, UX-03)
++
++**Verdict: built, experimental (E-41). Dong's decision, 15 Dec 2026, on both rule changes.**
++The record is `proposals/MP-2/`. The request arrived without an ID, so the maintainer's MP-2
++is used.
++
++| Asked for | Built | Why it changed, if it did |
++|---|---|---|
++| Nothing selected: the panel shows the parent | `data-record="parent"`; the rule becomes "never empty" | The old rule's reason was "a persistent empty panel is an invitation". This panel is never empty |
++| Dismiss or Esc from a part returns to the parent | **Esc** goes up one level; a **link to the parent** in the part's head | The dismiss button always closes. One control with two meanings is a mode error |
++| From the parent, the panel never closes | **Changed: it closes**, and "Page details" in the page head reopens it | With the wide panel open the page picture is a list below about 1584px. Closing it is how the person gets the picture back |
++| Five tabs when wide | Five with `--wide` and `data-record="parent"`, **if every tab fits at 1056px** | The cap's reason is width (E-38). The five labels need 394px of 422px. The gate now measures it |
++| "More" overflow as fallback | Not built | The measurement removed the need. Strata has no overflow tab pattern |
++
++**The gate learned one thing.** `production_check.py` now reports a panel whose tab count is
++over its cap, or whose tabs do not fit the panel's narrowest width beside the page. Four
++negative test pages prove it reports; the three specimens and the reference page pass.
+ 
+ **Two ID namespaces, settled 23 Aug 2026.** `CP-nn` is the engagement's, assigned by the raising
+ stage. `MP-nn` is the maintainer's, used only when a brief arrives without an ID — it never
+diff --git a/SHELL-SPEC.md b/SHELL-SPEC.md
+index a2ec82b..6437917 100644
+--- a/SHELL-SPEC.md
++++ b/SHELL-SPEC.md
+@@ -42,7 +42,7 @@ elsewhere can point at one.
+ | `app.transient` | `.st-toasts` | System messages that pass | A `notification-transient` region exists |
+ | `app.subject-state` | `.st-statusband` | The state of the thing being worked on | **Product state persists across screens and changes what to trust** |
+ | `app.utility` | `.st-shell__util` | Search, help, settings | **Cap of four.** Each needs a named reason |
+-| `app.detail` | `.st-shell__panel` | What a selected row could not carry | **A list and its detail are read together.** Opens on selection, closes on dismiss — never persistent |
++| `app.detail` | `.st-shell__panel` | What a selected row could not carry | **A list and its detail are read together.** Opens on selection, closes on dismiss — never empty. On a parent record (E-41, experimental) it shows the parent when nothing is selected, and still closes |
+ 
+ ### `app.work-waiting` is the one that justifies the whole approach
+ 
+@@ -184,6 +184,10 @@ written as "No right panel", which is wider than the reason given for it. A pane
+ row selection and closes on dismiss is never empty, because it does not exist unless a row is
+ selected — so the reason never covered it. `app.detail` is now a region for the dismissible case.
+ The persistent Carbon panel is still declined, for the reason originally given.
++**Amended again 15 Dec 2026 (E-41):** the rule is now "never empty", which is the reason
++itself. A panel on a parent record (a picture of one page and its parts) may be open with
++nothing selected, because it shows the parent. It can still be closed, and that is required:
++it is what keeps it different from the Carbon panel.
+ 
+ **No global search unless a `search` region exists in the register.** Search in the shell is a
+ claim that search works across the whole product. Make it when it is true.
+diff --git a/USAGE.md b/USAGE.md
+index 48cf94c..bdfd455 100644
+--- a/USAGE.md
++++ b/USAGE.md
+@@ -488,8 +488,16 @@ position is known and the total is not yet.
+ **Applies to** a list whose rows carry more than a row can hold, where **losing your place in the
+ list is a real cost.** A queue of 247 is the case that names it.
+ 
+-**Region `app.detail`. Never persistent** — the grid column does not exist unless a row is
+-selected, which is the whole difference between this and the right panel the shell spec declines.
++**Region `app.detail`. Never empty** *(E-41, 15 Dec 2026; this rule read "never persistent"
++until then)*.
++
++- **Default:** the panel opens on selection and closes on dismiss. The grid column does not
++  exist unless something is selected, which is the whole difference between this and the
++  right panel the shell spec declines.
++- **Use the parent-record panel instead when:** the main area is a picture of ONE record and
++  its parts (a `.st-schematic` of a page, for example), so with nothing selected there is
++  still a record to show: the parent. See *The panel on a parent record* below. The panel
++  may then be open with nothing selected, because it is never empty.
+ 
+ **The dismiss control is required.** A pane that opens on selection and cannot be closed is a
+ third column wearing a panel's clothes.
+@@ -504,9 +512,15 @@ component one.
+ 
+ **It is tabbed, and the tabs are the modifier.** When the situation changes, the panel gains or
+ loses a tab rather than changing arrangement — one anatomy, every situation. **The number of
+-tabs follows the width**: three fit the 320px column and four are cramped there, so the cap is
+-three at the standard width and four at the wide one. A fifth is the point at which a panel is
+-being asked to be a page. A situational tab counts.
++tabs follows the width and the record**: three at the standard width, four with `--wide`, and
++five with `--wide` on a parent record (E-41). A fifth tab on an ordinary record is the point at
++which a panel is being asked to be a page; on a parent record the record *is* a page, so that
++reason does not apply. A situational tab counts.
++
++**Every tab must fit without scrolling** at the panel's narrowest width beside the page: 320px
++standard, 422px wide (40% of 1056px). `.st-tablist` scrolls, so a tab that does not fit is
++hidden with no sign that it exists. **The production check measures this** and reports both the
++count and the fit (E-41). Shorten the labels or drop a tab; do not add an overflow menu.
+ 
+ **Width (E-38, experimental).**
+ 
+@@ -520,6 +534,29 @@ being asked to be a page. A situational tab counts.
+ - **Not resizable.** Drag resize needs persistence, a keyboard path and an `aria-valuenow`
+   contract (declined 6 Sep 2026, CP-01). A second consumer with a reason revives it.
+ 
++**The panel on a parent record (E-41, experimental).** For a picture of one record and its
++parts: a page and its cards is the case that named it (request MP-2). Specimen:
++`specimen-page-panel-<brand>.html`.
++
++- **Markup:** `data-record="parent"` or `data-record="part"` on `.st-shell__panel`, always with
++  `--wide`. Five tabs are allowed only with `data-record="parent"`.
++- **Nothing selected:** the panel shows the parent. At 1056px and wider it is open when the
++  screen loads. Below 1056px the panel is a sheet that covers the picture, so it starts closed.
++- **A part selected:** the panel shows the part. Its head names the parent with a link:
++  "Card on *Salary uplift*". The link returns to the parent.
++- **Esc goes up one level:** from a part to the parent, then from the parent to closed. This
++  is the inspector convention (Figma, Power Apps).
++- **The dismiss button always closes the panel.** One control, one meaning: it never means
++  "back to the parent" on one record and "close" on another.
++- **A "Page details" toggle in the page head reopens it** (`aria-expanded`, `aria-controls`),
++  always on the parent. Focus moves to that toggle when the panel closes.
++- **Why it can close:** with the wide panel open, the main area is 378 / 512 / 608 / 728px at
++  1056 / 1280 / 1440 / 1584px. `.st-schematic` becomes its list below 640px (768px with a
++  lane), so the picture of the page appears only from about 1584px. Closing the panel brings
++  the picture back at every width. That is the person's choice to make, so the panel must be
++  closable.
++- **Never empty.** If no parent record exists, this is not the variant: use the default.
++
+ **A tab holding something unanswered carries `data-attention`, and the panel opens on it.** The
+ amber dot is the second channel; the tab's own label is the first, which is why the label must name
+ the thing ("Decision") rather than being a glyph. Opening on some other tab would put the decision
+diff --git a/build/build.py b/build/build.py
+index 455e75b..be0e009 100644
+--- a/build/build.py
++++ b/build/build.py
+@@ -1454,9 +1454,11 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
+    revisit freely, which is exactly what the map already resolves `navigation-set`
+    to. Nothing here duplicates a tab.
+ 
+-   THE CAP IS THREE. Three tabs fit a 320px column; four are cramped, and a fourth
+-   is the point at which a panel is being asked to be a page. A situational tab
+-   counts toward the three.
++   THE CAP FOLLOWS THE WIDTH AND THE RECORD: three at 320px, four with --wide
++   (E-38), five with --wide on a parent record, data-record="parent" (E-41). Every
++   tab must also fit at the panel's narrowest width beside the page, because the
++   tablist scrolls and a tab out of view gives no sign. production_check measures
++   both. A situational tab counts toward the cap.
+ 
+    A situational tab carries `data-attention` when it holds something unanswered.
+    The dot is `--st-support-warning`, the same token `.st-rail__meta--due` uses for
+diff --git a/build/make.py b/build/make.py
+index 020a410..dd46d94 100644
+--- a/build/make.py
++++ b/build/make.py
+@@ -775,7 +775,12 @@ if __name__ == "__main__":
+         f.write(specimens.build_list_detail())
+     with open(os.path.join(DIST, f"specimen-list-detail-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
+         f.write(specimens.build_list_detail(specimens.skill_href()))
+-    print("specimens    schematic, list-detail (+ packaging copies)")
++    # [E-41] The panel on a parent record: a picture of one page, documented beside it.
++    with open(os.path.join(DIST, "specimen-page-panel.html"), "w", encoding="utf-8") as f:
++        f.write(specimens.build_page_panel())
++    with open(os.path.join(DIST, f"specimen-page-panel-{ACTIVE_BRAND}.html"), "w", encoding="utf-8") as f:
++        f.write(specimens.build_page_panel(specimens.skill_href()))
++    print("specimens    schematic, list-detail, page-panel (+ packaging copies)")
+     print(f"contrast     {len(rows)} checks, {len(bad)} AA failing, {len(adv)} advisory below target")
+     assert not bad, bad
+ 
+@@ -802,8 +807,9 @@ if __name__ == "__main__":
+     # ignore the gate.
+     pc_mode, pc_findings = production_check.check([os.path.join(DIST, "reference.html"),
+                                                    os.path.join(DIST, "specimen-schematic.html"),
+-                                                   os.path.join(DIST, "specimen-list-detail.html")])
+-    print(f"production   [{pc_mode}] reference page + 2 specimens, {len(pc_findings)} findings")
++                                                   os.path.join(DIST, "specimen-list-detail.html"),
++                                                   os.path.join(DIST, "specimen-page-panel.html")])
++    print(f"production   [{pc_mode}] reference page + 3 specimens, {len(pc_findings)} findings")
+     assert not pc_findings, pc_findings
+ 
+     # The icon sprite is a build output too. It was not one until 21 Aug 2026: build.py
+diff --git a/build/production_check.py b/build/production_check.py
+index d0d7920..4e467a1 100644
+--- a/build/production_check.py
++++ b/build/production_check.py
+@@ -382,6 +382,31 @@ PROBE = r"""
+   }
+   out.depth = d;
+ 
++  // Panel tabs (E-41). The cap follows the width and the record: three at the standard
++  // width, four with --wide, five with --wide on a parent record (data-record="parent").
++  // Every tab must also FIT the narrowest width the panel has beside the page (1056px,
++  // where the sheet ends), because `.st-tablist` scrolls: a tab that does not fit is
++  // hidden with no sign that it exists. Widths are read from the tokens, not repeated here.
++  const rootCS = getComputedStyle(document.documentElement);
++  const px = v => { const m = /([\d.]+)rem/.exec(v || ''); return m ? parseFloat(m[1]) * 16 : NaN; };
++  const std = px(rootCS.getPropertyValue('--st-shell-panel')) || 320;
++  const wideRaw = rootCS.getPropertyValue('--st-shell-panel-wide');
++  const wm = /clamp\(\s*([\d.]+)rem\s*,\s*([\d.]+)vw\s*,\s*([\d.]+)rem\s*\)/.exec(wideRaw || '');
++  const wideFit = wm ? Math.max(wm[1] * 16, Math.min(wm[3] * 16, wm[2] / 100 * 1056)) : 422;
++  out.paneltabs = [];
++  for (const tl of all.filter(e => e.matches('.st-shell__panel .st-tablist') && vis(e))) {
++    const p = tl.closest('.st-shell__panel');
++    const wide = p.classList.contains('st-shell__panel--wide');
++    const parent = p.getAttribute('data-record') === 'parent';
++    const tabs = [...tl.querySelectorAll('[role="tab"]')];
++    const cs = getComputedStyle(tl);
++    const need = tabs.reduce((a, t) => a + t.getBoundingClientRect().width, 0)
++               + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
++    out.paneltabs.push({name: p.getAttribute('aria-label') || p.getAttribute('data-region') || 'panel',
++      n: tabs.length, cap: wide ? (parent ? 5 : 4) : 3, wide, parent,
++      need: Math.ceil(need), fit: Math.floor(wide ? wideFit : std)});
++  }
++
+   // What the product markup USES. The browser is asked ONLY this, because it is the half
+   // the browser alone can answer -- a screen whose markup is built by script has almost
+   // no static markup to read, and this is the only place the rendered classes exist.
+@@ -418,6 +443,7 @@ def _full(paths, allow, shots_dir=None, system_css=None, allow_override=()):
+             for f in _static(p, allow, system_css, allow_override):
+                 findings.append(f"{p.name}: {f}")
+             used = set()
++            tabs_seen = set()
+             for theme in ("light", "dark"):
+                 for w in WIDTHS:
+                     pg = b.new_page(viewport={"width": w, "height": 900})
+@@ -448,6 +474,24 @@ def _full(paths, allow, shots_dir=None, system_css=None, allow_override=()):
+                             findings.append(
+                                 f"{p.name}: detail screen <{n}> shows a breadcrumb AND a back "
+                                 f"link — one way back per screen, never both")
++                    # Measured at every width, reported once: a panel that starts closed
++                    # at one width (a sheet below 1056px) is still measured at another.
++                    for t in (r.get("paneltabs") or []) if theme == "light" else ():
++                        if (t["name"], t["n"], t["need"]) in tabs_seen:
++                            continue
++                        tabs_seen.add((t["name"], t["n"], t["need"]))
++                        kind = ("a wide panel on a parent record" if t["parent"] and t["wide"]
++                                else "a wide panel" if t["wide"] else "the standard panel")
++                        if t["n"] > t["cap"]:
++                            findings.append(
++                                f"{p.name}: panel <{t['name']}> has {t['n']} tabs; the cap for "
++                                f"{kind} is {t['cap']} (E-38, E-41)")
++                        if t["need"] > t["fit"]:
++                            findings.append(
++                                f"{p.name}: panel <{t['name']}> tab row needs {t['need']}px, but "
++                                f"{kind} is {t['fit']}px wide beside the page at 1056px, so a "
++                                f"tab would scroll out of view — shorten the labels or drop a "
++                                f"tab (E-41)")
+                     for x in r["overflow"]:
+                         findings.append(f"{p.name} [{theme} {w}px]: horizontal overflow "
+                                         f"{x['over']}px on {x['sel']}")
+diff --git a/build/snapshot.py b/build/snapshot.py
+index 14425a9..bcad496 100644
+--- a/build/snapshot.py
++++ b/build/snapshot.py
+@@ -106,7 +106,8 @@ def _plan() -> tuple[list[tuple[str, str]], list[str]]:
+         ref = os.path.join(DIST, b, f"reference-{b}.html")
+         if os.path.exists(ref):
+             pairs.append((ref, f"reference-{b}.html"))
+-        for name in ("specimen-schematic", "specimen-list-detail"):   # [E-29], [E-34 to E-39]
++        for name in ("specimen-schematic", "specimen-list-detail",
++                     "specimen-page-panel"):   # [E-29], [E-34 to E-39], [E-41]
+             spec = os.path.join(DIST, b, f"{name}-{b}.html")
+             if os.path.exists(spec):
+                 pairs.append((spec, f"{name}-{b}.html"))
+@@ -213,7 +214,8 @@ def emit(strict: bool = True) -> list[str]:
+     # like that. Prove it, do not assume the href is right.
+     import production_check
+     refs = [os.path.join(OUT, f"{page}-{b}.html") for b in brands
+-            for page in ("reference", "specimen-schematic", "specimen-list-detail")
++            for page in ("reference", "specimen-schematic", "specimen-list-detail",
++                         "specimen-page-panel")
+             if os.path.exists(os.path.join(OUT, f"{page}-{b}.html"))]
+     if refs:
+         mode, findings = production_check.check(refs)
+diff --git a/build/snapshot/README.md b/build/snapshot/README.md
+index dd2b7bf..a3290a1 100644
+--- a/build/snapshot/README.md
++++ b/build/snapshot/README.md
+@@ -15,6 +15,7 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
+ | `usage.md` | Whenever a component almost fits | When each applies, when it does not, and what to do when it nearly does |
+ | `specimen-schematic-scaffold.html`, `specimen-schematic-deloitte.html` | When a region draws another product's page | Generated specimen of `.st-schematic` (experimental, E-29): every state, the list, the empty case, and the reference keyboard script |
+ | `specimen-list-detail-scaffold.html`, `specimen-list-detail-deloitte.html` | **Before drawing a list with a detail panel** | Generated specimen (E-34 to E-39): a task shell whose rail carries the primary navigation, a table scanned by bold status tags, compact stats, the wide panel with four tabs, a toast with one action, and a detail screen with its back link |
++| `specimen-page-panel-scaffold.html`, `specimen-page-panel-deloitte.html` | **Before drawing a panel that documents a page or other parent record** | Generated specimen (E-41, experimental): a picture of one page with the panel open on the page itself, five tabs, a part's head that links back to the page, and the reference script for Esc, close and reopen |
+ | `changelog.md` | **At the start of every engagement session** | What changed in the system since you last looked, one line each, with the ledger ID |
+ | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
+ | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
+@@ -93,7 +94,7 @@ inventory is a duplicated system, which is worse than the gap it closed.
+ | **Composition** | `.st-stack` `.st-row` + `--top` `--between` `--end`, `.st-fill` `.st-page` `.st-page__head` `.st-page__title` `.st-page__sub` `.st-section` `.st-section__head` `.st-hr` |
+ | **Shell** | `.st-shell` + `--task` `--explorer` `--norail`, `__header` `__brand` `__nav` `__navlink` `__spacer` `__util` `__utilbtn` `__account` `__avatar` `__rail` `__main` `__panel` `__menu`, `.st-crumb`, `.st-back`, `.st-waiting` + `--due` `--none`, `.st-skip`. The rail may carry the primary navigation (E-37): see `shell-spec.md` |
+ | **Rail** | `.st-rail__group` (`[data-open]`) `.st-rail__label` (a `<button>`) `.st-rail__chev` `.st-rail__count` `.st-rail__items` `.st-rail__link` + `--sub` `.st-rail__meta` + `--due` `.st-rail__more` — **one level of nesting only**; a third tier is a drill and belongs to the page |
+-| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never persistent, dismiss required. **`--wide`** *(experimental, E-38)*: 40% of the viewport, 320 to 600px, four tabs allowed; one width per product |
++| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never empty, dismiss required. **`--wide`** *(experimental, E-38)*: 40% of the viewport, 320 to 600px, four tabs allowed; one width per product. **`data-record="parent"`** *(experimental, E-41)*: with `--wide`, open on the parent record when nothing is selected, five tabs allowed; every tab must fit at 1056px |
+ | **Lineage** | `.st-lineage` + `--upstream` `--downstream`, `__origin` `__hop` `__hoplabel` `__hopcount` `__nodes` `__node` (+ `--open` `--restricted`) `__node-toggle` `__desc` `__nest` `__more` `__horizon`. **`--path`** is the second view: `__step` (+ `--origin` `--terminal`) `__via` `__rule` — one route end to end with the formula at each step, where the hop bands answer *what is one step away* |
+ | Density | `[data-density="compact"]` on the shell or a surface |
+ | Toast | `.st-toasts` `.st-toast` + `--success` `--warning` `--info`, `__body` `__title` `__close`, and `__action` *(experimental, E-36)* on one ghost button — see `usage.md` for the three tests |
+diff --git a/build/specimens.py b/build/specimens.py
+index a91359c..b532f2c 100644
+--- a/build/specimens.py
++++ b/build/specimens.py
+@@ -360,6 +360,221 @@ def build_list_detail(css_href: str = "strata.css") -> str:
+ """
+ 
+ 
++# ---------------------------------------------------------------------------
++# [E-41, 2026-12-15, EXPERIMENTAL] Third specimen: the panel on a parent record.
++#
++# Request MP-2 (Anaplan Semantic Layer, UX-03). The main area is a picture of ONE page
++# (`.st-schematic`) and the panel documents it: with nothing selected it shows the page
++# itself, with a part selected it shows the part. The panel is never empty, so it may be
++# open with nothing selected. It can still close, because with the wide panel open the
++# picture drops to its list form below about 1584px (E-29 width floor).
++#
++# The script at the end is the REFERENCE for the contract, like KEYBOARD_JS above:
++# select a card -> the part; Esc or the "on page" link -> the page; Esc on the page, or
++# the close button -> closed; "Page details" in the page head reopens it on the page.
++# ---------------------------------------------------------------------------
++
++PAGE_NAME = "Salary uplift"
++# The panel's rules use child combinators (`.st-shell__panel > .st-tablist`), so a record
++# is never wrapped: the panel holds its head, tabs and body directly, and changing record
++# replaces those three. The part record waits in a <template>, as a product's would.
++PAGE_TABS = ["About", "Objects", "All notes", "History", "Agent"]
++PART_TABS = ["Card", "Note", "History", "Agent"]
++PAGE_OBJECTS = [
++    ("SAL03 Salary Cost", "Module", "3 cards"),
++    ("Salary Cost GBP", "Line item", "3 cards"),
++    ("Uplift %", "Line item", "2 cards"),
++    ("Business Unit", "List", "4 cards"),
++    ("Import Employee Roster", "Action", "1 card"),
++]
++
++PANEL_JS = r"""
++// Reference implementation of the parent-record panel contract (E-41, experimental).
++(() => {
++  const panel = document.getElementById('page-panel');
++  const toggle = document.getElementById('page-details');
++  const records = {parent: document.getElementById('record-parent').content,
++                   part: document.getElementById('record-part').content};
++  const cells = () => [...document.querySelectorAll('.st-schematic [role="gridcell"]')];
++  const show = (record, title) => {
++    panel.replaceChildren(records[record].cloneNode(true));
++    panel.setAttribute('data-record', record);
++    panel.setAttribute('aria-label', (record === 'parent' ? 'Page: ' : 'Card: ')
++                       + (title || panel.querySelector('.st-panel__title').textContent));
++    if (record === 'part') panel.querySelector('.st-panel__title').textContent = title;
++    else cells().forEach(c => c.setAttribute('aria-selected', 'false'));
++    wireTabs();
++  };
++  const open = yes => {
++    panel.setAttribute('data-open', yes ? 'true' : 'false');
++    toggle.setAttribute('aria-expanded', yes ? 'true' : 'false');
++  };
++  document.addEventListener('click', e => {
++    const card = e.target.closest('.st-schematic button[data-card]');
++    if (card) { open(true); show('part', card.querySelector('.st-tile__title').textContent); return; }
++    if (e.target.closest('[data-to-parent]')) { e.preventDefault(); show('parent'); return; }
++    if (e.target.closest('.st-panel__dismiss')) { open(false); show('parent'); toggle.focus(); return; }
++    if (e.target.closest('#page-details')) {
++      const isOpen = panel.getAttribute('data-open') === 'true';
++      if (!isOpen) show('parent');
++      open(!isOpen);
++    }
++  });
++  document.addEventListener('keydown', e => {
++    if (e.key !== 'Escape' || panel.getAttribute('data-open') !== 'true') return;
++    if (panel.getAttribute('data-record') === 'part') show('parent');
++    else { open(false); toggle.focus(); }
++    e.preventDefault();
++  });
++  // Tabs: the APG tabs pattern, wired again each time the record changes.
++  function wireTabs() { panel.querySelectorAll('[role="tablist"]').forEach(tl => {
++    const tabs = [...tl.querySelectorAll('[role="tab"]')];
++    const select = t => {
++      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on);
++        x.tabIndex = on ? 0 : -1;
++        const pnl = document.getElementById(x.getAttribute('aria-controls'));
++        if (pnl) pnl.hidden = !on; });
++      t.focus();
++    };
++    tl.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
++    tl.addEventListener('keydown', e => {
++      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
++      const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
++      if (n === undefined) return;
++      e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length]);
++    });
++  }); }
++  wireTabs();
++  // Below 1056px the panel is a sheet over the picture, so the screen loads with it closed.
++  if (window.innerWidth < 1056) open(false);
++})();
++"""
++
++
++def _tabs(prefix: str, names: list[str], label: str) -> str:
++    out = []
++    for i, n in enumerate(names):
++        key = n.lower().replace(" ", "-")
++        out.append(f'<button class="st-tab" role="tab" id="{prefix}t-{key}" aria-controls="{prefix}p-{key}" '
++                   f'aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>'
++                   f'{E(n)}</button>')
++    return f'<div class="st-tablist" role="tablist" aria-label="{E(label)}">{"".join(out)}</div>'
++
++
++def _tabpanels(prefix: str, names: list[str], bodies: dict) -> str:
++    out = []
++    for i, n in enumerate(names):
++        key = n.lower().replace(" ", "-")
++        out.append(f'<div role="tabpanel" id="{prefix}p-{key}" aria-labelledby="{prefix}t-{key}"'
++                   f'{"" if i == 0 else " hidden"}>{bodies.get(n, "")}</div>')
++    return "".join(out)
++
++
++def build_page_panel(css_href: str = "strata.css") -> str:
++    objects = "".join(f'<tr><td>{E(n)}</td><td>{E(t)}</td><td class="st-nowrap">{E(u)}</td></tr>'
++                      for n, t, u in PAGE_OBJECTS)
++    page_bodies = {
++        "About": (
++            '<div class="st-panel__section">'
++            '<p class="st-body-sm">Planners set the salary uplift for each business unit here before the '
++            'budget is locked. The grid feeds the salary cost chart below it.</p>'
++            '<p class="st-helper">Page note by the model builder, 2 Dec 2026.</p></div>'
++            '<div class="st-panel__section"><dl class="st-kv">'
++            '<dt>App</dt><dd>Workforce plan</dd>'
++            '<dt>Cards</dt><dd class="st-num">7</dd>'
++            '<dt>Model objects</dt><dd class="st-num">9</dd>'
++            '<dt>Notes</dt><dd>2 of 7 cards</dd></dl></div>'),
++        "Objects": (
++            '<div class="st-table-wrap"><table class="st-table">'
++            '<caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">'
++            '5 of 9 model objects this page uses.</caption>'
++            '<thead><tr><th scope="col">Object</th><th scope="col">Type</th><th scope="col">Used by</th></tr></thead>'
++            f'<tbody>{objects}</tbody></table></div>'),
++    }
++    part_bodies = {
++        "Card": ('<dl class="st-kv"><dt>Type</dt><dd>Grid · input</dd>'
++                 '<dt>Source</dt><dd>SAL03 Salary Cost</dd>'
++                 '<dt>Objects</dt><dd class="st-num">9</dd></dl>'),
++    }
++    dismiss = ('<button class="st-panel__dismiss" type="button" aria-label="Close page details">'
++               '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">'
++               '<path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg></button>')
++    parent_html = (
++        '<div class="st-panel__head"><div style="flex:1;min-width:0">'
++        '<span class="st-label st-text-secondary">Page</span>'
++        f'<h2 class="st-panel__title">{E(PAGE_NAME)}</h2></div>{dismiss}</div>'
++        f'{_tabs("pg", PAGE_TABS, "Page sections")}'
++        f'<div class="st-panel__body">{_tabpanels("pg", PAGE_TABS, page_bodies)}</div>\n')
++    part_html = (
++        '<div class="st-panel__head"><div style="flex:1;min-width:0">'
++        f'<span class="st-label st-text-secondary">Card on <a class="st-link" href="#" data-to-parent>{E(PAGE_NAME)}</a></span>'
++        '<h2 class="st-panel__title">Card</h2></div>'
++        f'{dismiss}</div>'
++        f'{_tabs("cd", PART_TABS, "Card sections")}'
++        f'<div class="st-panel__body">{_tabpanels("cd", PART_TABS, part_bodies)}</div>\n')
++    return f"""<!doctype html>
++<html lang="en" data-theme="light">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Strata specimen — the panel on a parent record (experimental)</title>
++<link rel="stylesheet" href="{css_href}">
++</head>
++<body>
++<a class="st-skip" href="#main">Skip to main content</a>
++<div class="st-shell st-shell--task" data-density="comfortable">
++
++  <header class="st-shell__header" data-region="app.identity">
++    <button class="st-btn st-btn--ghost st-btn--sm st-shell__menu" type="button"
++            aria-controls="nav" aria-expanded="false" aria-label="Open navigation">
++      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/></svg>
++    </button>
++    <a class="st-shell__brand" href="#">Model workbench <small>Workforce plan</small></a>
++    <span class="st-shell__account" data-region="app.account">
++      <span class="st-shell__avatar" aria-hidden="true">DX</span>
++      <span>Dana Xu</span>
++    </span>
++  </header>
++
++  <nav class="st-shell__rail" id="nav" data-region="app.primary-nav" aria-label="Primary">
++    <div class="st-rail__group">
++      <a class="st-rail__link" href="#">App pages <span class="st-rail__meta">12</span></a>
++      <a class="st-rail__link" href="#">Model objects</a>
++      <a class="st-rail__link" href="#">Captures</a>
++    </div>
++  </nav>
++
++  <main class="st-shell__main" id="main" tabindex="-1" data-screen="detail">
++    <div class="st-container"><div class="st-page"><div class="st-stack" style="--gap:var(--st-space-05)">
++      <div>
++        <a class="st-back" href="#" data-region="app.locator">Back to app pages</a>
++        <div class="st-page__head">
++          <div>
++            <h1 class="st-display st-page__title">{E(PAGE_NAME)}</h1>
++            <p class="st-body-md st-page__sub">How this page is built. Select a card to see what it uses; the panel shows the page itself when nothing is selected.</p>
++          </div>
++          <button class="st-btn st-btn--tertiary st-btn--sm" type="button" id="page-details"
++                  aria-controls="page-panel" aria-expanded="true">Page details</button>
++        </div>
++      </div>
++      {board(selected=None, marking=False, label="Page layout")}
++    </div></div></div>
++  </main>
++
++  <aside class="st-shell__panel st-shell__panel--wide" id="page-panel" data-region="app.detail"
++         data-open="true" data-record="parent" aria-label="Page: {E(PAGE_NAME)}">
++{parent_html}  </aside>
++</div>
++<template id="record-parent">
++{parent_html}</template>
++<template id="record-part">
++{part_html}</template>
++<script>{KEYBOARD_JS}{PANEL_JS}</script>
++</body>
++</html>
++"""
++
++
+ def skill_href() -> str:
+     import build as B
+     return f"strata-{B.ACTIVE_BRAND}.css"

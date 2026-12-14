@@ -86,7 +86,7 @@ anticipation.
 | `record-detail` | `.st-tile` **+ `.st-kv` (required — R2 cue)** | The kv anatomy is what separates it from a collection card |
 | `search` | `.st-search` + `.st-field` | The count is part of the component; idle state carries the total |
 | `disclosure` | `.st-disclose` on `<details>` | Whole summary row is the control; `__meta` states size; `--empty` removes the control |
-| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three; four with `.st-shell__panel--wide`, EXPERIMENTAL, E-38)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never persistent** — the column does not exist when nothing is selected. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
+| `reveal-pane` | `.st-shell__panel` (region `app.detail`) + `.st-panel__*`, **`.st-tablist` composed inside (cap of three; four with `.st-shell__panel--wide`, EXPERIMENTAL, E-38; five with `--wide` and `data-record="parent"`, EXPERIMENTAL, E-41; every tab must fit at 1056px, gated)** | **Built 23 Aug 2026 from CP-01 (E-26, E-28).** Tabbed: the tabs are how the panel changes shape when the situation does, so a situational facet is a tab carrying `data-attention`, not a class modifier — and the panel **opens on** an unanswered tab. `.st-panel__box` delineates the one fragment that must read as an object; it is recessed where `.st-tile` is raised, because a tile means *a record* and a box means *a fragment*. Opens on row selection, closes on dismiss or Esc; **never empty** — by default the column does not exist when nothing is selected. **On a parent record** (E-41, experimental, `data-record`), it shows the parent when nothing is selected; Esc goes up one level; dismiss always closes; a toggle in the page head reopens it. Body scrolls, head and foot hold, same anatomy as `.st-modal`. Below 1056px it becomes a sheet stacked in `grid-area: main`, so it covers the list and leaves header, band and rail reachable. **Never nests.** Not a substitute for `.st-modal`: no scrim, so it cannot demand a decision |
 | `lineage` | `.st-lineage` + `--upstream` / `--downstream` | **Built 23 Aug 2026 from brief 6 (ledger E-23).** Distance is the structure, not an inference: each hop is a `<section>` with a real heading and its own count, nodes are a `<ul>`, expansion is a `<button>`. `__more` states within-band overflow and `__horizon` states the beyond-count — both are bands, never helper text. `__node--restricted` and `__horizon` wear `.st-empty`'s dashed `border-strong` edge, so a stated hole cannot read as an error (errors go solid in `support-error`). Empty case resolves to `.st-empty`, not a lineage variant. **Never `.st-truncate` on `__desc`** |
 | `arrangement-schematic` | `.st-schematic` + `__board` / `__row` / `__cell` / `__lane` / `__slide`; `--list` | **Built 8 Dec 2026 from SR-2, EXPERIMENTAL (E-29).** A read-only picture of another product's page. Keeps the source's 12 columns (`--st-schematic-columns`, never `--st-grid-columns`) or becomes a list — below 40rem / 48rem with a lane, or `--list` when positions were not captured. Each part is a `button.st-tile` in a `role="gridcell"`. **Selected** = `aria-selected` on the cell, wearing `.st-tile--selected`. **Marked** = `data-marked`: `--st-highlight` fill + a "uses it" chip, never a border. Keyboard is the APG layout grid. A slide frame is solid, never dashed. Empty resolves to `.st-empty`. Promote to stable on a second consumer |
 | `notification-transient` | `.st-toast` in `.st-toasts`; optional `.st-toast__action` | Confirmations only. Never an error. **One optional action, EXPERIMENTAL (E-36, SR-P02):** allowed when ignoring it loses nothing, it commits nothing irreversible, and it asks no question |
@@ -206,6 +206,25 @@ towards the weaker one.
 **Outside SR-2, reported back:** the Draft's right panel has 4 tabs (card) and 5 (page)
 against `.st-shell__panel`'s cap of three, and it is persistent when no card is selected,
 against "never persistent". Both will fail at Bound; they need their own request or a redesign.
+**Answered 15 Dec 2026 by MP-2 (E-41)**: see the adjudication below.
+
+### Adjudicated 15 Dec 2026 — MP-2, the panel on a parent record (Anaplan Semantic Layer, UX-03)
+
+**Verdict: built, experimental (E-41). Dong's decision, 15 Dec 2026, on both rule changes.**
+The record is `proposals/MP-2/`. The request arrived without an ID, so the maintainer's MP-2
+is used.
+
+| Asked for | Built | Why it changed, if it did |
+|---|---|---|
+| Nothing selected: the panel shows the parent | `data-record="parent"`; the rule becomes "never empty" | The old rule's reason was "a persistent empty panel is an invitation". This panel is never empty |
+| Dismiss or Esc from a part returns to the parent | **Esc** goes up one level; a **link to the parent** in the part's head | The dismiss button always closes. One control with two meanings is a mode error |
+| From the parent, the panel never closes | **Changed: it closes**, and "Page details" in the page head reopens it | With the wide panel open the page picture is a list below about 1584px. Closing it is how the person gets the picture back |
+| Five tabs when wide | Five with `--wide` and `data-record="parent"`, **if every tab fits at 1056px** | The cap's reason is width (E-38). The five labels need 394px of 422px. The gate now measures it |
+| "More" overflow as fallback | Not built | The measurement removed the need. Strata has no overflow tab pattern |
+
+**The gate learned one thing.** `production_check.py` now reports a panel whose tab count is
+over its cap, or whose tabs do not fit the panel's narrowest width beside the page. Four
+negative test pages prove it reports; the three specimens and the reference page pass.
 
 **Two ID namespaces, settled 23 Aug 2026.** `CP-nn` is the engagement's, assigned by the raising
 stage. `MP-nn` is the maintainer's, used only when a brief arrives without an ID — it never

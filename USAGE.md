@@ -488,8 +488,16 @@ position is known and the total is not yet.
 **Applies to** a list whose rows carry more than a row can hold, where **losing your place in the
 list is a real cost.** A queue of 247 is the case that names it.
 
-**Region `app.detail`. Never persistent** — the grid column does not exist unless a row is
-selected, which is the whole difference between this and the right panel the shell spec declines.
+**Region `app.detail`. Never empty** *(E-41, 15 Dec 2026; this rule read "never persistent"
+until then)*.
+
+- **Default:** the panel opens on selection and closes on dismiss. The grid column does not
+  exist unless something is selected, which is the whole difference between this and the
+  right panel the shell spec declines.
+- **Use the parent-record panel instead when:** the main area is a picture of ONE record and
+  its parts (a `.st-schematic` of a page, for example), so with nothing selected there is
+  still a record to show: the parent. See *The panel on a parent record* below. The panel
+  may then be open with nothing selected, because it is never empty.
 
 **The dismiss control is required.** A pane that opens on selection and cannot be closed is a
 third column wearing a panel's clothes.
@@ -504,9 +512,15 @@ component one.
 
 **It is tabbed, and the tabs are the modifier.** When the situation changes, the panel gains or
 loses a tab rather than changing arrangement — one anatomy, every situation. **The number of
-tabs follows the width**: three fit the 320px column and four are cramped there, so the cap is
-three at the standard width and four at the wide one. A fifth is the point at which a panel is
-being asked to be a page. A situational tab counts.
+tabs follows the width and the record**: three at the standard width, four with `--wide`, and
+five with `--wide` on a parent record (E-41). A fifth tab on an ordinary record is the point at
+which a panel is being asked to be a page; on a parent record the record *is* a page, so that
+reason does not apply. A situational tab counts.
+
+**Every tab must fit without scrolling** at the panel's narrowest width beside the page: 320px
+standard, 422px wide (40% of 1056px). `.st-tablist` scrolls, so a tab that does not fit is
+hidden with no sign that it exists. **The production check measures this** and reports both the
+count and the fit (E-41). Shorten the labels or drop a tab; do not add an overflow menu.
 
 **Width (E-38, experimental).**
 
@@ -519,6 +533,29 @@ being asked to be a page. A situational tab counts.
   changes width between screens moves the list under the person's eyes.
 - **Not resizable.** Drag resize needs persistence, a keyboard path and an `aria-valuenow`
   contract (declined 6 Sep 2026, CP-01). A second consumer with a reason revives it.
+
+**The panel on a parent record (E-41, experimental).** For a picture of one record and its
+parts: a page and its cards is the case that named it (request MP-2). Specimen:
+`specimen-page-panel-<brand>.html`.
+
+- **Markup:** `data-record="parent"` or `data-record="part"` on `.st-shell__panel`, always with
+  `--wide`. Five tabs are allowed only with `data-record="parent"`.
+- **Nothing selected:** the panel shows the parent. At 1056px and wider it is open when the
+  screen loads. Below 1056px the panel is a sheet that covers the picture, so it starts closed.
+- **A part selected:** the panel shows the part. Its head names the parent with a link:
+  "Card on *Salary uplift*". The link returns to the parent.
+- **Esc goes up one level:** from a part to the parent, then from the parent to closed. This
+  is the inspector convention (Figma, Power Apps).
+- **The dismiss button always closes the panel.** One control, one meaning: it never means
+  "back to the parent" on one record and "close" on another.
+- **A "Page details" toggle in the page head reopens it** (`aria-expanded`, `aria-controls`),
+  always on the parent. Focus moves to that toggle when the panel closes.
+- **Why it can close:** with the wide panel open, the main area is 378 / 512 / 608 / 728px at
+  1056 / 1280 / 1440 / 1584px. `.st-schematic` becomes its list below 640px (768px with a
+  lane), so the picture of the page appears only from about 1584px. Closing the panel brings
+  the picture back at every width. That is the person's choice to make, so the panel must be
+  closable.
+- **Never empty.** If no parent record exists, this is not the variant: use the default.
 
 **A tab holding something unanswered carries `data-attention`, and the panel opens on it.** The
 amber dot is the second channel; the tab's own label is the first, which is why the label must name

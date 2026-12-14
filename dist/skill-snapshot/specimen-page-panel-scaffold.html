@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata specimen — the panel on a parent record (experimental)</title>
+<link rel="stylesheet" href="strata-scaffold.css">
+</head>
+<body>
+<a class="st-skip" href="#main">Skip to main content</a>
+<div class="st-shell st-shell--task" data-density="comfortable">
+
+  <header class="st-shell__header" data-region="app.identity">
+    <button class="st-btn st-btn--ghost st-btn--sm st-shell__menu" type="button"
+            aria-controls="nav" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/></svg>
+    </button>
+    <a class="st-shell__brand" href="#">Model workbench <small>Workforce plan</small></a>
+    <span class="st-shell__account" data-region="app.account">
+      <span class="st-shell__avatar" aria-hidden="true">DX</span>
+      <span>Dana Xu</span>
+    </span>
+  </header>
+
+  <nav class="st-shell__rail" id="nav" data-region="app.primary-nav" aria-label="Primary">
+    <div class="st-rail__group">
+      <a class="st-rail__link" href="#">App pages <span class="st-rail__meta">12</span></a>
+      <a class="st-rail__link" href="#">Model objects</a>
+      <a class="st-rail__link" href="#">Captures</a>
+    </div>
+  </nav>
+
+  <main class="st-shell__main" id="main" tabindex="-1" data-screen="detail">
+    <div class="st-container"><div class="st-page"><div class="st-stack" style="--gap:var(--st-space-05)">
+      <div>
+        <a class="st-back" href="#" data-region="app.locator">Back to app pages</a>
+        <div class="st-page__head">
+          <div>
+            <h1 class="st-display st-page__title">Salary uplift</h1>
+            <p class="st-body-md st-page__sub">How this page is built. Select a card to see what it uses; the panel shows the page itself when nothing is selected.</p>
+          </div>
+          <button class="st-btn st-btn--tertiary st-btn--sm" type="button" id="page-details"
+                  aria-controls="page-panel" aria-expanded="true">Page details</button>
+        </div>
+      </div>
+      <div class="st-schematic"><div class="st-schematic__page"><div class="st-schematic__board" role="grid" aria-label="Page layout"><div class="st-schematic__row" role="row"><div class="st-schematic__cell" role="gridcell" aria-selected="false" style="--col:1; --span:4"><button class="st-tile st-tile--clickable" type="button" tabindex="0" data-card="c1"><span class="st-label st-schematic__type">Text</span><span class="st-tile__title st-body-sm">How to use this page</span><span class="st-helper st-schematic__meta">Text written by the page builder</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--outline">no note</span></span></button></div><div class="st-schematic__cell" role="gridcell" aria-selected="false" style="--col:5; --span:8"><button class="st-tile st-tile--clickable" type="button" tabindex="-1" data-card="c2"><span class="st-label st-schematic__type">Grid · input</span><span class="st-tile__title st-body-sm">Uplift by business unit</span><span class="st-helper st-schematic__meta">Source: SAL03 Salary Cost · 9 objects</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--teal">note</span><span class="st-tag st-tag--sm ">hidden from the agent</span></span></button></div></div><div class="st-schematic__row" role="row"><div class="st-schematic__cell" role="gridcell" aria-selected="false" style="--col:1; --span:4"><button class="st-tile st-tile--clickable" type="button" tabindex="-1" data-card="c3"><span class="st-label st-schematic__type">Action</span><span class="st-tile__title st-body-sm">Load the roster</span><span class="st-helper st-schematic__meta">Runs: Import Employee Roster</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--outline">no note</span></span></button></div><div class="st-schematic__cell" role="gridcell" aria-selected="false" style="--col:5; --span:8"><button class="st-tile st-tile--clickable" type="button" tabindex="-1" data-card="c5"><span class="st-label st-schematic__type">Image</span><span class="st-tile__title st-body-sm">(no title)</span><span class="st-helper st-schematic__meta">Uses no model object</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--outline">no note</span></span></button></div></div><div class="st-schematic__row" role="row"><div class="st-schematic__cell" role="gridcell" aria-selected="false" style="--col:1; --span:12"><button class="st-tile st-tile--clickable" type="button" tabindex="-1" data-card="c4"><span class="st-label st-schematic__type">Chart</span><span class="st-tile__title st-body-sm">Salary cost by month</span><span class="st-helper st-schematic__meta">Source: SAL03 Salary Cost · 3 objects</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--outline">no note</span></span></button></div></div><div class="st-schematic__row" role="row"><div class="st-schematic__cell" role="gridcell" aria-selected="false" style="--col:1; --span:12"><button class="st-tile st-tile--clickable" type="button" tabindex="-1" data-card="c7"><span class="st-label st-schematic__type">Grid</span><span class="st-tile__title st-body-sm">One line item by unit and month</span><span class="st-helper st-schematic__meta">Source: SAL03 Salary Cost · 3 objects</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--outline">no note</span><span class="st-tag st-tag--sm st-tag--amber">1 not resolved</span></span></button></div></div></div><div class="st-schematic__lane"><p class="st-label st-schematic__lanelabel" id="lane-Pagelayout">Side panel</p><div role="grid" aria-labelledby="lane-Pagelayout"><div class="st-schematic__row" role="row"><div class="st-schematic__cell" role="gridcell" aria-selected="false"><button class="st-tile st-tile--clickable" type="button" tabindex="0" data-card="c11"><span class="st-label st-schematic__type">Field</span><span class="st-tile__title st-body-sm">Uplift for the selected unit</span><span class="st-helper st-schematic__meta">Source: SAL03 Salary Cost · 2 objects</span><span class="st-schematic__badges"><span class="st-tag st-tag--sm st-tag--outline">no note</span></span></button></div></div></div></div></div></div>
+    </div></div></div>
+  </main>
+
+  <aside class="st-shell__panel st-shell__panel--wide" id="page-panel" data-region="app.detail"
+         data-open="true" data-record="parent" aria-label="Page: Salary uplift">
+<div class="st-panel__head"><div style="flex:1;min-width:0"><span class="st-label st-text-secondary">Page</span><h2 class="st-panel__title">Salary uplift</h2></div><button class="st-panel__dismiss" type="button" aria-label="Close page details"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg></button></div><div class="st-tablist" role="tablist" aria-label="Page sections"><button class="st-tab" role="tab" id="pgt-about" aria-controls="pgp-about" aria-selected="true">About</button><button class="st-tab" role="tab" id="pgt-objects" aria-controls="pgp-objects" aria-selected="false" tabindex="-1">Objects</button><button class="st-tab" role="tab" id="pgt-all-notes" aria-controls="pgp-all-notes" aria-selected="false" tabindex="-1">All notes</button><button class="st-tab" role="tab" id="pgt-history" aria-controls="pgp-history" aria-selected="false" tabindex="-1">History</button><button class="st-tab" role="tab" id="pgt-agent" aria-controls="pgp-agent" aria-selected="false" tabindex="-1">Agent</button></div><div class="st-panel__body"><div role="tabpanel" id="pgp-about" aria-labelledby="pgt-about"><div class="st-panel__section"><p class="st-body-sm">Planners set the salary uplift for each business unit here before the budget is locked. The grid feeds the salary cost chart below it.</p><p class="st-helper">Page note by the model builder, 2 Dec 2026.</p></div><div class="st-panel__section"><dl class="st-kv"><dt>App</dt><dd>Workforce plan</dd><dt>Cards</dt><dd class="st-num">7</dd><dt>Model objects</dt><dd class="st-num">9</dd><dt>Notes</dt><dd>2 of 7 cards</dd></dl></div></div><div role="tabpanel" id="pgp-objects" aria-labelledby="pgt-objects" hidden><div class="st-table-wrap"><table class="st-table"><caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">5 of 9 model objects this page uses.</caption><thead><tr><th scope="col">Object</th><th scope="col">Type</th><th scope="col">Used by</th></tr></thead><tbody><tr><td>SAL03 Salary Cost</td><td>Module</td><td class="st-nowrap">3 cards</td></tr><tr><td>Salary Cost GBP</td><td>Line item</td><td class="st-nowrap">3 cards</td></tr><tr><td>Uplift %</td><td>Line item</td><td class="st-nowrap">2 cards</td></tr><tr><td>Business Unit</td><td>List</td><td class="st-nowrap">4 cards</td></tr><tr><td>Import Employee Roster</td><td>Action</td><td class="st-nowrap">1 card</td></tr></tbody></table></div></div><div role="tabpanel" id="pgp-all-notes" aria-labelledby="pgt-all-notes" hidden></div><div role="tabpanel" id="pgp-history" aria-labelledby="pgt-history" hidden></div><div role="tabpanel" id="pgp-agent" aria-labelledby="pgt-agent" hidden></div></div>
+  </aside>
+</div>
+<template id="record-parent">
+<div class="st-panel__head"><div style="flex:1;min-width:0"><span class="st-label st-text-secondary">Page</span><h2 class="st-panel__title">Salary uplift</h2></div><button class="st-panel__dismiss" type="button" aria-label="Close page details"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg></button></div><div class="st-tablist" role="tablist" aria-label="Page sections"><button class="st-tab" role="tab" id="pgt-about" aria-controls="pgp-about" aria-selected="true">About</button><button class="st-tab" role="tab" id="pgt-objects" aria-controls="pgp-objects" aria-selected="false" tabindex="-1">Objects</button><button class="st-tab" role="tab" id="pgt-all-notes" aria-controls="pgp-all-notes" aria-selected="false" tabindex="-1">All notes</button><button class="st-tab" role="tab" id="pgt-history" aria-controls="pgp-history" aria-selected="false" tabindex="-1">History</button><button class="st-tab" role="tab" id="pgt-agent" aria-controls="pgp-agent" aria-selected="false" tabindex="-1">Agent</button></div><div class="st-panel__body"><div role="tabpanel" id="pgp-about" aria-labelledby="pgt-about"><div class="st-panel__section"><p class="st-body-sm">Planners set the salary uplift for each business unit here before the budget is locked. The grid feeds the salary cost chart below it.</p><p class="st-helper">Page note by the model builder, 2 Dec 2026.</p></div><div class="st-panel__section"><dl class="st-kv"><dt>App</dt><dd>Workforce plan</dd><dt>Cards</dt><dd class="st-num">7</dd><dt>Model objects</dt><dd class="st-num">9</dd><dt>Notes</dt><dd>2 of 7 cards</dd></dl></div></div><div role="tabpanel" id="pgp-objects" aria-labelledby="pgt-objects" hidden><div class="st-table-wrap"><table class="st-table"><caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">5 of 9 model objects this page uses.</caption><thead><tr><th scope="col">Object</th><th scope="col">Type</th><th scope="col">Used by</th></tr></thead><tbody><tr><td>SAL03 Salary Cost</td><td>Module</td><td class="st-nowrap">3 cards</td></tr><tr><td>Salary Cost GBP</td><td>Line item</td><td class="st-nowrap">3 cards</td></tr><tr><td>Uplift %</td><td>Line item</td><td class="st-nowrap">2 cards</td></tr><tr><td>Business Unit</td><td>List</td><td class="st-nowrap">4 cards</td></tr><tr><td>Import Employee Roster</td><td>Action</td><td class="st-nowrap">1 card</td></tr></tbody></table></div></div><div role="tabpanel" id="pgp-all-notes" aria-labelledby="pgt-all-notes" hidden></div><div role="tabpanel" id="pgp-history" aria-labelledby="pgt-history" hidden></div><div role="tabpanel" id="pgp-agent" aria-labelledby="pgt-agent" hidden></div></div>
+</template>
+<template id="record-part">
+<div class="st-panel__head"><div style="flex:1;min-width:0"><span class="st-label st-text-secondary">Card on <a class="st-link" href="#" data-to-parent>Salary uplift</a></span><h2 class="st-panel__title">Card</h2></div><button class="st-panel__dismiss" type="button" aria-label="Close page details"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg></button></div><div class="st-tablist" role="tablist" aria-label="Card sections"><button class="st-tab" role="tab" id="cdt-card" aria-controls="cdp-card" aria-selected="true">Card</button><button class="st-tab" role="tab" id="cdt-note" aria-controls="cdp-note" aria-selected="false" tabindex="-1">Note</button><button class="st-tab" role="tab" id="cdt-history" aria-controls="cdp-history" aria-selected="false" tabindex="-1">History</button><button class="st-tab" role="tab" id="cdt-agent" aria-controls="cdp-agent" aria-selected="false" tabindex="-1">Agent</button></div><div class="st-panel__body"><div role="tabpanel" id="cdp-card" aria-labelledby="cdt-card"><dl class="st-kv"><dt>Type</dt><dd>Grid · input</dd><dt>Source</dt><dd>SAL03 Salary Cost</dd><dt>Objects</dt><dd class="st-num">9</dd></dl></div><div role="tabpanel" id="cdp-note" aria-labelledby="cdt-note" hidden></div><div role="tabpanel" id="cdp-history" aria-labelledby="cdt-history" hidden></div><div role="tabpanel" id="cdp-agent" aria-labelledby="cdt-agent" hidden></div></div>
+</template>
+<script>
+// Reference implementation of the .st-schematic keyboard contract (WAI-ARIA APG layout grid).
+// One tab stop per grid; arrows move; Home/End within the row; Ctrl+Home/End within the grid.
+document.querySelectorAll('.st-schematic [role="grid"]').forEach(grid => {
+  const items = () => [...grid.querySelectorAll(':scope [role="gridcell"] > button')]
+    .filter(b => b.closest('[role="grid"]') === grid);
+  grid.addEventListener('keydown', e => {
+    const list = items(), i = list.indexOf(document.activeElement);
+    if (i < 0) return;
+    const row = document.activeElement.closest('[role="row"]');
+    const inRow = list.filter(b => b.closest('[role="row"]') === row);
+    let t = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') t = list[Math.min(i + 1, list.length - 1)];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') t = list[Math.max(i - 1, 0)];
+    else if (e.key === 'Home') t = e.ctrlKey ? list[0] : inRow[0];
+    else if (e.key === 'End') t = e.ctrlKey ? list[list.length - 1] : inRow[inRow.length - 1];
+    if (!t) return;
+    e.preventDefault();
+    list.forEach(b => b.tabIndex = -1); t.tabIndex = 0; t.focus();
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.st-schematic [role="gridcell"]').forEach(c => c.setAttribute('aria-selected', 'false'));
+    b.parentElement.setAttribute('aria-selected', 'true');
+  });
+});
+
+// Reference implementation of the parent-record panel contract (E-41, experimental).
+(() => {
+  const panel = document.getElementById('page-panel');
+  const toggle = document.getElementById('page-details');
+  const records = {parent: document.getElementById('record-parent').content,
+                   part: document.getElementById('record-part').content};
+  const cells = () => [...document.querySelectorAll('.st-schematic [role="gridcell"]')];
+  const show = (record, title) => {
+    panel.replaceChildren(records[record].cloneNode(true));
+    panel.setAttribute('data-record', record);
+    panel.setAttribute('aria-label', (record === 'parent' ? 'Page: ' : 'Card: ')
+                       + (title || panel.querySelector('.st-panel__title').textContent));
+    if (record === 'part') panel.querySelector('.st-panel__title').textContent = title;
+    else cells().forEach(c => c.setAttribute('aria-selected', 'false'));
+    wireTabs();
+  };
+  const open = yes => {
+    panel.setAttribute('data-open', yes ? 'true' : 'false');
+    toggle.setAttribute('aria-expanded', yes ? 'true' : 'false');
+  };
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.st-schematic button[data-card]');
+    if (card) { open(true); show('part', card.querySelector('.st-tile__title').textContent); return; }
+    if (e.target.closest('[data-to-parent]')) { e.preventDefault(); show('parent'); return; }
+    if (e.target.closest('.st-panel__dismiss')) { open(false); show('parent'); toggle.focus(); return; }
+    if (e.target.closest('#page-details')) {
+      const isOpen = panel.getAttribute('data-open') === 'true';
+      if (!isOpen) show('parent');
+      open(!isOpen);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || panel.getAttribute('data-open') !== 'true') return;
+    if (panel.getAttribute('data-record') === 'part') show('parent');
+    else { open(false); toggle.focus(); }
+    e.preventDefault();
+  });
+  // Tabs: the APG tabs pattern, wired again each time the record changes.
+  function wireTabs() { panel.querySelectorAll('[role="tablist"]').forEach(tl => {
+    const tabs = [...tl.querySelectorAll('[role="tab"]')];
+    const select = t => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on);
+        x.tabIndex = on ? 0 : -1;
+        const pnl = document.getElementById(x.getAttribute('aria-controls'));
+        if (pnl) pnl.hidden = !on; });
+      t.focus();
+    };
+    tl.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
+    tl.addEventListener('keydown', e => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length]);
+    });
+  }); }
+  wireTabs();
+  // Below 1056px the panel is a sheet over the picture, so the screen loads with it closed.
+  if (window.innerWidth < 1056) open(false);
+})();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
       "source": "NOTICE"
     },
     "README.md": {
-      "sha256": "33000f723658fbd36342ae7cc88e6a9bfb4ffa8a6ba9f4ca4b84c299190aafd7",
+      "sha256": "cddfb0f4652d1097f5b080ae93546775cfce44dd57fa559a232362f292a683ac",
       "source": "build/snapshot/README.md (authored, state block generated)"
     },
     "changelog.md": {
@@ -29,7 +29,7 @@
       "source": "PATTERNS.md"
     },
     "production-check.py": {
-      "sha256": "f617bc10b82c1ac0dd02431a467d1b2afee07b8c3662cb07b3c01344f7e6ab9e",
+      "sha256": "9f3ae68e4352222a6ed6ecb54a16116ff97e71aedf1d70971c48531045ac71f0",
       "source": "build/production_check.py"
     },
     "reference-deloitte.html": {
@@ -41,11 +41,11 @@
       "source": "dist/scaffold/reference-scaffold.html"
     },
     "resolution-map.md": {
-      "sha256": "3bb47db17ad9bae4046067786cc40cca14f28a483bbd7afdbc682a27fd7b85ec",
+      "sha256": "3f1b82898cdef727bfe10ca8fb5af5d5d76e88b6c2946a75879cebff438cc272",
       "source": "RESOLUTION-MAP.md"
     },
     "shell-spec.md": {
-      "sha256": "d09616ab6fd5e2ccbbe38ce054df0cbc250afbd781a1c891d9c490f31ac51f6c",
+      "sha256": "ceb54f12958cb4750f28016a5eeb8d5c5df437016866f450392c7be408617008",
       "source": "SHELL-SPEC.md"
     },
     "specimen-list-detail-deloitte.html": {
@@ -56,6 +56,14 @@
       "sha256": "d86f4cb4b45a4d2e7d1c8a39069e6a1798a73d23f0151f334d2aeea28c6202aa",
       "source": "dist/scaffold/specimen-list-detail-scaffold.html"
     },
+    "specimen-page-panel-deloitte.html": {
+      "sha256": "520383d420ebf405f9ac7818107eb47cf953b4eb251498838975083ecfce4cb1",
+      "source": "dist/deloitte/specimen-page-panel-deloitte.html"
+    },
+    "specimen-page-panel-scaffold.html": {
+      "sha256": "068d28e0781786340580e85113bb5cde1f614a1e099dc8f5cd46a7cd4335ce5b",
+      "source": "dist/scaffold/specimen-page-panel-scaffold.html"
+    },
     "specimen-schematic-deloitte.html": {
       "sha256": "65b24b856fa0d2b4c90f7896356504e75e0c758af3b69d5a085448a10aa29721",
       "source": "dist/deloitte/specimen-schematic-deloitte.html"
@@ -65,7 +73,7 @@
       "source": "dist/scaffold/specimen-schematic-scaffold.html"
     },
     "strata-deloitte.css": {
-      "sha256": "5ec23b20585169f19f12b7477cae5fa8fe6b0efed679c0a0859674b125cefa39",
+      "sha256": "4076410f22cdd949dee59e40bce49ab7151eb8330d2afa848851b67651d71da5",
       "source": "dist/deloitte/strata.css"
     },
     "strata-icons.svg": {
@@ -73,11 +81,11 @@
       "source": "dist/deloitte/strata-icons.svg"
     },
     "strata-scaffold.css": {
-      "sha256": "7aa1042754d4f61bea5566d18765d8f94d52f8bcec68843bfe13059567a2663f",
+      "sha256": "a4ed84ec19caac74ab2ed669a753c469e4a0a68609b0431507165b0215a8521e",
       "source": "dist/scaffold/strata.css"
     },
     "usage.md": {
-      "sha256": "e9905554ce0b05ecb82ec190b926916a4d82ccf5c8ffbc5847ae377871c951ea",
+      "sha256": "d6d0d39ba46c3e3e9644da88b2aa5c52b96f50322e796c573989dc56c2c136d4",
       "source": "USAGE.md"
     }
   }

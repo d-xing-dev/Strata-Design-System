@@ -1528,9 +1528,11 @@ button.st-rail__label:focus-visible { outline: 2px solid var(--st-focus); outlin
    revisit freely, which is exactly what the map already resolves `navigation-set`
    to. Nothing here duplicates a tab.
 
-   THE CAP IS THREE. Three tabs fit a 320px column; four are cramped, and a fourth
-   is the point at which a panel is being asked to be a page. A situational tab
-   counts toward the three.
+   THE CAP FOLLOWS THE WIDTH AND THE RECORD: three at 320px, four with --wide
+   (E-38), five with --wide on a parent record, data-record="parent" (E-41). Every
+   tab must also fit at the panel's narrowest width beside the page, because the
+   tablist scrolls and a tab out of view gives no sign. production_check measures
+   both. A situational tab counts toward the cap.
 
    A situational tab carries `data-attention` when it holds something unanswered.
    The dot is `--st-support-warning`, the same token `.st-rail__meta--due` uses for

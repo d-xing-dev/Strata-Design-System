@@ -382,6 +382,31 @@ PROBE = r"""
   }
   out.depth = d;
 
+  // Panel tabs (E-41). The cap follows the width and the record: three at the standard
+  // width, four with --wide, five with --wide on a parent record (data-record="parent").
+  // Every tab must also FIT the narrowest width the panel has beside the page (1056px,
+  // where the sheet ends), because `.st-tablist` scrolls: a tab that does not fit is
+  // hidden with no sign that it exists. Widths are read from the tokens, not repeated here.
+  const rootCS = getComputedStyle(document.documentElement);
+  const px = v => { const m = /([\d.]+)rem/.exec(v || ''); return m ? parseFloat(m[1]) * 16 : NaN; };
+  const std = px(rootCS.getPropertyValue('--st-shell-panel')) || 320;
+  const wideRaw = rootCS.getPropertyValue('--st-shell-panel-wide');
+  const wm = /clamp\(\s*([\d.]+)rem\s*,\s*([\d.]+)vw\s*,\s*([\d.]+)rem\s*\)/.exec(wideRaw || '');
+  const wideFit = wm ? Math.max(wm[1] * 16, Math.min(wm[3] * 16, wm[2] / 100 * 1056)) : 422;
+  out.paneltabs = [];
+  for (const tl of all.filter(e => e.matches('.st-shell__panel .st-tablist') && vis(e))) {
+    const p = tl.closest('.st-shell__panel');
+    const wide = p.classList.contains('st-shell__panel--wide');
+    const parent = p.getAttribute('data-record') === 'parent';
+    const tabs = [...tl.querySelectorAll('[role="tab"]')];
+    const cs = getComputedStyle(tl);
+    const need = tabs.reduce((a, t) => a + t.getBoundingClientRect().width, 0)
+               + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    out.paneltabs.push({name: p.getAttribute('aria-label') || p.getAttribute('data-region') || 'panel',
+      n: tabs.length, cap: wide ? (parent ? 5 : 4) : 3, wide, parent,
+      need: Math.ceil(need), fit: Math.floor(wide ? wideFit : std)});
+  }
+
   // What the product markup USES. The browser is asked ONLY this, because it is the half
   // the browser alone can answer -- a screen whose markup is built by script has almost
   // no static markup to read, and this is the only place the rendered classes exist.
@@ -418,6 +443,7 @@ def _full(paths, allow, shots_dir=None, system_css=None, allow_override=()):
             for f in _static(p, allow, system_css, allow_override):
                 findings.append(f"{p.name}: {f}")
             used = set()
+            tabs_seen = set()
             for theme in ("light", "dark"):
                 for w in WIDTHS:
                     pg = b.new_page(viewport={"width": w, "height": 900})
@@ -448,6 +474,24 @@ def _full(paths, allow, shots_dir=None, system_css=None, allow_override=()):
                             findings.append(
                                 f"{p.name}: detail screen <{n}> shows a breadcrumb AND a back "
                                 f"link — one way back per screen, never both")
+                    # Measured at every width, reported once: a panel that starts closed
+                    # at one width (a sheet below 1056px) is still measured at another.
+                    for t in (r.get("paneltabs") or []) if theme == "light" else ():
+                        if (t["name"], t["n"], t["need"]) in tabs_seen:
+                            continue
+                        tabs_seen.add((t["name"], t["n"], t["need"]))
+                        kind = ("a wide panel on a parent record" if t["parent"] and t["wide"]
+                                else "a wide panel" if t["wide"] else "the standard panel")
+                        if t["n"] > t["cap"]:
+                            findings.append(
+                                f"{p.name}: panel <{t['name']}> has {t['n']} tabs; the cap for "
+                                f"{kind} is {t['cap']} (E-38, E-41)")
+                        if t["need"] > t["fit"]:
+                            findings.append(
+                                f"{p.name}: panel <{t['name']}> tab row needs {t['need']}px, but "
+                                f"{kind} is {t['fit']}px wide beside the page at 1056px, so a "
+                                f"tab would scroll out of view — shorten the labels or drop a "
+                                f"tab (E-41)")
                     for x in r["overflow"]:
                         findings.append(f"{p.name} [{theme} {w}px]: horizontal overflow "
                                         f"{x['over']}px on {x['sel']}")

@@ -15,6 +15,7 @@ contrast audit) lives outside the skill; you only need it to add a brand or chan
 | `usage.md` | Whenever a component almost fits | When each applies, when it does not, and what to do when it nearly does |
 | `specimen-schematic-scaffold.html`, `specimen-schematic-deloitte.html` | When a region draws another product's page | Generated specimen of `.st-schematic` (experimental, E-29): every state, the list, the empty case, and the reference keyboard script |
 | `specimen-list-detail-scaffold.html`, `specimen-list-detail-deloitte.html` | **Before drawing a list with a detail panel** | Generated specimen (E-34 to E-39): a task shell whose rail carries the primary navigation, a table scanned by bold status tags, compact stats, the wide panel with four tabs, a toast with one action, and a detail screen with its back link |
+| `specimen-page-panel-scaffold.html`, `specimen-page-panel-deloitte.html` | **Before drawing a panel that documents a page or other parent record** | Generated specimen (E-41, experimental): a picture of one page with the panel open on the page itself, five tabs, a part's head that links back to the page, and the reference script for Esc, close and reopen |
 | `changelog.md` | **At the start of every engagement session** | What changed in the system since you last looked, one line each, with the ledger ID |
 | `shell-spec.md` | Before adding a shell region | Region set, parameters, the two variants, and what is deliberately absent |
 | `strata-icons.svg` | **High and above** | Sixteen icons as a symbol sprite. Inline it once per document, reference with `<use href="#st-i-search">`. A production screen with no icons is not one |
@@ -93,7 +94,7 @@ inventory is a duplicated system, which is worse than the gap it closed.
 | **Composition** | `.st-stack` `.st-row` + `--top` `--between` `--end`, `.st-fill` `.st-page` `.st-page__head` `.st-page__title` `.st-page__sub` `.st-section` `.st-section__head` `.st-hr` |
 | **Shell** | `.st-shell` + `--task` `--explorer` `--norail`, `__header` `__brand` `__nav` `__navlink` `__spacer` `__util` `__utilbtn` `__account` `__avatar` `__rail` `__main` `__panel` `__menu`, `.st-crumb`, `.st-back`, `.st-waiting` + `--due` `--none`, `.st-skip`. The rail may carry the primary navigation (E-37): see `shell-spec.md` |
 | **Rail** | `.st-rail__group` (`[data-open]`) `.st-rail__label` (a `<button>`) `.st-rail__chev` `.st-rail__count` `.st-rail__items` `.st-rail__link` + `--sub` `.st-rail__meta` + `--due` `.st-rail__more` — **one level of nesting only**; a third tier is a drill and belongs to the page |
-| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never persistent, dismiss required. **`--wide`** *(experimental, E-38)*: 40% of the viewport, 320 to 600px, four tabs allowed; one width per product |
+| **Panel** | `.st-shell__panel` (`[data-open]`, region `app.detail`) `.st-panel__head` `__title` `__dismiss` `__body` `__section` `__foot` — never empty, dismiss required. **`--wide`** *(experimental, E-38)*: 40% of the viewport, 320 to 600px, four tabs allowed; one width per product. **`data-record="parent"`** *(experimental, E-41)*: with `--wide`, open on the parent record when nothing is selected, five tabs allowed; every tab must fit at 1056px |
 | **Lineage** | `.st-lineage` + `--upstream` `--downstream`, `__origin` `__hop` `__hoplabel` `__hopcount` `__nodes` `__node` (+ `--open` `--restricted`) `__node-toggle` `__desc` `__nest` `__more` `__horizon`. **`--path`** is the second view: `__step` (+ `--origin` `--terminal`) `__via` `__rule` — one route end to end with the formula at each step, where the hop bands answer *what is one step away* |
 | Density | `[data-density="compact"]` on the shell or a surface |
 | Toast | `.st-toasts` `.st-toast` + `--success` `--warning` `--info`, `__body` `__title` `__close`, and `__action` *(experimental, E-36)* on one ghost button — see `usage.md` for the three tests |
@@ -219,19 +220,21 @@ ring and its success colour as the same literal.
 > | `changelog.md` | `CHANGELOG.md` | `4bf694d2a380` |
 > | `composition.md` | `COMPOSITION.md` | `cb949fd27fca` |
 > | `patterns.md` | `PATTERNS.md` | `8578c106437a` |
-> | `production-check.py` | `build/production_check.py` | `f617bc10b82c` |
+> | `production-check.py` | `build/production_check.py` | `9f3ae68e4352` |
 > | `reference-deloitte.html` | `dist/deloitte/reference-deloitte.html` | `8363537edcef` |
 > | `reference-scaffold.html` | `dist/scaffold/reference-scaffold.html` | `c1cdcda6eabc` |
-> | `resolution-map.md` | `RESOLUTION-MAP.md` | `3bb47db17ad9` |
-> | `shell-spec.md` | `SHELL-SPEC.md` | `d09616ab6fd5` |
+> | `resolution-map.md` | `RESOLUTION-MAP.md` | `3f1b82898cde` |
+> | `shell-spec.md` | `SHELL-SPEC.md` | `ceb54f12958c` |
 > | `specimen-list-detail-deloitte.html` | `dist/deloitte/specimen-list-detail-deloitte.html` | `1c06513d0820` |
 > | `specimen-list-detail-scaffold.html` | `dist/scaffold/specimen-list-detail-scaffold.html` | `d86f4cb4b45a` |
+> | `specimen-page-panel-deloitte.html` | `dist/deloitte/specimen-page-panel-deloitte.html` | `520383d420eb` |
+> | `specimen-page-panel-scaffold.html` | `dist/scaffold/specimen-page-panel-scaffold.html` | `068d28e07817` |
 > | `specimen-schematic-deloitte.html` | `dist/deloitte/specimen-schematic-deloitte.html` | `65b24b856fa0` |
 > | `specimen-schematic-scaffold.html` | `dist/scaffold/specimen-schematic-scaffold.html` | `42c832388a64` |
-> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `5ec23b205851` |
+> | `strata-deloitte.css` | `dist/deloitte/strata.css` | `4076410f22cd` |
 > | `strata-icons.svg` | `dist/deloitte/strata-icons.svg` | `35d4955d56de` |
-> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `7aa1042754d4` |
-> | `usage.md` | `USAGE.md` | `e9905554ce0b` |
+> | `strata-scaffold.css` | `dist/scaffold/strata.css` | `a4ed84ec19ca` |
+> | `usage.md` | `USAGE.md` | `d6d0d39ba46c` |
 >
 > Verify with `python3 build/snapshot.py --check`, which fails on any drift between
 > this directory and its sources. A hand-edit here is lost on the next build and, worse,

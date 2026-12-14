@@ -1,0 +1,35 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f98cde6..85e91e7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -14,6 +14,13 @@ when a second consumer uses them, and the promotion is its own entry.
+ 
+ Nothing yet.
+ 
++## 2026-12-15 — third release (commit RELEASE_COMMIT)
++
++- **Changed** the panel rule is "never empty" instead of "never persistent". By default the panel still opens on selection and closes on dismiss. E-41 · MP-2
++- **Added (experimental)** `data-record="parent"` / `"part"` on `.st-shell__panel--wide`: for a picture of one record and its parts, the panel shows the parent when nothing is selected, Esc goes up one level, the dismiss button always closes, and a toggle in the page head reopens it on the parent. Five tabs are allowed on a parent record. E-41 · MP-2
++- **Changed — action needed** `production-check.py` now fails a panel whose tabs are over the cap (three standard, four wide, five wide on a parent record) or do not fit the panel's width beside the page at 1056px (320px standard, 422px wide). Shorten the labels or drop a tab. E-41 · MP-2
++- **Added** `specimen-page-panel-<brand>.html` in the snapshot: the panel on a page record, with the reference script for Esc, close and reopen. E-41
++
+ ## 2026-12-13 — second release (commit e710652)
+ 
+ - **Changed — action needed** every document with a shell must declare `data-screen="top"` or `data-screen="detail"` on `.st-shell__main` (or on each screen container), and every detail screen must show one way back. `production-check.py` fails otherwise. E-34 · SR-P05
+diff --git a/RELEASES.md b/RELEASES.md
+index 0b9eebf..0f0679d 100644
+--- a/RELEASES.md
++++ b/RELEASES.md
+@@ -10,9 +10,12 @@ anything experimental it carries.
+ 
+ | Date | Label | Ledger | Build state (both brands) | Experimental in it |
+ |---|---|---|---|---|
++| 2026-12-15 | Third release · commit `RELEASE_COMMIT` | E-41 | Both brands built on Windows by the MP-2 handover (marked done); 376 checks, 0 AA failing; production check `[full]`, reference page + 3 specimens, 0 findings; snapshot 21 files, clean | `data-record` on `.st-shell__panel--wide` (the parent-record panel) |
+ | 2026-12-13 | Second release · commit `e710652` | E-30 to E-40 | Both brands built on Windows by the MP-1, SR-P09 and SR-P05 handovers (marked done), without `PYTHONUTF8`; 376 checks, 0 AA failing; production check `[full]`, reference page + 2 specimens, 0 findings; snapshot 19 files, clean | `.st-toast__action`, `.st-shell__panel--wide`, `--st-shell-panel-wide`, `.st-stat--compact` |
+ | 2026-12-11 | First release · commit `dc03428` | E-29 | Both brands built on Windows by the SR-2 handover (marked done); 358 checks, 0 AA failing; production check `[full]`, 0 findings | `.st-schematic`, `--st-schematic-columns`, `--st-schematic-lane` |
+ 
+ **Known issue in the 2026-12-11 release:** the build needs `PYTHONUTF8=1` on Windows. Fixed in the 2026-12-13 release by E-30 (MP-1).
+ 
+ **Action needed with the 2026-12-13 release:** `production-check.py` fails every document with a shell that does not declare `data-screen` (E-34). The UX skills must emit it (skill brief of 13 Dec, Change 5).
++
++**Action needed with the 2026-12-15 release:** `production-check.py` now fails a panel with more tabs than its cap, or with tabs that do not fit at 1056px (E-41). An engagement Draft with four tabs in a standard panel, or five in a wide one that is not a parent record, fails at Bound.

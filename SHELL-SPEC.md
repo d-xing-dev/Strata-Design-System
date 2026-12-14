@@ -42,7 +42,7 @@ elsewhere can point at one.
 | `app.transient` | `.st-toasts` | System messages that pass | A `notification-transient` region exists |
 | `app.subject-state` | `.st-statusband` | The state of the thing being worked on | **Product state persists across screens and changes what to trust** |
 | `app.utility` | `.st-shell__util` | Search, help, settings | **Cap of four.** Each needs a named reason |
-| `app.detail` | `.st-shell__panel` | What a selected row could not carry | **A list and its detail are read together.** Opens on selection, closes on dismiss — never persistent |
+| `app.detail` | `.st-shell__panel` | What a selected row could not carry | **A list and its detail are read together.** Opens on selection, closes on dismiss — never empty. On a parent record (E-41, experimental) it shows the parent when nothing is selected, and still closes |
 
 ### `app.work-waiting` is the one that justifies the whole approach
 
@@ -184,6 +184,10 @@ written as "No right panel", which is wider than the reason given for it. A pane
 row selection and closes on dismiss is never empty, because it does not exist unless a row is
 selected — so the reason never covered it. `app.detail` is now a region for the dismissible case.
 The persistent Carbon panel is still declined, for the reason originally given.
+**Amended again 15 Dec 2026 (E-41):** the rule is now "never empty", which is the reason
+itself. A panel on a parent record (a picture of one page and its parts) may be open with
+nothing selected, because it shows the parent. It can still be closed, and that is required:
+it is what keeps it different from the Carbon panel.
 
 **No global search unless a `search` region exists in the register.** Search in the shell is a
 claim that search works across the whole product. Make it when it is true.

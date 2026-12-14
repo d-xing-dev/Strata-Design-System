@@ -360,6 +360,221 @@ def build_list_detail(css_href: str = "strata.css") -> str:
 """
 
 
+# ---------------------------------------------------------------------------
+# [E-41, 2026-12-15, EXPERIMENTAL] Third specimen: the panel on a parent record.
+#
+# Request MP-2 (Anaplan Semantic Layer, UX-03). The main area is a picture of ONE page
+# (`.st-schematic`) and the panel documents it: with nothing selected it shows the page
+# itself, with a part selected it shows the part. The panel is never empty, so it may be
+# open with nothing selected. It can still close, because with the wide panel open the
+# picture drops to its list form below about 1584px (E-29 width floor).
+#
+# The script at the end is the REFERENCE for the contract, like KEYBOARD_JS above:
+# select a card -> the part; Esc or the "on page" link -> the page; Esc on the page, or
+# the close button -> closed; "Page details" in the page head reopens it on the page.
+# ---------------------------------------------------------------------------
+
+PAGE_NAME = "Salary uplift"
+# The panel's rules use child combinators (`.st-shell__panel > .st-tablist`), so a record
+# is never wrapped: the panel holds its head, tabs and body directly, and changing record
+# replaces those three. The part record waits in a <template>, as a product's would.
+PAGE_TABS = ["About", "Objects", "All notes", "History", "Agent"]
+PART_TABS = ["Card", "Note", "History", "Agent"]
+PAGE_OBJECTS = [
+    ("SAL03 Salary Cost", "Module", "3 cards"),
+    ("Salary Cost GBP", "Line item", "3 cards"),
+    ("Uplift %", "Line item", "2 cards"),
+    ("Business Unit", "List", "4 cards"),
+    ("Import Employee Roster", "Action", "1 card"),
+]
+
+PANEL_JS = r"""
+// Reference implementation of the parent-record panel contract (E-41, experimental).
+(() => {
+  const panel = document.getElementById('page-panel');
+  const toggle = document.getElementById('page-details');
+  const records = {parent: document.getElementById('record-parent').content,
+                   part: document.getElementById('record-part').content};
+  const cells = () => [...document.querySelectorAll('.st-schematic [role="gridcell"]')];
+  const show = (record, title) => {
+    panel.replaceChildren(records[record].cloneNode(true));
+    panel.setAttribute('data-record', record);
+    panel.setAttribute('aria-label', (record === 'parent' ? 'Page: ' : 'Card: ')
+                       + (title || panel.querySelector('.st-panel__title').textContent));
+    if (record === 'part') panel.querySelector('.st-panel__title').textContent = title;
+    else cells().forEach(c => c.setAttribute('aria-selected', 'false'));
+    wireTabs();
+  };
+  const open = yes => {
+    panel.setAttribute('data-open', yes ? 'true' : 'false');
+    toggle.setAttribute('aria-expanded', yes ? 'true' : 'false');
+  };
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.st-schematic button[data-card]');
+    if (card) { open(true); show('part', card.querySelector('.st-tile__title').textContent); return; }
+    if (e.target.closest('[data-to-parent]')) { e.preventDefault(); show('parent'); return; }
+    if (e.target.closest('.st-panel__dismiss')) { open(false); show('parent'); toggle.focus(); return; }
+    if (e.target.closest('#page-details')) {
+      const isOpen = panel.getAttribute('data-open') === 'true';
+      if (!isOpen) show('parent');
+      open(!isOpen);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || panel.getAttribute('data-open') !== 'true') return;
+    if (panel.getAttribute('data-record') === 'part') show('parent');
+    else { open(false); toggle.focus(); }
+    e.preventDefault();
+  });
+  // Tabs: the APG tabs pattern, wired again each time the record changes.
+  function wireTabs() { panel.querySelectorAll('[role="tablist"]').forEach(tl => {
+    const tabs = [...tl.querySelectorAll('[role="tab"]')];
+    const select = t => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on);
+        x.tabIndex = on ? 0 : -1;
+        const pnl = document.getElementById(x.getAttribute('aria-controls'));
+        if (pnl) pnl.hidden = !on; });
+      t.focus();
+    };
+    tl.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
+    tl.addEventListener('keydown', e => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length]);
+    });
+  }); }
+  wireTabs();
+  // Below 1056px the panel is a sheet over the picture, so the screen loads with it closed.
+  if (window.innerWidth < 1056) open(false);
+})();
+"""
+
+
+def _tabs(prefix: str, names: list[str], label: str) -> str:
+    out = []
+    for i, n in enumerate(names):
+        key = n.lower().replace(" ", "-")
+        out.append(f'<button class="st-tab" role="tab" id="{prefix}t-{key}" aria-controls="{prefix}p-{key}" '
+                   f'aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>'
+                   f'{E(n)}</button>')
+    return f'<div class="st-tablist" role="tablist" aria-label="{E(label)}">{"".join(out)}</div>'
+
+
+def _tabpanels(prefix: str, names: list[str], bodies: dict) -> str:
+    out = []
+    for i, n in enumerate(names):
+        key = n.lower().replace(" ", "-")
+        out.append(f'<div role="tabpanel" id="{prefix}p-{key}" aria-labelledby="{prefix}t-{key}"'
+                   f'{"" if i == 0 else " hidden"}>{bodies.get(n, "")}</div>')
+    return "".join(out)
+
+
+def build_page_panel(css_href: str = "strata.css") -> str:
+    objects = "".join(f'<tr><td>{E(n)}</td><td>{E(t)}</td><td class="st-nowrap">{E(u)}</td></tr>'
+                      for n, t, u in PAGE_OBJECTS)
+    page_bodies = {
+        "About": (
+            '<div class="st-panel__section">'
+            '<p class="st-body-sm">Planners set the salary uplift for each business unit here before the '
+            'budget is locked. The grid feeds the salary cost chart below it.</p>'
+            '<p class="st-helper">Page note by the model builder, 2 Dec 2026.</p></div>'
+            '<div class="st-panel__section"><dl class="st-kv">'
+            '<dt>App</dt><dd>Workforce plan</dd>'
+            '<dt>Cards</dt><dd class="st-num">7</dd>'
+            '<dt>Model objects</dt><dd class="st-num">9</dd>'
+            '<dt>Notes</dt><dd>2 of 7 cards</dd></dl></div>'),
+        "Objects": (
+            '<div class="st-table-wrap"><table class="st-table">'
+            '<caption class="st-helper" style="text-align:left; padding: var(--st-space-04)">'
+            '5 of 9 model objects this page uses.</caption>'
+            '<thead><tr><th scope="col">Object</th><th scope="col">Type</th><th scope="col">Used by</th></tr></thead>'
+            f'<tbody>{objects}</tbody></table></div>'),
+    }
+    part_bodies = {
+        "Card": ('<dl class="st-kv"><dt>Type</dt><dd>Grid · input</dd>'
+                 '<dt>Source</dt><dd>SAL03 Salary Cost</dd>'
+                 '<dt>Objects</dt><dd class="st-num">9</dd></dl>'),
+    }
+    dismiss = ('<button class="st-panel__dismiss" type="button" aria-label="Close page details">'
+               '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">'
+               '<path fill="currentColor" d="M4 3l9 9-1 1-9-9zM13 4l-9 9-1-1 9-9z"/></svg></button>')
+    parent_html = (
+        '<div class="st-panel__head"><div style="flex:1;min-width:0">'
+        '<span class="st-label st-text-secondary">Page</span>'
+        f'<h2 class="st-panel__title">{E(PAGE_NAME)}</h2></div>{dismiss}</div>'
+        f'{_tabs("pg", PAGE_TABS, "Page sections")}'
+        f'<div class="st-panel__body">{_tabpanels("pg", PAGE_TABS, page_bodies)}</div>\n')
+    part_html = (
+        '<div class="st-panel__head"><div style="flex:1;min-width:0">'
+        f'<span class="st-label st-text-secondary">Card on <a class="st-link" href="#" data-to-parent>{E(PAGE_NAME)}</a></span>'
+        '<h2 class="st-panel__title">Card</h2></div>'
+        f'{dismiss}</div>'
+        f'{_tabs("cd", PART_TABS, "Card sections")}'
+        f'<div class="st-panel__body">{_tabpanels("cd", PART_TABS, part_bodies)}</div>\n')
+    return f"""<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata specimen — the panel on a parent record (experimental)</title>
+<link rel="stylesheet" href="{css_href}">
+</head>
+<body>
+<a class="st-skip" href="#main">Skip to main content</a>
+<div class="st-shell st-shell--task" data-density="comfortable">
+
+  <header class="st-shell__header" data-region="app.identity">
+    <button class="st-btn st-btn--ghost st-btn--sm st-shell__menu" type="button"
+            aria-controls="nav" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/></svg>
+    </button>
+    <a class="st-shell__brand" href="#">Model workbench <small>Workforce plan</small></a>
+    <span class="st-shell__account" data-region="app.account">
+      <span class="st-shell__avatar" aria-hidden="true">DX</span>
+      <span>Dana Xu</span>
+    </span>
+  </header>
+
+  <nav class="st-shell__rail" id="nav" data-region="app.primary-nav" aria-label="Primary">
+    <div class="st-rail__group">
+      <a class="st-rail__link" href="#">App pages <span class="st-rail__meta">12</span></a>
+      <a class="st-rail__link" href="#">Model objects</a>
+      <a class="st-rail__link" href="#">Captures</a>
+    </div>
+  </nav>
+
+  <main class="st-shell__main" id="main" tabindex="-1" data-screen="detail">
+    <div class="st-container"><div class="st-page"><div class="st-stack" style="--gap:var(--st-space-05)">
+      <div>
+        <a class="st-back" href="#" data-region="app.locator">Back to app pages</a>
+        <div class="st-page__head">
+          <div>
+            <h1 class="st-display st-page__title">{E(PAGE_NAME)}</h1>
+            <p class="st-body-md st-page__sub">How this page is built. Select a card to see what it uses; the panel shows the page itself when nothing is selected.</p>
+          </div>
+          <button class="st-btn st-btn--tertiary st-btn--sm" type="button" id="page-details"
+                  aria-controls="page-panel" aria-expanded="true">Page details</button>
+        </div>
+      </div>
+      {board(selected=None, marking=False, label="Page layout")}
+    </div></div></div>
+  </main>
+
+  <aside class="st-shell__panel st-shell__panel--wide" id="page-panel" data-region="app.detail"
+         data-open="true" data-record="parent" aria-label="Page: {E(PAGE_NAME)}">
+{parent_html}  </aside>
+</div>
+<template id="record-parent">
+{parent_html}</template>
+<template id="record-part">
+{part_html}</template>
+<script>{KEYBOARD_JS}{PANEL_JS}</script>
+</body>
+</html>
+"""
+
+
 def skill_href() -> str:
     import build as B
     return f"strata-{B.ACTIVE_BRAND}.css"
